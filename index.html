@@ -2809,20 +2809,24 @@ C~Public affairs~Nonprofits on ProPublica~p:public+affairs~
 C~Religion~Nonprofits on ProPublica~p:religion~
 C~Mutual benefit~Nonprofits on ProPublica~p:mutual+benefit~`.split('\n').map((x) => { const p = x.split('~'), k = p[3].charAt(1) === ':' ? p[3].charAt(0) : ''; return { kind: FKIND[p[0]], name: p[1], sub: p[2], url: k ? FURL[k](p[3].slice(2)) : p[3], hay: p[1] + ' ' + p[2] + ' ' + p[4] + ' ' + FKIND[p[0]] }; });
 const FNOTE = { Legislation: 'State bills come from OpenStates. Local ordinances and resolutions were picked out of meetings by AI, so check the record.', Documents: 'These open the official agenda or minutes.', Questions: 'The same question, tracked across towns.', Grants: 'Open and upcoming federal grants, from Grants.gov. Check the dates there before you apply.', Causes: 'Opens a list of nonprofits by cause on ProPublica.' };
-// Who speakers name when they talk about data centers. Company numbers are meetings found by searching communityone.com for the name plus "data center" on Dec 27, 2026; people are only the passages read by hand.
-const NAMED = `co~Google~52~Jasper County, IN~2026-06-15~Ddbvdv466HU~I also live by a Google AI data center in my backyard^Columbus, GA~2026-06-02~t6fcT8FKhfw~with a Google data center, they didn’t go after them for anything^Douglas County, NE~2026-06-02~egzC5xyE1wM~large commercial properties like Google’s new data center
-co~Microsoft~50~Dunkirk, NY~2026-06-02~MWnvgVRpQvg~you think of an Amazon, you think of a Microsoft^Oklahoma City, OK~2026-05-26~vTxh2u5Cdvk~major data centers like uh Amazon Web Services or Microsoft Azure
-co~Amazon~40~Jasper County, IN~2026-06-15~nc3LI0mLanc~Amazon prides itself on opening data centers within 12 to 18 months^Seattle, WA~2026-06-03~Yh2HXUvGLiU~a data center to heat Amazon’s downtown campus
-co~Meta~17~El Paso, TX~2026-05-12~JDLSh7jlyuM~very similar to the one that Meta wants to create^Fayetteville, NC~2026-04-06~VSqxDlVl2_c~Facebook, Meta, they have a footprint
-co~Oracle~8~Joliet, IL~2026-03-16~6_vdRi8JqOc~Oracle purchases these chips to make these data centers^Capistrano Unified School District, CA~2025-12-17~Qm77Tg8GiSY~deal with Oracle to build an AI data center
-co~xAI~3~Memphis, TN~2026-03-24~x6Juak7L0p0~issues related to xAI and data centers and pollution issues^El Paso, TX~2026-05-12~JDLSh7jlyuM~the xAI data center that’s very similar to the one that Meta wants to create
-co~OpenAI~1~Joliet, IL~2026-03-16~6_vdRi8JqOc~OpenAI then purchases the capacity to use these
-pe~Elon Musk~2~Seattle, WA~2026-06-03~Yh2HXUvGLiU~Elon Musk and his ex-A.I. company brought the construction^Ypsilanti, MI~2026-05-04~fD2E6oHS5k4~against Elon Musk data centers. So he’s got two data centers
-pe~Donald Trump~1~Centralia, MO~2026-05-18~3cUC_YnIimY~President Trump wrote the law about the data center?
-pe~Jeff Bezos~1~Jasper County, IN~2026-06-15~nc3LI0mLanc~ridiculous that we are allowing this. Jeff Bezos
-pe~Kevin O’Leary, likely~1~Northglenn, CO~2026-05-11~H6OUo-Hs3R4~Utah right now is fighting against Kevin O.
-pe~Peter Thiel, likely~1~Reno, NV~2026-05-14~cPig-u0V4n0~also paying for Sam A.’s and Peter T.?
-pe~Sam Altman, likely~1~Reno, NV~2026-05-14~cPig-u0V4n0~also paying for Sam A.’s and Peter T.?`.split('\n').map((x) => { const i = x.split('~'), at = i.slice(3).join('~').split('^').map((y) => { const p = y.split('~'); return { place: p[0], when: fmt(p[1]), vid: p[2], say: p[3] }; }); return { kind: i[0], name: i[1], n: Number(i[2]), at }; });
+// Who speakers name when they talk about data centers. Numbers are public comments, from communityone.com/api/data-centers/comment-metrics?year=2026 on Dec 27, 2026. The quotes are passages found by search, so they are examples, not the counted comments.
+const NAMED = `co~Meta or Facebook~99~El Paso, TX~2026-05-12~JDLSh7jlyuM~very similar to the one that Meta wants to create^Fayetteville, NC~2026-04-06~VSqxDlVl2_c~Facebook, Meta, they have a footprint
+co~Amazon~72~Jasper County, IN~2026-06-15~nc3LI0mLanc~Amazon prides itself on opening data centers within 12 to 18 months^Seattle, WA~2026-06-03~Yh2HXUvGLiU~a data center to heat Amazon’s downtown campus
+co~Google~71~Jasper County, IN~2026-06-15~Ddbvdv466HU~I also live by a Google AI data center in my backyard^Columbus, GA~2026-06-02~t6fcT8FKhfw~with a Google data center, they didn’t go after them for anything^Douglas County, NE~2026-06-02~egzC5xyE1wM~large commercial properties like Google’s new data center
+co~Microsoft~37~Dunkirk, NY~2026-06-02~MWnvgVRpQvg~you think of an Amazon, you think of a Microsoft^Oklahoma City, OK~2026-05-26~vTxh2u5Cdvk~major data centers like uh Amazon Web Services or Microsoft Azure
+co~Blackstone or QTS~32~
+co~OpenAI or ChatGPT~24~Joliet, IL~2026-03-16~6_vdRi8JqOc~OpenAI then purchases the capacity to use these
+co~xAI or Grok~9~Memphis, TN~2026-03-24~x6Juak7L0p0~issues related to xAI and data centers and pollution issues^El Paso, TX~2026-05-12~JDLSh7jlyuM~the xAI data center that’s very similar to the one that Meta wants to create
+co~Nvidia~8~
+co~Anthropic or Claude~7~
+co~Oracle~6~Joliet, IL~2026-03-16~6_vdRi8JqOc~Oracle purchases these chips to make these data centers^Capistrano Unified School District, CA~2025-12-17~Qm77Tg8GiSY~deal with Oracle to build an AI data center
+pe~Elon Musk~17~Seattle, WA~2026-06-03~Yh2HXUvGLiU~Elon Musk and his ex-A.I. company brought the construction^Ypsilanti, MI~2026-05-04~fD2E6oHS5k4~against Elon Musk data centers. So he’s got two data centers
+pe~Jeff Bezos~3~Jasper County, IN~2026-06-15~nc3LI0mLanc~ridiculous that we are allowing this. Jeff Bezos
+pe~Peter Thiel~3~Reno, NV~2026-05-14~cPig-u0V4n0~also paying for Sam A.’s and Peter T.?
+pe~Sam Altman~3~Reno, NV~2026-05-14~cPig-u0V4n0~also paying for Sam A.’s and Peter T.?
+pe~Bill Gates~2~
+pe~Mark Zuckerberg~2~
+pe~Larry Ellison~1~`.split('\n').map((x) => { const i = x.split('~'), at = i.slice(3).join('~').split('^').filter(Boolean).map((y) => { const p = y.split('~'); return { place: p[0], when: fmt(p[1]), vid: p[2], say: p[3] }; }); return { kind: i[0], name: i[1], n: Number(i[2]), at }; });
 // Speakers whose role or name is known: reel moments checked against the recording, plus two people who gave their names in the transcript.
 const VOICES = { dc: ['r1'], str: ['r2'], flock: ['r4'] };
 const SELF = { dc: [['Steve W.', 'Jasper County, IN', '2026-06-15', 'nc3LI0mLanc', 'I’m joining to speak about local accountability and the data center project'], ['Russell S.', 'Grant County, IN', '2026-06-10', 'fBPiPZlRIxo', 'all of Eastern Seaborn has shut down new data centers']] };
@@ -3348,10 +3352,10 @@ class Component extends DCLogic {
         groups: G.map(([k, l]) => ({ l, n: k === 'all' ? V.length : V.filter((v) => v.g === k).length, on: s.vg === k ? 'true' : 'false', cls: 'pill' + (s.vg === k ? ' on' : ''), go: () => set({ vg: k }) })),
         rows: L.map((v) => ({ ...v, quote: '“' + v.say + '”', cls: 'vtag ' + v.g, at: v.t ? '▶ Play at ' + clock(v.t) : '▶ Play the meeting', play: () => this.playAt(v.vid, v.t) })), empty: V.length && !L.length ? 'No speakers match. Try another word or choose Everyone.' : '',
         kinds: [['co', 'Companies'], ['pe', 'People']].map(([k, l]) => ({ l, on: s.nk === k ? 'true' : 'false', cls: 'pill' + (s.nk === k ? ' on' : ''), go: () => set({ nk: k, np: '' }) })),
-        bars: B.map((x) => ({ name: x.name, n: x.n, w: 'width:' + Math.max(2, x.n / top * 100) + '%', cls: 'whobar' + (s.nk === 'pe' ? ' pe' : '') + (s.np === x.name ? ' on' : ''), on: s.np === x.name ? 'true' : 'false', say: x.name + ', ' + plural(x.n, 'meeting'), go: () => set({ np: s.np === x.name ? '' : x.name }) })),
-        cap: s.nk === 'co' ? 'Meetings a search finds with the name and “data center” in them, all places. These aren’t checked one by one.' : 'Meetings we found so far, all places. This list is far from complete.',
-        note: s.nk === 'co' ? '' : 'Our transcripts shorten last names to protect the public, and that hides public figures too. “Likely” means we matched a shortened name, like “Sam A.”, by what was said around it.',
-        pick: P ? { head: 'What people said about ' + short(P.name), count: P.n > P.at.length ? 'Showing ' + P.at.length + ' of ' + P.n + ' meetings.' : '', rows: P.at.map((a) => ({ place: long(a.place), when: a.when, quote: '“' + a.say + '”', play: () => this.playAt(a.vid, 0) })) } : null, hasPick: Boolean(P), noPick: !P, clear: () => set({ np: '' }) }; })();
+        bars: B.map((x) => ({ name: x.name, n: x.n, w: 'width:' + Math.max(2, x.n / top * 100) + '%', cls: 'whobar' + (s.nk === 'pe' ? ' pe' : '') + (s.np === x.name ? ' on' : ''), on: s.np === x.name ? 'true' : 'false', say: x.name + ', ' + plural(x.n, 'comment'), go: () => set({ np: s.np === x.name ? '' : x.name }) })),
+        cap: 'Public comments that name them, out of 2,421 about data centers in 2026.',
+        note: s.nk === 'co' ? 'Matched by keyword. Some “Facebook” comments only mention seeing a post there.' : 'Matched by keyword. Only names on our list of public figures are counted, never private people.',
+        pick: P ? { head: 'What people said about ' + short(P.name), count: P.at.length ? 'Examples from meeting captions. Last names may be shortened.' : 'We don’t have a quote loaded for this one yet.', rows: P.at.map((a) => ({ place: long(a.place), when: a.when, quote: '“' + a.say + '”', play: () => this.playAt(a.vid, 0) })) } : null, hasPick: Boolean(P), noPick: !P, clear: () => set({ np: '' }) }; })();
     const chat = scr !== 'chat' ? null : (() => { const ask = (t) => { const x = t.trim(); if (!x) return; set({ cm: s.cm.concat([{ q: x }]), cd: '' }); setTimeout(() => { const el = document.getElementById('chat-log'); const l = el && el.querySelectorAll('.cq'); if (l && l.length) el.scrollTop += l[l.length - 1].getBoundingClientRect().top - el.getBoundingClientRect().top - 12; }, 60); };
       return { q: s.cd, set: (e) => set({ cd: e.target.value }), send: (e) => { e.preventDefault(); ask(s.cd); }, close: (e) => { if (this.trail && this.here > 0) history.back(); else this.go('feed'); }, empty: !s.cm.length, some: s.cm.length > 0, again: () => set({ cm: [], cd: '' }),
         by: ['Google', 'Facebook', 'GitHub'].map((n) => ({ name: 'Continue with ' + n, go: () => window.C1Test.set({ auth: 'in' }) })),
