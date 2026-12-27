@@ -1170,14 +1170,14 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
       <sc-for list="{{posts}}" as="c" hint-placeholder-count="4">
         <sc-if value="{{c.group}}" hint-placeholder-val="{{ false }}"><h2 class="grp">{{c.group}}</h2></sc-if>
         <article class="card post" data-testid="feed-story">
-          <sc-if value="{{c.because}}" hint-placeholder-val="{{ false }}"><div class="why">{{c.because}}</div></sc-if>
+          <sc-if value="{{c.because}}" hint-placeholder-val="{{ false }}"><div class="why" style="padding-bottom:10px">{{c.because}}</div></sc-if>
           <div class="story-card story-card--linked" style="--i:{{c.turn}}">
             <img class="story-card__picture" src="{{c.cover}}" alt="{{c.coverAlt}}" loading="{{c.load}}" decoding="async" onError="{{noPic}}">
             <div class="story-card__scrim" aria-hidden="true"></div>
             <div class="story-card__text">
               <p class="story-card__kicker"><span class="{{c.kcls}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.kicon}}"/></svg><span>{{c.kindName}}</span></span><span class="story-card__subject">{{c.topic}}</span></p>
               <h2 class="story-card__title"><a href="#meeting" onClick="{{c.toMeet}}">{{c.head}}</a></h2>
-              <p class="story-card__subtitle"><button class="story-card__place" onClick="{{c.open}}">{{c.place}}</button> · {{c.body}} · {{c.day}}</p>
+              <p class="story-card__subtitle"><button class="story-card__place" onClick="{{c.open}}">{{c.place}}</button> · {{c.body}} · <span style="white-space:nowrap">{{c.day}}</span></p>
               <div class="story-card__meta"><p class="story-card__outcome"><span class="{{c.chip}}">{{c.out}}</span><span>{{c.votes}}</span></p></div>
             </div>
             <p class="story-card__credit"><sc-if value="{{c.hasPic}}" hint-placeholder-val="{{ true }}">{{c.credit}}</sc-if><sc-if value="{{c.drawn}}" hint-placeholder-val="{{ false }}">AI illustration, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, via Google Gemini</sc-if></p>
@@ -3324,7 +3324,7 @@ class Component extends DCLogic {
     if (s.pill === 'For you') { const wait = feed, out = []; while (wait.length) { const two = out.slice(-2).map((d) => d.place), m = mine(wait[0]); let i = wait.findIndex((d) => mine(d) === m && !two.includes(d.place)); out.push(wait.splice(Math.max(0, i), 1)[0]); } feed = out; }
     if (s.pill === 'Contested') feed = feed.filter((d) => d.no > 0);
     if (s.pill === 'Raised Eyebrows') feed = []; if (s.pill === 'Saved') feed = feed.filter((d) => s.saved[d.key]);
-    const posts = feed.slice(0, s.shown).map((d) => ({ ...d, kindName: d.news ? 'News' : 'Public meeting', kcls: 'story-card__tag story-card__tag--' + (d.news ? 'news' : 'meeting'), kicon: d.news ? KICON.news : KICON.meeting,
+    const posts = feed.slice(0, s.shown).map((d) => ({ ...d, kindName: 'Public meeting', kcls: 'story-card__tag story-card__tag--meeting', kicon: KICON.meeting,
       chip: 'story-card__chip' + (/^(Approved|Adopted|Passed)/.test(d.out) ? ' story-card__chip--approved' : /^(Delayed|Deferred)/.test(d.out) ? ' story-card__chip--held' : /^Denied/.test(d.out) ? ' story-card__chip--denied' : ''),
       votes: d.yes != null ? d.yes + '–' + d.no + ' vote' : d.news && d.x.unan ? 'Unanimous' : !d.news && /Approved|Denied/.test(d.out) ? 'No count on the record' : '',
       day: new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...(d.date.slice(0, 4) === String(new Date().getFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' }),
