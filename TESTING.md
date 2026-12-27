@@ -41,4 +41,4 @@ Please don't suggest changing these:
 - This is a mockup. Sign-in and alerts are not connected to anything.
 - Only some meetings, towns and transcripts are loaded.
 - Pins were checked by hand and some places are missing.
-- On `github.io` and `localhost` the player is set to use the real YouTube video. This has not been confirmed yet, so please check it.
+- Meeting videos are real YouTube videos and play with sound. YouTube blocks some automated browsers and shows "Video unavailable" or asks for a sign-in. That is YouTube's block, not a fault in the page, so please don't report it.

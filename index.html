@@ -2444,10 +2444,15 @@ class Component extends DCLogic {
   mapPlay(k, only) { this.ms = 0; this.setState({ rsaid: false, mo: k, cue: 0, paused: false, more: false, only }); }
   zoomBy(side, to, end) { const w = this.win, gap = Math.min(end, Math.max(2, end * .04)); if (side === 0) this.setState({ z0: Math.max(0, Math.min(to, w[1] - gap)), z1: w[1] }); else this.setState({ z0: w[0], z1: Math.min(end, Math.max(to, w[0] + gap)) }); }
   zoomGrab(side, end) { return (e) => { e.preventDefault(); const box = e.currentTarget.parentNode.getBoundingClientRect(), mv = (x) => this.zoomBy(side, (x.clientX - box.left) / box.width * end, end), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); }; window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); }; }
-  playAt(v, t) { this.from = document.activeElement; this.pt = t; this.setState({ pv: { v, t }, pmax: false, ps: t, pgo: true }); }
+  playAt(v, t) { this.from = document.activeElement; this.pt = t; this.ytHeard = false; this.setState({ pv: { v, t }, pmax: false, ps: t, pgo: true }); }
   // Full screen where the browser allows it; otherwise the player fills the page.
   playBig(on) { this.setState({ pmax: on }); const f = this.pvEl && this.pvEl.querySelector('.pvframe'); try { if (on && f && f.requestFullscreen) { const p = f.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) { /* stays page-sized */ } }
-  playTo(t) { this.pt = t; this.setState({ ps: Math.floor(t), pgo: true }); }
+  playTo(t) { this.pt = t; this.setState({ ps: Math.floor(t), pgo: true }); if (this.ytLive()) { this.ytSay('seekTo', [t, true]); this.ytSay('playVideo', []); } }
+  // Where the real video can play, the transcript follows the video's own clock, and tapping a line moves the video.
+  ytLive() { return Boolean(this.state.pv) && EMBEDS.test(location.hostname); }
+  ytFrame() { const f = this.pvEl && this.pvEl.querySelector('iframe'); return f && f.contentWindow; }
+  ytSay(func, args) { const w = this.ytFrame(); if (w) w.postMessage(JSON.stringify(func ? { event: 'command', func, args } : { event: 'listening', id: 1 }), 'https://www.youtube-nocookie.com'); }
+  ytHear(e) { if (!this.ytLive() || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || e.source !== this.ytFrame()) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; } this.ytHeard = true; const t = d && d.info && d.info.currentTime; if (typeof t !== 'number' || (!t && this.state.ps > 2)) return; this.pt = t; const n = Math.floor(t); if (n !== this.state.ps) this.setState({ ps: n }); }
   partGo(k) { this.ms = 0; this.setState({ mo: k, cue: 0, paused: false, more: false }); }
   part() { const c = this.pool()[this.at()]; return c && (c.parts[this.state.mo] || c.parts[0]); }
   skipReel() {
@@ -2466,6 +2471,7 @@ class Component extends DCLogic {
   }
   beat() {
     const now = Date.now(), dt = Math.min(300, now - this.was); this.was = now;
+    if (this.ytLive()) { if (!this.ytHeard && Date.now() - (this.ytAsk || 0) > 500) { this.ytAsk = Date.now(); this.ytSay(''); } return; }
     if (this.state.pv) { if (this.state.pgo && !(typeof document !== 'undefined' && document.hidden)) { this.pt += dt / 1000; const n = Math.floor(this.pt), end = recOf(this.state.pv.v).end; if (end && n >= end) this.setState({ pgo: false }); else if (n !== this.state.ps) this.setState({ ps: n }); } return; }
     const s = this.state; if (s.screen !== 'reels' || s.q.trim() || s.paused || s.more || s.rsaid || this.g || (typeof document !== 'undefined' && document.hidden)) return;
     const c = this.part(), all = this.pool()[this.at()]; if (!c) return;
@@ -2733,7 +2739,7 @@ class Component extends DCLogic {
         months: GMON.map((w, i) => ({ t: w.split(' ')[0].slice(0, 3), say: w, cls: 'gmon' + (s.gmo === i ? ' on' : ''), on: s.gmo === i ? 'true' : 'false', go: () => set({ gmo: s.gmo === i ? -1 : i }), bars: SAID.m.map((m, j) => ({ m, j })).filter((x) => x.m.when === w).map(({ m, j }) => { const sum = m.v.reduce((a, b) => a + b, 0), out = (s.gpl && m.place !== s.gpl) || (s.gst && !m.place.endsWith(', ' + s.gst)); return { cls: 'gbar' + (out ? ' off' : ''), h: 'height:' + Math.round(14 + 92 * m.n / big) + 'px', say: long(m.place) + ', ' + w + ', ' + plural(m.n, 'speaker'), go: () => this.geoTown(m.place), segs: m.v.map((n, i) => ({ s: 'flex:' + (n / sum).toFixed(3) + ';background:' + HUE12[i] + (k >= 0 && k !== i ? ';opacity:.16' : '') })).filter((x, i) => m.v[i]) }; }) })),
         allMo: s.gmo >= 0, clearMo: () => set({ gmo: -1 }), note: G ? 'The outline is the real ' + (G.k === 'city' ? 'city' : 'county') + ' limit from the Census Bureau. Dashed lines are counties. The color is the subject people raised most, not a spot in town.' : 'Taller means more people spoke. The color is the subject they raised most.' }; })();
     const pv = s.pv ? (() => { const R = recOf(s.pv.v), n = s.ps; let k = -1; R.lines.forEach((l, i) => { if (l[0] <= n) k = i; }); const on = k >= 0 && n - R.lines[k][0] < 9, near = R.lines.some((l) => l[0] >= n - 9 && l[0] < n + 40), live = typeof location !== 'undefined' && EMBEDS.test(location.hostname);
-      return { title: R.title, sub: [R.sub, s.pv.t ? 'from ' + clock(s.pv.t) : ''].filter(Boolean).join(' · '), live, mock: !live, src: 'https://www.youtube-nocookie.com/embed/' + s.pv.v + '?autoplay=1&rel=0&playsinline=1' + (s.pv.t ? '&start=' + s.pv.t : ''), pic: R.pic, picCls: 'pvpic' + (R.tall ? ' tall' : ''), noPic: !R.pic, place: R.place, cap: on ? R.lines[k][1].replace(/^— /, '') : near ? '' : 'The captions for this part aren’t loaded in this mockup.', capCls: on ? 'pvcap' : 'pvcap quiet',
+      return { title: R.title, sub: [R.sub, s.pv.t ? 'from ' + clock(s.pv.t) : ''].filter(Boolean).join(' · '), live, mock: !live, src: 'https://www.youtube-nocookie.com/embed/' + s.pv.v + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (s.pv.t ? '&start=' + s.pv.t : ''), pic: R.pic, picCls: 'pvpic' + (R.tall ? ' tall' : ''), noPic: !R.pic, place: R.place, cap: on ? R.lines[k][1].replace(/^— /, '') : near ? '' : 'The captions for this part aren’t loaded in this mockup.', capCls: on ? 'pvcap' : 'pvcap quiet',
         cls: 'pv' + (s.pmax ? ' max' : ''), big: s.pmax, small: !s.pmax, bigLab: s.pmax ? 'Leave full screen' : 'Full screen', grow: () => this.playBig(!s.pmax), go: s.pgo, idle: !s.pgo, lab: s.pgo ? 'Pause' : 'Play', toggle: () => set({ pgo: !s.pgo }), now: clock(n) + (R.end ? ' / ' + clock(R.end) : ''), hasEnd: Boolean(R.end), end: R.end, ps: n, seek: (e) => this.playTo(Number(e.target.value)), back: () => this.playTo(Math.max(0, n - 10)), fwd: () => this.playTo(R.end ? Math.min(R.end - 1, n + 10) : n + 10), out: yt(s.pv.v, n), close: () => set({ pv: null, pgo: false }),
         lines: R.lines.map((l, i) => ({ at: clock(l[0]), w: l[1], cls: 'pvl' + (on && i === k ? ' on' : ''), cur: on && i === k ? 'true' : undefined, go: () => this.playTo(l[0]) })), hasLines: R.lines.length > 0, count: plural(R.lines.length, 'line') + ' loaded here · tap to jump' }; })() : null;
     const RO = ROLLS[M1.mid], vm = RO && RO.who[s.vm] ? s.vm : '', last = (k) => RO.who[k][0].replace(', Jr.', '').split(' ').pop();
@@ -2917,7 +2923,7 @@ class App extends Component {
       if (p.screen === 'maps' || p.screen === 'state') more.st = p.st;
       this.setState(more, () => { const y = this.tops[v.i] || 0; setTimeout(() => { if (window.scrollTo) window.scrollTo(0, y); }, 0); });
     };
-    try { history.scrollRestoration = 'manual'; this.write('replaceState'); window.addEventListener('popstate', this.onBack); } catch (e) { this.trail = null; }
+    try { history.scrollRestoration = 'manual'; this.write('replaceState'); this.onYt = (e) => this.ytHear(e); window.addEventListener('message', this.onYt); window.addEventListener('popstate', this.onBack); } catch (e) { this.trail = null; }
     this.store(); this.netSync(); this.geoSync();
   }
   write(how) { history[how]({ c1: { i: this.here, trail: this.trail.slice(0, this.here + 1), spot: spot(this.state), q: this.state.q } }, ''); }
@@ -2958,7 +2964,7 @@ class App extends Component {
     this.follow(); this.store(); this.netSync(); this.geoSync();
     if (this.pvEl && o.ps !== this.state.ps) { const l = this.pvEl.querySelector('.pvl.on'), b = this.pvEl.querySelector('.pvlist'); if (l && b && l !== this.pvOn) { this.pvOn = l; b.scrollTop = l.offsetTop - b.clientHeight / 3; } }
   }
-  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('popstate', this.onBack); window.c1Watch = null; }
+  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('popstate', this.onBack); window.removeEventListener('message', this.onYt); window.c1Watch = null; }
 }
 const start = (saved) => ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(App, { saved: saved && saved.screen ? saved : remembered() }));
 const hot = window.claude && window.claude.hot;
