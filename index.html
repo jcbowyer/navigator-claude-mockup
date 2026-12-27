@@ -216,6 +216,7 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .dlinks a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
 .mrow{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 0;border-bottom:1px solid #e7e5e4;text-decoration:none;color:#1c1917}
 .mrow:hover{color:#0f766e}
+.pills.rkinds{flex-wrap:wrap !important;overflow:visible !important;margin:0 !important;padding:0 !important}.rkinds small{font-weight:600;opacity:.8;margin-left:3px}
 .tiles.phoneonly{display:none}
 .reels{flex:1000 0 auto;background:#1c1917;display:flex;justify-content:center;align-items:center;padding:16px}
 .rwrap{position:relative;width:100%;max-width:430px;height:clamp(560px,calc(100dvh - 104px),860px)}
@@ -1589,6 +1590,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
   <sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
   <div class="body one">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap"><h1 class="h1">{{searchTitle}}</h1><button class="link" onClick="{{clear}}">{{backLabel}}</button></div>
+    <div class="pills rkinds" role="group" aria-label="Filter by type"><sc-for list="{{rKinds}}" as="k" hint-placeholder-count="6"><button class="{{k.cls}}" onClick="{{k.go}}" aria-pressed="{{k.on}}">{{k.label}} <small>{{k.n}}</small></button></sc-for></div>
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
       <section class="card pad">
         <h2 class="cap">{{g.title}}</h2>
@@ -2673,7 +2675,112 @@ const evRow = (x, iso) => { const [a, b] = x.e[0].split('/'), at = a < iso ? iso
   return { iso: at, mon: MON[d.getUTCMonth()].slice(0, 3), day: String(d.getUTCDate()).padStart(2, '0'), wd: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }), time, name: x.e[1], where: spot + (spot.includes(town) ? '' : ' · ' + long(x.place)), url: x.e[3] || '', plain: !x.e[3],
     cal: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.e[1]) + '&dates=' + ymd(new Date(a + 'T12:00:00Z')) + '/' + ymd(end) + '&location=' + encodeURIComponent(spot + ', ' + x.place) + '&details=' + encodeURIComponent([time, x.e[3]].filter(Boolean).join('\n')) }; };
 const NOFILT = { st: '', pl: '', topic: '', body: '', out: '', when: '', vid: false, tx: false, split: false };
-const HINT = { Events: 'Try storytime', Everything: 'Town or topic', Meetings: 'Town or council', Decisions: 'Try rezoning', Officials: 'Try Moreman or mayor', Towns: 'Try Auburn', Topics: 'Try data centers', Nonprofits: 'Try food bank' };
+// Search types from the live site that had no records here: legislation, documents, questions, grants and causes. Read from communityone.com on Dec 27, 2026; titles are shortened. Kind~title~details~link~extra words to match.
+const FURL = { o: (x) => 'https://openstates.org/' + x + '/', b: (x) => SITE + 'bills/' + x, q: (x) => SITE + 'policy-question/' + x, g: (x) => 'https://www.grants.gov/search-results-detail/' + x, p: (x) => 'https://projects.propublica.org/nonprofits/search?q=' + x };
+const FKIND = { L: 'Legislation', D: 'Documents', Q: 'Questions', G: 'Grants', C: 'Causes' };
+const FINDS = `L~Electric utilities: Public Service Commission review of contracts with large data centers~Alabama SB 270 · State bill · Last action: Enacted, Apr 17, 2026~o:al/bills/2026rs/SB270~data center power
+L~Public water systems must tell the State Health Officer when fluoride levels change~Alabama SB 180 · State law · Act 2018-547~o:al/bills/2018rs/SB180~water fluoridation
+L~Data center equipment sales tax exemption, repeal~Georgia SB 410 · State bill · Passed one chamber~o:ga/bills/2025_26/SB410~data center taxes
+L~Keep data center power costs out of other customers’ rates~Georgia SB 34 · State bill · Pending~o:ga/bills/2025_26/SB34~data center electric bills public service commission
+L~Data Center Impact Assessment and Development Moratorium Act of 2026~Georgia HB 1059 · State bill · Pending~o:ga/bills/2025_26/HB1059~data center pause
+L~Pause on building new data centers~Georgia HB 1012 · State bill · Pending~o:ga/bills/2025_26/HB1012~data center moratorium
+L~The Data Center Transparency Act~Georgia SB 421 · State bill · Pending~o:ga/bills/2025_26/SB421~
+L~No secrecy agreements about electricity or water use~Georgia SB 436 · State bill · Pending~o:ga/bills/2025_26/SB436~data center nondisclosure
+L~Limits on using license plate reader information~New York S 7713 · State bill · Passed one chamber~o:ny/bills/2025-2026/S7713~flock cameras alpr
+L~Policies required for license plate reader systems~New York A 563 · State bill · Passed one chamber~o:ny/bills/2025-2026/A563~flock cameras alpr
+L~Automated license plate recognition systems~California SB 1013 · State bill · Last action: hearing set, Apr 24, 2026~o:ca/bills/20252026/SB1013~flock cameras alpr reader
+L~How long police keep license plate reader records~Illinois SB 3257 · State bill · Pending~o:il/bills/104th/SB3257~flock cameras alpr retention
+L~An act relating to privacy protection~Kentucky HB 58 · State law · Enacted Apr 10, 2026~o:ky/bills/2026RS/HB58~flock cameras alpr license plate reader
+L~An act relating to public safety~Oregon SB 1516 · State law · Enacted Apr 6, 2026~o:or/bills/2026R1/SB1516~flock cameras alpr license plate reader
+L~Reactivation of license plate reader cameras~Sedro-Woolley, Washington · Ordinance · Approved~b:899a1af6138e84406d593278084c5e07~flock cameras alpr
+L~State homeland security grant for license plate readers~Camden County, Georgia · Grant award · Approved~b:0a2b5fe4d70a288df058d1c3a60f066d~flock cameras alpr
+L~Comprehensive data center ordinance~Birmingham, Alabama · Ordinance · Proposed~b:9c61a11952a8d7ba9409c82250047b47~
+L~Data center expansion, with a closed-loop cooling condition (Project Apollo)~Auburn, Alabama · Resolution 10A3 · Approved with condition~b:ce4f7aa58b8c7bba20c545b4e1cefc8e~
+L~Moratorium on data centers~Manitowoc County, Wisconsin · Ordinance 2026-2028-10 · Adopted~b:41b20a6308d6cd2a384f454ce2fd7342~pause
+L~Temporary moratorium on data centers~Brooks County, Georgia · Resolution 26R26 · Adopted~b:271e531b3f3967e39fed0c40a2a9887e~pause
+L~Temporary moratorium on data center permits~Bulloch County, Georgia · Resolution · Adopted~b:999a55af9908767b0b82a24e8e6ca84a~pause
+L~Zoning amendment to prohibit data centers~Bulloch County, Georgia · Zoning amendment · Initiated~b:5ab19bebf665e36016162ebc6e77e749~
+L~Rules for building and running data centers~Jefferson, Wisconsin · Ordinance 3-26 · Adopted~b:a2229767d77866815124b8c03a684b14~zoning
+L~Data center regulations~DeKalb County, Georgia · Text amendment 2025-0972 · Under review~b:afef07daf99b3daeada73274bc37090c~zoning
+L~Study of data center health and environmental effects~DeKalb County, Georgia · Resolution 2026-0244 · Deferred~b:70771edba010d74fe9db708f76f7245d~
+L~Zoning rules for data centers and telecommunications~Denison, Texas · Ordinance~b:420fe2ee753e0913713e9a3c7b4cbf4c~
+L~Data center siting rules~Hancock County, Indiana · Ordinance · Proposed~b:f6fa37cebe78080d2e13ede4bddbed21~zoning
+L~Temporary moratorium on data centers~Camden County, Georgia · Resolution · Tabled for review~b:a43b0808472e6d2df6f0c9c9712192b1~pause
+L~Short-term rental rules: licenses, districts and penalties~Stillwater, Oklahoma · Ordinance 364 · Tabled~b:732f8f069cf29b51c2c4e9d1e2d19445~airbnb housing
+L~Zoning changes for short-term rentals~Darien, Illinois · Zoning revisions · Sent to the Planning and Zoning Commission~b:a676b7676ca495b823be71f143edd165~airbnb housing
+L~Short-term rentals allowed in residential zones~New Jersey · Ordinance 2020-001 · Introduced~b:b47bea95ae3004a6a2fc6318171ea94d~airbnb housing zoning
+L~Short-term rental overlay district~Mississippi · Ordinance · First reading~b:26af107c9897984bf89762e735c872d7~airbnb housing zoning
+L~Zoning amendment seven: quick service restaurants and drive-throughs~Tuscaloosa, Alabama · Zoning amendment · Adopted~b:8fd076cb46837f270133c9a1eefe6567~
+L~Zoning for solar energy systems and rural homes~Auburn, Alabama · Ordinance · Under consideration~b:1bae93d0ca768f7622ac57d18983aba3~
+L~Zoning change for a convenience store with a drive-thru~Birmingham, Alabama · ZAC 2026-2 · Withdrawn~b:ab6d7882aec41e10b39bafcf8e9822dc~
+L~No more newspaper notices for zoning hearings~Dothan, Alabama · Ordinance 2026-131 · Passed~b:eef397fb547d7c1ca3746320c3571133~public hearing
+L~New zoning ordinances and zoning map~Lincoln, Alabama · Ordinance 2015-11 · Adopted~b:c04bad2eb488aa98e2e91b12a789f2ea~
+L~Fair and open housing~Wisconsin statute adopted by a city · Ordinance 1222 · Adopted~b:d29c6f9f04e0a3510865b1092e236db1~
+L~Multi-family housing project financing~Georgia · Resolution R-1901-06 · Approved~b:e32be12141c6c237268312e17483ecc5~apartments
+D~Administration Committee agenda~Tuscaloosa, Alabama · Feb 3, 2026~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5733~zoning code updates parking
+D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Jan 26, 2026~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5817~
+D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Dec 17, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5727~
+D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Nov 24, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5726~
+D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Oct 27, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5725~
+D~Board of Commissioners agenda~DeKalb County, Georgia · Nov 10, 2026~https://dekalbcountyga.legistar1.com/dekalbcountyga/meetings/2026/11/4497_A_Board_of_Commissioners_26-11-10_Agenda.pdf~data center study moratorium
+D~Board of Commissioners agenda~DeKalb County, Georgia · Jun 23, 2026~https://dekalbcountyga.legistar1.com/dekalbcountyga/meetings/2026/6/4479_A_Board_of_Commissioners_26-06-23_Agenda.pdf~data center zoning
+D~Board of Commissioners minutes~Dakota County, Minnesota · Apr 7, 2026~https://dakota.legistar1.com/dakota/meetings/2026/4/1438_M_Board_of_Commissioners_26-04-07_Minutes.pdf~data center public comments
+D~City Plan Commission minutes~Milwaukee, Wisconsin · Sep 28, 2026~https://milwaukee.legistar1.com/milwaukee/meetings/2026/9/13559_M_CITY_PLAN_COMMISSION_26-09-28_Meeting_Minutes.pdf~data center pause
+D~Zoning, Neighborhoods and Development Committee minutes~Milwaukee, Wisconsin · Oct 6, 2026~https://milwaukee.legistar1.com/milwaukee/meetings/2026/10/13445_M_ZONING%2C_NEIGHBORHOODS___DEVELOPMENT_COMMITTEE_26-10-06_Meeting_Minutes.pdf~data center pause housing
+D~Finance and Personnel Committee minutes~Milwaukee, Wisconsin · Oct 28, 2026~https://milwaukee.legistar1.com/milwaukee/meetings/2026/10/13461_M_FINANCE___PERSONNEL_COMMITTEE_26-10-28_Meeting_Minutes.pdf~license plate reader contracts flock cameras alpr
+D~City Council agenda~Cleveland, Ohio · Jul 15, 2026~https://cityofcleveland.legistar1.com/cityofcleveland/meetings/2026/7/3904_A_City_Council_26-07-15_Agenda.pdf~license plate reader flock cameras alpr police
+Q~Should we allow new data centers?~Came up 25 times in 15 places~q:f7001f99695ccecb1e8df4ab0ee721fd~economic development
+Q~Should we allow short-term rentals?~Housing~q:5d4b7f1129e5f621ebd564cee31da0de~airbnb
+Q~Should we build bike lanes and paths?~Transportation~q:df5f46bc9c8a1e997a30baebd3eb068d~roads
+Q~Should police use automated license plate readers?~Came up 7 times in 7 places~q:2bcea4e521fd138a9df8c8435dc91910~flock cameras alpr public safety
+Q~Should the jurisdiction award no-bid contracts?~Came up once in 1 place~q:cc6c76b088c72341e19abfda1b6807dd~government spending
+Q~Should the jurisdiction cooperate with federal immigration enforcement?~Came up 3 times in 3 places~q:837749a442882af1e3c1445b9691e7de~public safety police
+G~ROSS Rapid Response Program~Department of Housing and Urban Development · Closes Jan 25, 2027~g:361206~housing resident services
+G~Family Unification Program~Department of Housing and Urban Development · Coming up, no close date yet~g:362319~housing vouchers
+G~Youth Homelessness funding~Department of Housing and Urban Development · Coming up, no close date yet~g:362002~housing
+G~Jobs Plus, fiscal year 2026~Department of Housing and Urban Development · Coming up, no close date yet~g:362012~housing employment
+G~Housing counseling and training~Department of Housing and Urban Development · Coming up, no close date yet~g:362014~
+G~Self-Help Homeownership Opportunity Program~Department of Housing and Urban Development · Coming up, no close date yet~g:362085~housing
+G~Continuum of Care Builds~Department of Housing and Urban Development · Coming up, no close date yet~g:362073~housing homeless
+G~Preservation and Reinvestment Initiative for Community Enhancement~Department of Housing and Urban Development · Coming up, no close date yet~g:362077~housing
+G~Healthy Homes Production Grant Program~Department of Housing and Urban Development · Coming up, no close date yet~g:362368~housing health
+G~Flood Mitigation Assistance Swift Current, fiscal year 2024~FEMA · Closes Dec 30, 2026~g:354620~storm water emergency
+G~Aquatic invasive species grants for Great Lakes states and tribes~Fish and Wildlife Service · Closes Dec 31, 2026~g:362498~water environment
+G~Agriculture education and workforce development~National Institute of Food and Agriculture · Closes Dec 31, 2026~g:361169~food farm
+G~Modernizing Senior Centers Resource Center~Administration for Community Living · Coming up, no close date yet~g:349548~aging
+G~Engaging Older Adults Resource Center~Administration for Community Living · Coming up, no close date yet~g:342847~senior aging
+C~Arts and culture~Nonprofits on ProPublica~p:arts~
+C~Education~Nonprofits on ProPublica~p:education~
+C~Environment~Nonprofits on ProPublica~p:environment~water climate
+C~Animals~Nonprofits on ProPublica~p:animals~
+C~Health~Nonprofits on ProPublica~p:health~
+C~Mental health~Nonprofits on ProPublica~p:mental+health~
+C~Diseases~Nonprofits on ProPublica~p:diseases~
+C~Medical research~Nonprofits on ProPublica~p:medical+research~
+C~Crime and legal~Nonprofits on ProPublica~p:crime~
+C~Employment~Nonprofits on ProPublica~p:employment~
+C~Food and agriculture~Nonprofits on ProPublica~p:food~food bank hunger
+C~Housing~Nonprofits on ProPublica~p:housing~homeless shelter
+C~Public safety~Nonprofits on ProPublica~p:public+safety~police fire emergency
+C~Recreation and sports~Nonprofits on ProPublica~p:recreation~parks pickleball
+C~Youth development~Nonprofits on ProPublica~p:youth+development~
+C~Human services~Nonprofits on ProPublica~p:human+services~family services
+C~International~Nonprofits on ProPublica~p:international~
+C~Civil rights~Nonprofits on ProPublica~p:civil+rights~
+C~Community~Nonprofits on ProPublica~p:community~neighborhood
+C~Philanthropy~Nonprofits on ProPublica~p:philanthropy~
+C~Science~Nonprofits on ProPublica~p:science~
+C~Social science~Nonprofits on ProPublica~p:social+science~
+C~Public affairs~Nonprofits on ProPublica~p:public+affairs~
+C~Religion~Nonprofits on ProPublica~p:religion~
+C~Mutual benefit~Nonprofits on ProPublica~p:mutual+benefit~`.split('\n').map((x) => { const p = x.split('~'), k = p[3].charAt(1) === ':' ? p[3].charAt(0) : ''; return { kind: FKIND[p[0]], name: p[1], sub: p[2], url: k ? FURL[k](p[3].slice(2)) : p[3], hay: p[1] + ' ' + p[2] + ' ' + p[4] + ' ' + FKIND[p[0]] }; });
+const FNOTE = { Legislation: 'State bills come from OpenStates. Local ordinances and resolutions were picked out of meetings by AI, so check the record.', Documents: 'These open the official agenda or minutes.', Questions: 'The same question, tracked across towns.', Grants: 'Open and upcoming federal grants, from Grants.gov. Check the dates there before you apply.', Causes: 'Opens a list of nonprofits by cause on ProPublica.' };
+// Words said on video: the captions loaded here, plus the short passages behind What people say.
+let VSAID = null;
+const vsaid = () => { if (VSAID) return VSAID; const out = [], seen = {}, add = (vid, t, w, place, when, x) => { const k = vid + w.slice(0, 24); if (!vid || seen[k]) return; seen[k] = 1; out.push({ name: '“' + w.replace(/^— /, '') + '”', sub: place + ' · ' + when + (t ? ' · at ' + clock(t) : ''), vid, t, hay: w + ' ' + place + ' ' + x }); };
+  DECS.forEach((d) => { if (d.vid && TX[d.key]) TX[d.key].split('|').forEach((x) => { const i = x.indexOf('~'); add(d.vid, Number(x.slice(0, i)), x.slice(i + 1), long(d.place), d.when, ''); }); });
+  Object.keys(SAYS).forEach((k) => { if (SAYS[k].short) SAYS[k].m.forEach((m) => add(m.vid, 0, m.say, long(m.place), m.when, SAYS[k].label + ' ' + SAYS[k].of)); }); return (VSAID = out); };
+const HINT = { Videos: 'Words said on video', Legislation: 'Try data center', Documents: 'Try zoning', Questions: 'Try rentals', Grants: 'Try housing', Causes: 'Try food',  Events: 'Try storytime', Everything: 'Town or topic', Meetings: 'Town or council', Decisions: 'Try rezoning', Officials: 'Try Moreman or mayor', Towns: 'Try Auburn', Topics: 'Try data centers', Nonprofits: 'Try food bank' };
 const ICON = { feed: 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z', reels: 'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM10 9l5 3-5 3z', town: 'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z', maps: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' };
 const LAYERS = { Meetings: { bins: [[6000, '#115e59', '#ffffff', '6,000 or more'], [4000, '#0f766e', '#ffffff', '4,000 to 5,999'], [2000, '#5fb8ad', '#1c1917', '2,000 to 3,999'], [500, '#a3dbd3', '#1c1917', '500 to 1,999'], [1, '#ccfbf1', '#1c1917', 'Under 500']] },
   'Data centers': { bins: [[3, '#0f766e', '#ffffff', '3 decisions'], [2, '#5fb8ad', '#1c1917', '2'], [1, '#a3dbd3', '#1c1917', '1'], [0, '#e7e5e4', '#57534e', 'None loaded']] },
@@ -3072,9 +3179,9 @@ class Component extends DCLogic {
 
     // search
     const q = s.q.trim(), kind = s.kind, want = (k) => kind === 'Everything' || kind === k;
-    const groups = []; let elsewhere = 0;
+    const groups = [], cnt = {}; let elsewhere = 0;
     if (searching) {
-      const add = (k, title, n, g) => { if (!n) return; if (want(k)) groups.push({ decs: [], links: [], btns: [], rest: '', note: '', all: () => {}, ...g, title: title + ' (' + n + ')' }); else elsewhere += n; };
+      const add = (k, title, n, g) => { if (!n) return; cnt[k] = (cnt[k] || 0) + n; if (want(k)) groups.push({ k, decs: [], links: [], btns: [], rest: '', note: '', all: () => {}, ...g, title: title + ' (' + n + ')' }); else elsewhere += n; };
       const dh = DECS.filter((d) => hit(q, [d.head, d.sum, long(d.place), d.place, d.topic, d.out, d.body].join(' ')));
       const o = (id, l, w) => some(id + kind + q.toLowerCase(), l, 4, w);
       const a = o('d', dh, 'decisions'); add('Decisions', 'News and decisions', dh.length, { decs: a.list.map(row), rest: a.rest, all: a.all });
@@ -3086,6 +3193,9 @@ class Component extends DCLogic {
       const pe = o('o', Object.keys(OFFS).filter((id) => hit(q, OFFS[id].name + ' ' + OFFS[id].seat + ' ' + long(OFFS[id].place) + ' ' + OFFS[id].place)).map((id) => ({ name: OFFS[id].name, sub: OFFS[id].seat + ', ' + long(OFFS[id].place), go: () => this.person(id) })), 'officials'); add('Officials', 'Officials', Object.keys(OFFS).filter((id) => hit(q, OFFS[id].name + ' ' + OFFS[id].seat + ' ' + long(OFFS[id].place) + ' ' + OFFS[id].place)).length, { btns: pe.list, rest: pe.rest, all: pe.all });
       const e = o('b', bodies, 'councils and boards'); add('Officials', 'Councils and boards', bodies.length, { btns: e.list, rest: e.rest, all: e.all });
       const nh = ORGS.filter((r) => hit(q, r[0] + ' ' + long(r[1]) + ' nonprofit')).map((r) => ({ name: r[0], sub: long(r[1]) + ' · ' + r[2], url: 'https://projects.propublica.org/nonprofits/organizations/' + r[3] })); add('Nonprofits', 'Nonprofits', nh.length, { links: nh, note: 'From IRS filings on ProPublica. Six nonprofits are loaded here.' });
+      const vh = vsaid().filter((v) => hit(q, v.hay)), vl = o('v', vh.map((v) => ({ name: v.name, sub: v.sub, go: () => this.playAt(v.vid, v.t) })), 'moments'); add('Videos', 'Said on video', vh.length, { btns: vl.list, rest: vl.rest, all: vl.all, note: 'From automatic captions, which can mishear.' });
+      [['Legislation', 'Legislation'], ['Documents', 'Meeting documents'], ['Questions', 'Questions towns keep facing'], ['Grants', 'Grants open now or coming up'], ['Causes', 'Causes']].forEach(([k, title]) => { const l = FINDS.filter((x) => x.kind === k && hit(q, x.hay)), w = o('f' + k, l, k === 'Legislation' ? 'bills and local laws' : k.toLowerCase()); add(k, title, l.length, { links: w.list, rest: w.rest, all: w.all, note: FNOTE[k] }); });
+      const ord = ['Decisions', 'Legislation', 'Meetings', 'Videos', 'Documents', 'Questions', 'Towns', 'Officials', 'Topics', 'Nonprofits', 'Grants', 'Causes'], at = (g) => ord.indexOf(g.k); groups.sort((x, y) => at(x) - at(y));
     }
     // officials, My towns, what you follow
     const ringOf = (id, dark) => { const o = OFFS[id], v = COUNC[o.place].votes, Y = dark ? '#7dd3fc' : '#0f766e', N = dark ? '#fb7185' : '#b91c1c', G0 = dark ? '#57534e' : '#d6d3d1'; if (!v.length) return 'background:' + G0; const p = 360 / v.length, seg = v.slice().sort((a, b) => a.no.includes(o.k) - b.no.includes(o.k)); return 'background:conic-gradient(' + seg.map((x, i) => (x.no.includes(o.k) ? N : x.yes.includes(o.k) ? Y : G0) + ' ' + (i * p).toFixed(1) + 'deg ' + ((i + 1) * p).toFixed(1) + 'deg').join(',') + ')'; };
@@ -3230,6 +3340,9 @@ class Component extends DCLogic {
       put('Events', 'Events', EVENTS.filter((x) => evLive(x) && hit(dw, [x.e[1], x.e[2], long(x.place)].join(' '))).slice(0, cap).map((x) => { const v = evRow(x, iso); return { name: v.name, sub: v.mon + ' ' + Number(v.day) + ' · ' + x.place, go: () => this.events(x.place, x.e[1]) }; }));
       put('Nonprofits', 'Nonprofits', ORGS.filter((o) => hit(dw, o[0] + ' ' + long(o[1]) + ' nonprofit')).slice(0, cap).map((o) => ({ name: o[0], sub: long(o[1]), go: () => { set({ kind: 'Nonprofits', q: o[0], dq: '', sp: '' }); this.top(); } })));
     }
+    if (dw) { const cap = kind === 'Everything' ? 2 : 8, put = (k, name, items) => { if (items.length && want(k)) spG.push({ name, items }); };
+      ['Legislation', 'Questions', 'Documents', 'Grants', 'Causes'].forEach((k) => put(k, k === 'Documents' ? 'Meeting documents' : k, FINDS.filter((x) => x.kind === k && hit(dw, x.hay)).slice(0, cap).map((x) => ({ name: x.name, sub: x.sub, go: () => { set({ sp: '' }); window.open(x.url, '_blank', 'noopener'); } }))));
+      put('Videos', 'Said on video', vsaid().filter((v) => hit(dw, v.hay)).slice(0, cap).map((v) => ({ name: v.name, sub: v.sub, go: () => { set({ sp: '' }); this.playAt(v.vid, v.t); } }))); }
     const nice = { feed: 'Feed', reels: 'Reels', town: 'Your town', maps: 'Maps', meetings: 'Meetings', events: 'Events', mission: 'Our mission', said: 'What people say', meeting: 'the meeting', state: NAMES[s.st] || 'Maps' };
     const on = (k) => scr === k || (k === 'maps' && scr === 'state');
     const goNav = { feed: () => this.go('feed'), reels: () => this.go('reels'), town: () => this.go('town', { asked: false }), maps: () => this.townMap(tk) };
@@ -3241,8 +3354,8 @@ class Component extends DCLogic {
       submit: (e) => { if (e && e.preventDefault) e.preventDefault(); if (liveQ) { set({ sp: '' }); return this.top(); } const w = s.dq.trim(), h = this.hits(w); if (!w) return set({ sp: 'types' }); if (h[0] && (kind === 'Everything' || kind === 'Towns')) return this.choose(h[0]); set({ q: w, dq: '', sp: '', open: '' }); this.top(); },
       clear: () => { set({ q: '', dq: '', open: '', sp: '' }); }, spClick: () => { if (!liveQ && !s.sp) set({ sp: s.dq.trim() ? 'hits' : 'types' }); }, spTypes: () => set({ sp: s.sp === 'types' ? '' : 'types' }), spClose: () => set({ sp: '' }), spKey: (e) => { if (e.key === 'Escape' && s.sp) set({ sp: '' }); },
       spOpen: Boolean(s.sp), spPick: s.sp === 'types', spHead: kind === 'Towns' ? 'Towns loaded here' : 'Suggested searches',
-      spKinds: ['Everything', 'Officials', 'Meetings', 'Events', 'Decisions', 'Towns', 'Topics', 'Nonprofits'].map((k) => ({ label: k === 'Everything' ? 'All' : k, on: kind === k, cls: kind === k ? 'chip1 on' : 'chip1', go: () => { const here = s.town && s.screen === 'town' ? s.town : ''; if (k === 'Meetings') return this.meets(here ? { st: here.slice(-2), pl: here } : {}, qNow); if (k === 'Events') return this.events(here, qNow); if (k === 'Officials' && !qNow) return this.go('officials', { op: COUNC[here] ? here : '', oq: '' }); if (s.screen === 'meetings' || s.screen === 'events') return this.go('feed', { kind: k, q: s.q }); set({ kind: k, sp: qNow && liveQ ? '' : qNow ? 'hits' : 'types' }); const i = document.getElementById('q'); if (i) i.focus(); } })),
-      spTry: kind === 'Towns' ? HOME.map((k) => ({ label: k, go: () => this.choose(k) })) : [['Data centers', 'data center'], ['License plate cameras', 'flock'], ['Short-term rentals', 'short-term rental'], ['Street lights', 'street light'], ['Zoning', 'zoning']].map((x) => ({ label: x[0], go: () => this.look(x[1]) })),
+      spKinds: ['Everything', 'Decisions', 'Legislation', 'Meetings', 'Videos', 'Documents', 'Officials', 'Towns', 'Topics', 'Questions', 'Events', 'Nonprofits', 'Grants', 'Causes'].map((k) => ({ label: k === 'Everything' ? 'All' : k, on: kind === k, cls: kind === k ? 'chip1 on' : 'chip1', go: () => { const here = s.town && s.screen === 'town' ? s.town : ''; if (k === 'Meetings') return this.meets(here ? { st: here.slice(-2), pl: here } : {}, qNow); if (k === 'Events') return this.events(here, qNow); if (k === 'Officials' && !qNow) return this.go('officials', { op: COUNC[here] ? here : '', oq: '' }); if (s.screen === 'meetings' || s.screen === 'events') return this.go('feed', { kind: k, q: s.q }); set({ kind: k, sp: qNow && liveQ ? '' : qNow ? 'hits' : 'types' }); const i = document.getElementById('q'); if (i) i.focus(); } })),
+      spTry: kind === 'Towns' ? HOME.map((k) => ({ label: k, go: () => this.choose(k) })) : ({ Grants: [['Housing', 'housing'], ['Seniors', 'senior'], ['Water', 'water'], ['Storms and floods', 'flood']], Causes: [['Food', 'food'], ['Housing', 'housing'], ['Animals', 'animals'], ['Youth', 'youth'], ['Health', 'health']], Nonprofits: [['Food bank', 'food bank'], ['Youth', 'youth'], ['Tuscaloosa', 'Tuscaloosa']], Legislation: [['Data centers', 'data center'], ['License plate cameras', 'flock'], ['Short-term rentals', 'short-term rental'], ['Zoning', 'zoning'], ['Alabama', 'Alabama']], Documents: [['Data centers', 'data center'], ['License plate cameras', 'flock'], ['Zoning', 'zoning'], ['Tuscaloosa', 'Tuscaloosa']], Questions: [['Data centers', 'data center'], ['License plate cameras', 'flock'], ['Short-term rentals', 'short-term rental'], ['Bike lanes', 'bike']] }[kind] || [['Data centers', 'data center'], ['License plate cameras', 'flock'], ['Short-term rentals', 'short-term rental'], ['Street lights', 'street light'], ['Zoning', 'zoning']]).map((x) => ({ label: x[0], go: () => kind === 'Everything' ? this.look(x[1]) : this.go(/^meet|^events/.test(s.screen) ? 'feed' : s.screen, { kind, q: x[1] }) })),
       spGroups: s.sp === 'hits' ? spG : [], spAll: s.sp === 'hits' ? (spG.length ? 'See all results for “' + s.dq.trim() + '”' : 'Nothing loaded here matches yet. Search anyway') : '',
       nav: [['feed', 'Feed'], ['reels', 'Reels'], ['town', 'Your town'], ['maps', 'Maps']].map(([k, label]) => ({ k, label, short: k === 'town' ? 'Town' : label, icon: ICON[k], cls: on(k) ? 'nb on' : 'nb', cur: on(k) ? 'page' : 'false', go: goNav[k] })),
       said, isSaid: scr === 'said', saidIn: scr === 'reels' && s.rsaid, tmOne: Boolean(tm) && s.scope === 'one', tmAll: s.scope === 'all', tmMap: Boolean(cm), cm, twn, scMap: s.scope === 'map' ? 'on' : '', mg, hasMg: Boolean(mg), toMap: () => set({ scope: 'map', gmk: '', fq: '', gpin: -1 }), geoRef: this.geoRef, geoIn: () => this.geo && this.geo.zoom(1.4), geoOut: () => this.geo && this.geo.zoom(.7), geoFit: () => mg && mg.all(), scOneP: s.scope === 'one', scAllP: s.scope === 'all', scMapP: s.scope === 'map', scOne: s.scope === 'one' ? 'on' : '', scAll: s.scope === 'all' ? 'on' : '', toOne: () => this.mapOpen('one'), toAll: () => { const c = pool[at]; set({ scope: 'all', sk: -1, mk: -1, stp: c && (c.id === 'r4' || decOf(c).topic === 'Flock cameras') ? 'flock' : 'dc' }); }, pv, pvOpen: Boolean(pv), pvRef: this.pvRef, openSaid: () => this.mapOpen('all'), openMap: () => this.mapOpen('map'), openWho: () => this.mapOpen('who'), netInfo: tm && s.scope === 'one' ? (tm.isMin ? tm.minute.at : tm.some ? tm.head : '') : said ? (said.isMeet ? said.meet.place : said.some ? said.head : '') : '', netMore: () => { const el = document.querySelector('.tmsel') || document.getElementById('said-list'); if (el) el.scrollIntoView({ block: 'start', behavior: this.calm ? 'auto' : 'smooth' }); }, netRef: this.netRef, netIn: () => this.net && this.net.zoom(1.35), netOut: () => this.net && this.net.zoom(.74), netFit: () => this.net && this.net.home(), tm, closeSaid: () => set({ rsaid: false }), saidPage: () => this.go('said'), goSaidL: (e) => { e.preventDefault(); this.go('said', { sk: -1 }); }, isMission: scr === 'mission', notMission: scr !== 'mission', leaveMission: (e) => { e.preventDefault(); if (this.trail && this.here > 0) history.back(); else this.go('feed'); }, goMission: (e) => { e.preventDefault(); this.go('mission'); }, goEvents: () => this.events(s.town),
@@ -3340,6 +3453,7 @@ class Component extends DCLogic {
       stDecTitle: 'Decisions, newest first', stDecs: sd.list.map(row), stDecRest: sd.rest, stDecAll: sd.all, stNone: s.st && !stateDecs(s.st).length ? 'No ' + NAMES[s.st] + ' decisions are loaded in this prototype.' : '',
       hasPlaces: sp.list.length > 0, statePlaces: sp.list.map(townBtn), placesRest: sp.rest, placesAll: sp.all, placesTitle: s.st === 'AL' ? 'Cities and counties, 82 of 91' : 'Places loaded here',
       // search
+      rKinds: (() => { const t = Object.keys(cnt).reduce((n, k) => n + cnt[k], 0), one = (k, l, n) => ({ label: l, n: nf(n), on: kind === k ? 'true' : 'false', cls: kind === k ? 'pill on' : 'pill', go: () => { set({ kind: k, open: '' }); } }); return !t ? [] : [one('Everything', 'All', t)].concat(['Decisions', 'Legislation', 'Meetings', 'Videos', 'Documents', 'Questions', 'Towns', 'Officials', 'Topics', 'Nonprofits', 'Grants', 'Causes'].filter((k) => cnt[k] || k === kind).map((k) => one(k, k, cnt[k] || 0))); })(),
       searchTitle: 'Results for “' + q + '”', backLabel: 'Back to ' + nice[s.screen], groups, noHits: searching && !groups.length ? (elsewhere ? 'Nothing under ' + kind + ', but ' + plural(elsewhere, 'result') + ' elsewhere.' : 'Nothing loaded here matches “' + q + '”. Try one of these:') : '',
       tries: elsewhere ? [{ label: 'Search everything', go: () => set({ kind: 'Everything' }) }] : ['data centers', 'Auburn', 'rezoning', 'food bank'].map((t) => ({ label: t, go: () => set({ q: t, kind: 'Everything' }) })),
       toast: s.toast
