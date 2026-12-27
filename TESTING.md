@@ -10,7 +10,9 @@ If you can't run a browser, read `index.html`: markup is in `<template id="ui">`
 
 ## Things to try
 
-1. **First visit:** from Feed, can you tell what this site is and choose a town?
+1. **First visit:** from Feed, pick a town, then topics. Does the feed change right away? Remove one and use Undo.
+1. **Next step bar:** scroll down before and after picking a town. Is the one suggested action useful and easy to dismiss?
+1. **Cards:** open a summary, save a decision, then find it under Saved.
 2. **Search:** find Auburn, then a topic such as data centers.
 3. **Meetings:** filter the list, open one, then use the Summary, Decisions and Transcript tabs.
 4. **Votes:** open Phenix City, May 19, 2026, then the Votes tab.
@@ -31,7 +33,7 @@ Please don't suggest changing these:
 
 - The logo, brand colors and tagline
 - No separate create-account page
-- No email box for the newsletter
+- No email box for the newsletter: it goes to the email on a person's account
 - No footer in Reels
 - City outlines instead of street maps
 - Private properties shown only as a rough area

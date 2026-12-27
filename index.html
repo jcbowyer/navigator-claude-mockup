@@ -613,6 +613,21 @@ a[data-rec]{cursor:pointer}.dlinks a[data-rec],.llinks a[data-rec],.srow1 a[data
 @container nv (max-width:760px){.mpins{max-height:none}}
 .reelmode .site,.reelmode.mapon .site{display:none}.reelmode .phoneonly.afoot{display:block}
 @container nv (min-width:761px){.reelmode .amenu{max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}.rmeets{max-height:100%}}
+.herof2{margin:10px 0 4px;gap:8px}.herof2 .field{height:50px;font-size:18px;border:2px solid #0f766e;border-radius:10px}.herof2 .btn{min-height:50px;padding:8px 22px}
+.hero .herosub{margin-bottom:0}.hero .stepn{margin-bottom:4px}.hero .pills.steps{flex-wrap:wrap;margin:10px 0 2px;padding:0;overflow:visible}.hero .steprow{margin-top:8px}.hero .herol{margin-top:4px}
+.nearbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#f0fdfa;border:1px solid #0f766e;border-radius:10px;padding:10px 14px;margin-top:10px}.nearbox strong{display:block;font-size:18px}.nearbox .btn{align-self:center}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #0f766e;border-radius:999px;background:#0f766e;color:#ffffff !important;font-size:15px !important;font-weight:700 !important;padding:4px 12px 4px 16px}.fchip:hover{background:#115e59}.fchip.add{background:#ffffff;color:#0f766e !important;padding-right:16px}.fchip.add:hover{background:#f0fdfa}
+.saidtop>*+*{margin-top:14px}.deskonly.saidtop{display:block}.phoneonly.saidtop{display:none}@container nv (max-width:760px){.deskonly.saidtop{display:none}.phoneonly.saidtop{display:block}}.saidtop .saidlink{display:flex}
+.shelfh{display:flex;justify-content:space-between;align-items:center}.shelfh .cap{margin:0}.shelf{display:flex;gap:8px;overflow-x:auto;margin:0 -12px;padding:0 12px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:12px}.shelf::-webkit-scrollbar{display:none}.shelf .teaser{flex:0 0 132px;aspect-ratio:auto;height:176px;scroll-snap-align:start}
+.post .story-card{aspect-ratio:auto;min-height:212px}.post .story-card__text{min-height:212px;box-sizing:border-box}@container nv (max-width:760px){.post .story-card__text{min-height:176px}}@container nv (min-width:761px){.herochips .pill{padding:6px 12px}.hero .herochips{gap:7px}}
+.sumrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;padding:2px 18px;font-size:14px;color:#57534e}.sumrow a{display:inline-flex;align-items:center;min-height:44px}.sumb{border:0;background:none;color:#0f766e !important;font-weight:700 !important;font-size:15px !important;min-height:44px;padding:0;display:inline-flex;align-items:center;gap:6px}.sumb .mk{transition:transform .2s}.sumb[aria-expanded="true"] .mk{transform:rotate(180deg)}.sumb:hover{text-decoration:underline}
+.post .sum{padding:0 18px 14px}.act.yes{background:#f0fdfa;color:#0f766e !important}
+.wkin{border-top:1px solid #e7e5e4;padding-top:10px;margin-top:4px;text-align:left}.wkin p{margin:0 0 8px;font-size:15px;line-height:1.4}.wkb{display:flex;flex-wrap:wrap;gap:8px}.wks{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:600;color:#0f766e}
+.nbwrap{position:sticky;bottom:18px;height:0;z-index:8;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}.nbar{pointer-events:auto;flex-shrink:0;width:max-content;max-width:min(560px,calc(100% - 20px));background:#ffffff;border:1px solid #0f766e;border-radius:14px;box-shadow:0 10px 28px rgba(28,25,23,.22);padding:8px 8px 8px 16px}.nbr{display:flex;align-items:center;gap:12px}.nbr span{font-weight:600;font-size:15px;line-height:1.3}.nbar .btn{align-self:center;white-space:nowrap;min-height:44px}.nbx{border:0;background:none;width:40px;height:44px;font-size:22px !important;color:#57534e !important;padding:0}.nbar .wkin{border:0;padding:6px 8px 0 0;margin:0}
+.nv:has(.nbwrap) .toastwrap{bottom:92px}
+@container nv (max-width:760px){.sumrow{padding:0 14px}.post .sum{padding:0 14px 12px}.post .story-card{min-height:176px}.nbwrap{bottom:70px}.nbar{width:calc(100% - 16px);max-width:none}.nbr span{flex:1}.nv:has(.nbwrap) .toastwrap,.nbwrap~.toastwrap{bottom:142px}.hero .h1{font-size:calc(26px*var(--h,1))}.herochips .pill{min-height:44px;padding:4px 13px}.act{font-size:14.5px !important;padding:6px 4px}}
+.nbwrap~.toastwrap{bottom:92px}
+@container nv (max-width:760px){.nbwrap~.toastwrap{bottom:142px}}
 .opts{display:none}.opts.show{display:block}
 .mapctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;max-width:520px}
 .findtown{display:flex;flex-direction:column;gap:6px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:12px 14px 2px}
@@ -1055,27 +1070,37 @@ body{overflow-x:clip}
     </aside>
 
     <main class="mid">
-      <section class="card pad hero">
-        <sc-if value="{{noTown}}" hint-placeholder-val="{{ true }}"><h1 class="h1">What is your local government deciding?</h1><p class="herosub">Search real votes and meetings, and hear what people said.</p></sc-if>
-        <sc-if value="{{hasTown}}" hint-placeholder-val="{{ false }}"><div class="cap">Your town</div><h1 class="h1 htown">{{townName}}</h1></sc-if>
-        <sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}">
-        <sc-if value="{{townMsg}}" hint-placeholder-val="{{ false }}"><div class="msg" role="status">{{townMsg}}</div></sc-if>
-        <div class="herol"><sc-if value="{{noTown}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{findTown}}">Find your town</button><button class="link" onClick="{{locate}}">Use my location</button></sc-if><sc-if value="{{hasTown}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{goTown}}">Open {{townShort}}</button><button class="link" onClick="{{findTown}}">Change town</button></sc-if><button class="link" onClick="{{skipTown}}">Pick topics</button></div>
+      <section class="card pad hero" ref="{{heroRef}}">
+        <sc-if value="{{pickT}}" hint-placeholder-val="{{ true }}">
+          <div class="stepn">Step 1 of 2</div>
+          <h1 class="h1">What is your local government deciding?</h1>
+          <p class="herosub">Pick your town and its decisions come first.</p>
+          <form class="row herof2" onSubmit="{{townSubmit}}"><label class="sr" for="hero-town">Town or ZIP</label><input id="hero-town" class="field" type="text" value="{{townQ}}" onInput="{{townTyped}}" placeholder="Town or ZIP" autocomplete="off"><button class="btn sq" type="submit">Go</button></form>
+          <sc-for list="{{townHits}}" as="h" hint-placeholder-count="0"><button class="hit" onClick="{{h.go}}"><span>{{h.name}}</span><span class="dim">{{h.sub}}</span></button></sc-for>
+          <sc-if value="{{near}}" hint-placeholder-val="{{ false }}"><div class="nearbox" role="status"><span>Is this your town?<strong>{{near.name}}</strong></span><div class="row"><button class="btn sm" onClick="{{near.yes}}">Yes</button><button class="btn ghost sm" onClick="{{near.no}}">No</button></div></div></sc-if>
+          <sc-if value="{{townMsg}}" hint-placeholder-val="{{ false }}"><div class="msg" role="status">{{townMsg}}</div></sc-if>
+          <div class="pills steps herochips" role="group" aria-label="Towns with the most loaded here"><sc-for list="{{heroTowns}}" as="h" hint-placeholder-count="6"><button class="pill" onClick="{{h.go}}">{{h.name}}</button></sc-for></div>
+          <div class="herol"><button class="link" onClick="{{locate}}">Use my location</button><button class="link" onClick="{{skipTown}}">{{skipLabel}}</button></div>
         </sc-if>
         <sc-if value="{{step2}}" hint-placeholder-val="{{ false }}">
-          <section class="findtown" aria-label="Set up your feed">
-            <div class="stepn">Set up your feed</div>
-            <div><strong>Pick topics to follow.</strong> {{stepTown}}</div>
-            <div class="pills steps" role="group" aria-label="Topics"><sc-for list="{{stepTopics}}" as="t" hint-placeholder-count="12"><button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div>
-            <div class="row steprow"><button class="link" onClick="{{backTown}}">Back</button><button class="btn" onClick="{{finish}}">See my feed</button></div>
-          </section>
+          <div class="stepn">Step 2 of 2</div>
+          <h1 class="h1 htown">{{stepHead}}</h1>
+          <p class="herosub">Tap topics to follow. Your feed changes as you go.</p>
+          <div class="pills steps" role="group" aria-label="Topics"><sc-for list="{{stepTopics}}" as="t" hint-placeholder-count="12"><button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div>
+          <div class="row steprow"><button class="link" onClick="{{backTown}}">Back</button><button class="btn" onClick="{{finish}}">Done</button></div>
+        </sc-if>
+        <sc-if value="{{setDone}}" hint-placeholder-val="{{ false }}">
+          <div class="cap">{{doneCap}}</div><h1 class="h1 htown">{{doneHead}}</h1>
+          <div class="fchips"><sc-for list="{{following}}" as="f" hint-placeholder-count="3"><button class="fchip" onClick="{{f.off}}" aria-label="{{f.say}}"><span>{{f.name}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></sc-for><button class="fchip add" onClick="{{addTopics}}">+ Topics</button></div>
+          <div class="herol"><sc-if value="{{hasTown}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{goTown}}">Open {{townShort}}’s page</button></sc-if><button class="link" onClick="{{backTown}}">{{chgLabel}}</button></div>
         </sc-if>
       </section>
-      <a class="card saidlink" href="#said" onClick="{{goSaidL}}"><span class="sdots" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>What people say at meetings</strong><small>Water, noise, tax breaks: see what 2,212 speakers brought up about data centers</small></span><b aria-hidden="true">→</b></a>
+      <section class="phoneonly" aria-label="Reels"><div class="shelfh"><h2 class="cap">Reels</h2><button class="link" onClick="{{goReels}}">See all {{clipCount}}</button></div><div class="shelf"><sc-for list="{{shelf}}" as="r" hint-placeholder-count="3"><button class="teaser" style="background-image:linear-gradient(rgba(28,25,23,.3),rgba(28,25,23,.8)),url({{r.bg}});background-position:center,{{r.pos}}" onClick="{{r.go}}"><span class="mono">{{r.len}}</span><span>{{r.place}}<br><strong>{{r.title}}</strong></span></button></sc-for></div></section>
+      <div class="deskonly saidtop">      <a class="card saidlink" href="#said" onClick="{{goSaidL}}"><span class="sdots" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>What people say at meetings</strong><small>Water, noise, tax breaks: see what 2,212 speakers brought up about data centers</small></span><b aria-hidden="true">→</b></a>
       <sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}"><section class="proof" aria-label="In their own words">
         <div class="quotes"><sc-for list="{{quotes}}" as="u" hint-placeholder-count="3"><figure class="card quote"><blockquote>“{{u.text}}”</blockquote><figcaption><strong>{{u.who}}</strong><span class="dim">{{u.where}}</span></figcaption><div class="ql"><a href="{{u.url}}" target="_blank" rel="noopener" aria-label="Hear it at {{u.at}}, {{u.where}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 L21 12 L6 21 Z" fill="currentColor"/></svg>Hear it at {{u.at}}</a><button class="link" onClick="{{u.go}}">See the meeting</button></div></figure></sc-for></div>
         <p class="dim warn">AI writes the summaries, and captions can mishear. Check the recording or record linked on each story. <a href="https://www.communityone.com/how-it-works" target="_blank" rel="noopener">How it works</a></p>
-      </section></sc-if>
+      </section></sc-if></div>
       <div class="pills feedpills" role="group" aria-label="Show">
         <sc-for list="{{pills}}" as="p" hint-placeholder-count="4"><button class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for><button class="pill" onClick="{{goMeets}}">All meetings →</button><button class="pill" onClick="{{goEvents}}">Events →</button>
       </div>
@@ -1094,16 +1119,15 @@ body{overflow-x:clip}
             </div>
             <p class="story-card__credit"><sc-if value="{{c.hasPic}}" hint-placeholder-val="{{ true }}">{{c.credit}}</sc-if><sc-if value="{{c.drawn}}" hint-placeholder-val="{{ false }}">AI illustration, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, via Google Gemini</sc-if></p>
           </div>
-          <p class="sum"><span class="tag">{{c.tag}}</span> {{c.sum}}</p>
-          <div class="src">Source: <a href="{{c.srcUrl}}" target="_blank" rel="noopener">{{c.src}}</a></div>
-          <div class="acts"><sc-if value="{{c.hasVideo}}" hint-placeholder-val="{{ true }}"><a class="act go" href="{{c.watchUrl}}" target="_blank" rel="noopener" aria-label="{{c.watch}}, {{c.watchSub}}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 L21 12 L6 21 Z" fill="currentColor"/></svg><span>{{c.watchBtn}}</span></a></sc-if><button class="act" onClick="{{c.follow}}" aria-pressed="{{c.fol}}" aria-label="{{c.folLabel}}">{{c.folBtn}}</button><button class="act" onClick="{{c.share}}">Share</button></div>
+          <div class="sumrow"><button class="sumb" onClick="{{c.sumTog}}" aria-expanded="{{c.sumOn}}" aria-label="{{c.sumSay}}">{{c.sumLab}} ↓</button><span>Source: <a href="{{c.srcUrl}}" target="_blank" rel="noopener">{{c.src}}</a></span></div>
+          <sc-if value="{{c.sumOn}}" hint-placeholder-val="{{ false }}"><p class="sum"><span class="tag">{{c.tag}}</span> {{c.sum}}</p></sc-if>
+          <div class="acts"><sc-if value="{{c.hasVideo}}" hint-placeholder-val="{{ true }}"><a class="act go" href="{{c.watchUrl}}" target="_blank" rel="noopener" aria-label="{{c.watch}}, {{c.watchSub}}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 L21 12 L6 21 Z" fill="currentColor"/></svg><span>{{c.watchBtn}}</span></a></sc-if><button class="{{c.folCls}}" onClick="{{c.follow}}" aria-pressed="{{c.fol}}" aria-label="{{c.folLabel}}">{{c.folBtn}}</button><button class="{{c.savCls}}" onClick="{{c.save}}" aria-pressed="{{c.sav}}" aria-label="{{c.savSay}}">{{c.savBtn}}</button><button class="act" onClick="{{c.share}}">Share</button></div>
         </article>
-        <sc-if value="{{c.clips}}" hint-placeholder-val="{{ false }}"><div class="phoneonly"><section class="card pad stack">
-        <div class="row" style="justify-content:space-between"><h2 class="cap">Reels</h2><button class="link" onClick="{{goReels}}">See all {{clipCount}}</button></div>
-        <div class="duo">
-          <sc-for list="{{teasers}}" as="r" hint-placeholder-count="2"><button class="teaser" style="background-image:linear-gradient(rgba(28,25,23,.35),rgba(28,25,23,.75)),url({{r.bg}});background-position:center,{{r.pos}}" onClick="{{r.go}}"><span class="mono">{{r.len}}</span><span>{{r.place}}<br><strong>{{r.title}}</strong></span></button></sc-for>
-        </div>
-      </section></div></sc-if>
+        <sc-if value="{{c.first}}" hint-placeholder-val="{{ false }}"><div class="phoneonly saidtop"><a class="card saidlink" href="#said" onClick="{{goSaidL}}"><span class="sdots" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>What people say at meetings</strong><small>Water, noise, tax breaks: see what 2,212 speakers brought up about data centers</small></span><b aria-hidden="true">→</b></a>
+      <sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}"><section class="proof" aria-label="In their own words">
+        <div class="quotes"><sc-for list="{{quotes}}" as="u" hint-placeholder-count="3"><figure class="card quote"><blockquote>“{{u.text}}”</blockquote><figcaption><strong>{{u.who}}</strong><span class="dim">{{u.where}}</span></figcaption><div class="ql"><a href="{{u.url}}" target="_blank" rel="noopener" aria-label="Hear it at {{u.at}}, {{u.where}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 L21 12 L6 21 Z" fill="currentColor"/></svg>Hear it at {{u.at}}</a><button class="link" onClick="{{u.go}}">See the meeting</button></div></figure></sc-for></div>
+        <p class="dim warn">AI writes the summaries, and captions can mishear. Check the recording or record linked on each story. <a href="https://www.communityone.com/how-it-works" target="_blank" rel="noopener">How it works</a></p>
+      </section></sc-if></div></sc-if><sc-if value="{{c.clips}}" hint-placeholder-val="{{ false }}"><div class="phoneonly"><section class="card pad stack"><h2 class="cap">Our Town Weekly</h2><div>{{wkLine}}</div><button class="link" onClick="{{wkTap}}" aria-expanded="{{wkOpen}}">{{wkBtn}}</button><sc-if value="{{wkOpen}}" hint-placeholder-val="{{ false }}"><div class="wkin"><p><strong>It goes to the email on your account.</strong> Sign in, then turn on Our Town Weekly.</p><div class="wkb"><sc-for list="{{signIn}}" as="p" hint-placeholder-count="4"><a class="pill" href="{{p.url}}" target="_blank" rel="noopener">{{p.name}}</a></sc-for></div><a class="wks" href="https://www.communityone.com/settings?section=account&amp;tab=following" target="_blank" rel="noopener">Already signed in? Turn it on ↗</a></div></sc-if></section></div></sc-if>
       </sc-for>
       <sc-if value="{{feedEmpty}}" hint-placeholder-val="{{ false }}"><section class="card pad msg">{{feedEmpty}}</section></sc-if>
       <sc-if value="{{feedMore}}" hint-placeholder-val="{{ true }}"><button class="btn ghost" onClick="{{showMore}}">{{feedMore}}</button></sc-if>
@@ -1122,7 +1146,7 @@ body{overflow-x:clip}
         <a class="btn blink" href="https://www.communityone.com/" target="_blank" rel="noopener">See my tax bill</a><div class="dim">Opens the live site. Choose “See my tax bill” there.</div>
       </section>
       <button class="card pad jump" onClick="{{goMaps}}"><span>Explore Maps</span><span aria-hidden="true">→</span></button>
-      <section class="card pad stack"><h2 class="cap">Our Town Weekly</h2><div>{{wkLine}}</div><button class="link" onClick="{{wkTap}}">Get it by email</button></section>
+      <div class="deskonly"><section class="card pad stack"><h2 class="cap">Our Town Weekly</h2><div>{{wkLine}}</div><button class="link" onClick="{{wkTap}}" aria-expanded="{{wkOpen}}">{{wkBtn}}</button><sc-if value="{{wkOpen}}" hint-placeholder-val="{{ false }}"><div class="wkin"><p><strong>It goes to the email on your account.</strong> Sign in, then turn on Our Town Weekly.</p><div class="wkb"><sc-for list="{{signIn}}" as="p" hint-placeholder-count="4"><a class="pill" href="{{p.url}}" target="_blank" rel="noopener">{{p.name}}</a></sc-for></div><a class="wks" href="https://www.communityone.com/settings?section=account&amp;tab=following" target="_blank" rel="noopener">Already signed in? Turn it on ↗</a></div></sc-if></section></div>
     </aside>
   </div>
   </sc-if>
@@ -1274,7 +1298,7 @@ body{overflow-x:clip}
           <p>See what you pay in local taxes in {{townShort}} and what it pays for.</p>
           <a class="btn blink" href="https://www.communityone.com/" target="_blank" rel="noopener">See my tax bill</a><div class="dim">Opens the live site. Choose “See my tax bill” there.</div>
         </section>
-        <section class="wbox" id="sec-weekly"><h2 class="big">Our Town Weekly</h2><p>{{wkLine}}</p><button class="btn ghost" style="align-self:flex-start" onClick="{{wkTap}}">Get it by email</button></section>
+        <section class="wbox" id="sec-weekly"><h2 class="big">Our Town Weekly</h2><p>{{wkLine}}</p><button class="btn ghost" style="align-self:flex-start" onClick="{{wkTap}}" aria-expanded="{{wkOpen}}">{{wkBtn}}</button><sc-if value="{{wkOpen}}" hint-placeholder-val="{{ false }}"><div class="wkin"><p><strong>It goes to the email on your account.</strong> Sign in, then turn on Our Town Weekly.</p><div class="wkb"><sc-for list="{{signIn}}" as="p" hint-placeholder-count="4"><a class="pill" href="{{p.url}}" target="_blank" rel="noopener">{{p.name}}</a></sc-for></div><a class="wks" href="https://www.communityone.com/settings?section=account&amp;tab=following" target="_blank" rel="noopener">Already signed in? Turn it on ↗</a></div></sc-if></section>
       </div>
       <section class="band" id="sec-stories">
         <h2 class="sh">Explore data stories</h2>
@@ -1723,6 +1747,7 @@ body{overflow-x:clip}
     <p class="neutral">For information and research only. CommunityOne is a nonprofit and takes no position on legislation, ballot measures, candidates, parties or religion.</p>
     <p class="org">CommunityOne Navigator · a 501(c)(3) nonprofit · <a href="https://projects.propublica.org/nonprofits/organizations/422467803" target="_blank" rel="noopener">EIN 42-2467803</a> · Tuscaloosa, Alabama</p>
   </div></footer>
+  <sc-if value="{{nb}}" hint-placeholder-val="{{ false }}"><div class="nbwrap"><div class="nbar" role="region" aria-label="Next step"><sc-if value="{{nb.wk}}" hint-placeholder-val="{{ false }}"><sc-if value="{{nb.open}}" hint-placeholder-val="{{ false }}"><div class="wkin"><p><strong>It goes to the email on your account.</strong> Sign in, then turn on Our Town Weekly.</p><div class="wkb"><sc-for list="{{signIn}}" as="p" hint-placeholder-count="4"><a class="pill" href="{{p.url}}" target="_blank" rel="noopener">{{p.name}}</a></sc-for></div><a class="wks" href="https://www.communityone.com/settings?section=account&amp;tab=following" target="_blank" rel="noopener">Already signed in? Turn it on ↗</a></div></sc-if></sc-if><div class="nbr"><span>{{nb.text}}</span><button class="btn sm" onClick="{{nb.go}}">{{nb.btn}}</button><button class="nbx" onClick="{{nb.no}}" aria-label="Hide this">×</button></div></div></div></sc-if>
   <div class="toastwrap" role="status"><sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast"><span>{{toast}}</span><sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}">Undo</button></sc-if></div></sc-if></div>
   <sc-if value="{{pvOpen}}" hint-placeholder-val="{{ false }}">
   <dialog class="{{pv.cls}}" ref="{{pvRef}}" aria-label="Meeting recording"><div class="pvbox">
@@ -2391,8 +2416,9 @@ const hit = (q, hay) => { const h = ' ' + words(hay).join(' '); return words(q).
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { gpin: -1, screen: START.screen, town: START.town, townQ: '', townMsg: '', asked: false, kind: 'Everything', q: '', pill: 'For you', fol: {}, folTown: {}, allTopics: false, shown: 6, open: '', rest: {}, met: 0, yr: 2024, nu: 'Raw', vw: 'Filled map', sc: 'Linear', theme: 'Economy', opts: false, st: '', cty: '', hov: '', reelTab: 'you', reelAt: 0, mo: 0, cue: 0, paused: false, more: false, rsaid: false, pv: null, pmax: false, ps: 0, pgo: false, scope: 'one', th: -1, mn: -1, mk: -1, only: -1, z0: null, z1: null, dq: '', sp: '', mt: '', mf: NOFILT, mNextOpen: false, evPl: '', evWhen: '', mShown: 12, mMore: false, mTab: 'sum', vm: '', sk: -1, ss: '', stp: 'dc', txQ: '', setup: 1, big: 1, toast: '', toastUndo: false };
+    this.state = { gpin: -1, saved: {}, sumOpen: {}, near: '', off: false, wk: '', nbx: '', screen: START.screen, town: START.town, townQ: '', townMsg: '', asked: false, kind: 'Everything', q: '', pill: 'For you', fol: {}, folTown: {}, allTopics: false, shown: 6, open: '', rest: {}, met: 0, yr: 2024, nu: 'Raw', vw: 'Filled map', sc: 'Linear', theme: 'Economy', opts: false, st: '', cty: '', hov: '', reelTab: 'you', reelAt: 0, mo: 0, cue: 0, paused: false, more: false, rsaid: false, pv: null, pmax: false, ps: 0, pgo: false, scope: 'one', th: -1, mn: -1, mk: -1, only: -1, z0: null, z1: null, dq: '', sp: '', mt: '', mf: NOFILT, mNextOpen: false, evPl: '', evWhen: '', mShown: 12, mMore: false, mTab: 'sum', vm: '', sk: -1, ss: '', stp: 'dc', txQ: '', setup: 1, big: 1, toast: '', toastUndo: false };
     this.rootRef = (el) => { this.el = el; }; this.netRef = (el) => { this.netEl = el; }; this.geoRef = (el) => { this.geoEl = el; };
+    this.heroRef = (el) => { if (this.heroIo) { this.heroIo.disconnect(); this.heroIo = null; } if (el && typeof IntersectionObserver !== 'undefined') { this.heroIo = new IntersectionObserver((v) => { const off = !v[v.length - 1].isIntersecting; if (off !== this.state.off) this.setState({ off }); }); this.heroIo.observe(el); } };
     this.pvRef = (el) => {
       if (!el) { this.pvEl = null; if (this.from && this.from.focus && document.contains(this.from)) this.from.focus({ preventScroll: true }); return; }
       this.pvEl = el; if (el.showModal && !el.open) el.showModal(); const shut = (e) => { e.preventDefault(); if (this.state.pmax) return this.playBig(false); this.setState({ pv: null, pgo: false }); };
@@ -2507,14 +2533,14 @@ class Component extends DCLogic {
   }
   flash(m, undo) { this.setState({ toast: m, toastUndo: Boolean(undo) }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ toast: '', toastUndo: false }), undo ? 6000 : 3000); }
   top() { setTimeout(() => { if (this.el) this.el.scrollTop = 0; if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); }, 0); }
-  go(screen, more) { this.setState({ rsaid: false, screen, q: '', open: '', townQ: '', townMsg: '', acct: false, dq: '', sp: '', ...(!/^meet|^events/.test(screen) ? { kind: 'Everything' } : {}), ...(more || {}) }); this.top(); }
+  go(screen, more) { this.setState({ rsaid: false, wk: '', near: '', screen, q: '', open: '', townQ: '', townMsg: '', acct: false, dq: '', sp: '', ...(!/^meet|^events/.test(screen) ? { kind: 'Everything' } : {}), ...(more || {}) }); this.top(); }
   meets(f, q) { this.go('meetings', { kind: 'Meetings', q: q || '', mf: { ...NOFILT, ...(f || {}) }, mShown: 12 }); }
   look(w) { this.go(this.state.screen, { kind: 'Everything', q: w }); }
   events(pl, q) { this.go('events', { kind: 'Events', q: q || '', evPl: pl || '', evWhen: '' }); }
   meet(id, tab) { this.go('meeting', { mt: id, mTab: tab || 'sum', vm: '', txQ: '' }); }
   town(k) { this.go('town', { town: k, asked: false }); }
   // First visit: picking a town in the setup box moves to the topics step instead of leaving the feed
-  choose(k) { if (this.state.screen === 'feed' && this.state.setup === 1) { this.setState({ town: k, asked: false, townQ: '', townMsg: '', dq: '', sp: '', kind: 'Everything', setup: 2 }); this.top(); } else this.town(k); }
+  choose(k) { if (this.state.screen === 'feed' && this.state.setup === 1) { this.setState({ town: k, asked: false, townQ: '', townMsg: '', near: '', nbx: '', dq: '', sp: '', pill: 'For you', kind: 'Everything', setup: TOPICS.some((t) => this.state.fol[t]) ? 'done' : 2 }); this.flash(k.split(',')[0] + ' now comes first in your feed'); this.top(); } else this.town(k); }
   hits(q) {
     const s = q.trim().toLowerCase(); if (!s) return [];
     if (/^\d+$/.test(s)) return s.length < 5 ? [] : PKEYS.filter((k) => (PLACES[k].zip || '').split(' ').includes(s));
@@ -2523,14 +2549,16 @@ class Component extends DCLogic {
     const a = PKEYS.filter((k) => name(k).startsWith(c)); return a.concat(PKEYS.filter((k) => !a.includes(k) && name(k).includes(' ' + c)));
   }
   copy(url) { const no = () => this.flash('Copying is blocked here. Open the source to get its link.'); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => this.flash('Link copied'), no); else no(); } catch (e) { no(); } }
-  followTopic(t) { const on = this.state.fol[t]; this.setState({ fol: { ...this.state.fol, [t]: !on } }); this.flash(on ? 'Stopped following ' + t : 'Following ' + t + '. It now comes first in your feed.'); }
+  save(k) { const on = this.state.saved[k]; this.setState({ saved: { ...this.state.saved, [k]: !on } }); this.last = () => this.setState({ saved: { ...this.state.saved, [k]: on } }); this.flash(on ? 'Removed from Saved' : 'Saved. Find it under Saved in your feed.', on); }
+  followTown(k) { const on = this.state.folTown[k], n = k.split(',')[0]; this.setState({ folTown: { ...this.state.folTown, [k]: !on } }); this.last = () => this.setState({ folTown: { ...this.state.folTown, [k]: on } }); this.flash(on ? 'Stopped following ' + n : 'Following ' + n, on); }
+  followTopic(t) { const on = this.state.fol[t]; this.setState({ fol: { ...this.state.fol, [t]: !on } }); this.last = () => this.setState({ fol: { ...this.state.fol, [t]: on } }); if (on) return this.flash('Stopped following ' + t, true); this.flash(on ? 'Stopped following ' + t : 'Following ' + t + '. It now comes first in your feed.'); }
   locate() {
     const no = () => this.setState({ townMsg: 'Your location isn’t available here. Type your town or ZIP instead.' });
     if (typeof navigator === 'undefined' || !navigator.geolocation) return no();
     this.setState({ townMsg: 'Asking your browser for your location.' });
     try { navigator.geolocation.getCurrentPosition((p) => {
       const near = PKEYS.filter((k) => PLACES[k].ll).map((k) => { const [a, b] = PLACES[k].ll; const r = Math.PI / 180, x = (b - p.coords.longitude) * r * Math.cos((a + p.coords.latitude) * r / 2), y = (a - p.coords.latitude) * r; return [Math.sqrt(x * x + y * y) * 3959, k]; }).sort((m, n) => m[0] - n[0])[0];
-      if (near && near[0] < 40) this.choose(near[1]); else this.setState({ townMsg: 'None of the towns loaded here are within 40 miles of you.' });
+      if (near && near[0] < 40) { if (this.state.screen === 'feed') this.setState({ near: near[1], townMsg: '' }); else this.choose(near[1]); } else this.setState({ townMsg: 'None of the towns loaded here are within 40 miles of you.' });
     }, no, { timeout: 8000 }); } catch (e) { no(); }
   }
   renderVals() {
@@ -2551,17 +2579,17 @@ class Component extends DCLogic {
     let feed = DECS.slice();
     if (s.pill === 'For you') feed.sort((a, b) => mine(b) - mine(a) || b.date.localeCompare(a.date) || a.n - b.n);
     if (s.pill === 'Contested') feed = feed.filter((d) => d.no > 0);
-    if (s.pill === 'Raised Eyebrows') feed = [];
+    if (s.pill === 'Raised Eyebrows') feed = []; if (s.pill === 'Saved') feed = feed.filter((d) => s.saved[d.key]);
     const posts = feed.slice(0, s.shown).map((d) => ({ ...d, kindName: d.news ? 'News' : 'Public meeting', kcls: 'story-card__tag story-card__tag--' + (d.news ? 'news' : 'meeting'), kicon: d.news ? KICON.news : KICON.meeting,
       chip: 'story-card__chip' + (/^(Approved|Adopted|Passed)/.test(d.out) ? ' story-card__chip--approved' : /^(Delayed|Deferred)/.test(d.out) ? ' story-card__chip--held' : /^Denied/.test(d.out) ? ' story-card__chip--denied' : ''),
       votes: d.yes != null ? d.yes + '–' + d.no + ' vote' : d.news && d.x.unan ? 'Unanimous' : !d.news && /Approved|Denied/.test(d.out) ? 'No count on the record' : '',
       day: new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...(d.date.slice(0, 4) === String(new Date().getFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' }),
       drawn: !d.hasPic, credit: /recap/.test(d.picAlt) ? 'From the mayor’s video recap' : 'From the meeting’s recording', cover: d.hasPic ? d.pic : 'pics/topic/' + (COVER[d.topic] || 'laws') + '.webp', coverAlt: d.hasPic ? d.picAlt : '', ini: initials(d.place), place: long(d.place), because: s.pill === 'For you' && mine(d) ? (mine(d) === 1 ? 'Because you follow ' + d.topic : 'Because it’s from ' + d.place.split(',')[0]) : '',
-      watchBtn: d.at ? 'Watch the vote' : 'Watch', folBtn: s.fol[d.topic] ? 'Following' : 'Follow topic',
+      watchBtn: d.at ? 'Watch the vote' : 'Watch', folBtn: s.fol[d.topic] ? 'Following' : 'Follow', folCls: s.fol[d.topic] ? 'act yes' : 'act', sav: Boolean(s.saved[d.key]), savBtn: s.saved[d.key] ? 'Saved' : 'Save', savCls: s.saved[d.key] ? 'act yes' : 'act', savSay: (s.saved[d.key] ? 'Remove from saved: ' : 'Save: ') + d.head, save: () => this.save(d.key), sumOn: Boolean(s.sumOpen[d.key]), sumLab: s.sumOpen[d.key] ? 'Hide summary' : 'Show summary', sumSay: (s.sumOpen[d.key] ? 'Hide' : 'Show') + ' the AI summary of ' + d.head, sumTog: () => set({ sumOpen: { ...s.sumOpen, [d.key]: !s.sumOpen[d.key] } }),
       toMeet: (e) => { e.preventDefault(); this.meet(MEETOF[d.key]); }, open: () => this.town(d.place), fol: Boolean(s.fol[d.topic]), folLabel: s.fol[d.topic] ? 'Following ' + d.topic : 'Follow ' + d.topic, follow: () => this.followTopic(d.topic), share: () => this.copy(d.srcUrl) }));
 
     if (s.pill === 'For you' && feed.some(mine)) posts.forEach((c, i) => { const m = mine(feed[i]); if (!i || m !== mine(feed[i - 1])) c.group = ['Other places', 'Topics you follow', 'Towns you follow', s.town.split(',')[0]][m]; });
-    if (posts[1]) posts[1].clips = true;
+    if (posts[0]) posts[0].first = true; if (posts[1]) posts[1].clips = true;
     posts.forEach((c, i) => { c.turn = Math.min(i, 5); c.load = i < 3 ? 'eager' : 'lazy'; });
 
     // town
@@ -2584,6 +2612,10 @@ class Component extends DCLogic {
     const tts = Object.keys(tc).sort((a, b) => tc[b] - tc[a] || a.localeCompare(b)), tt = (s.tt || {})[tk] || '', hasTopics = tts.length > 1, tset = (t) => () => set({ tt: { ...s.tt, [tk]: t }, ttAll: {} });
     const tpicks = tt ? tl.filter((d) => d.topic === tt) : tts.map((t) => tl.find((d) => d.topic === t)).concat(tl).filter((d, i, a) => a.indexOf(d) === i), tstory = some('tt' + tk + tt, tpicks, 4, 'stories');
     const tp = TOWNPIC[tk], fd = FINDER[tk], council = pp.gov && pp.gov[1][0];
+    const tn = tk ? tk.split(',')[0] : '', fTowns = Object.keys(s.folTown).filter((k) => s.folTown[k]), fTopics = TOPICS.filter((t) => s.fol[t]), follows = { following: fTowns.map((k) => ({ name: k.split(',')[0], say: 'Stop following ' + k.split(',')[0], off: () => this.followTown(k) })).concat(fTopics.map((t) => ({ name: t, say: 'Stop following ' + t, off: () => this.followTopic(t) }))), doneCap: tk ? 'Your town' : 'Your feed', doneHead: tk ? long(tk) : 'What is your local government deciding?' };
+    // One next step at a time, kept in reach: pick a town, follow it, then the weekly email
+    const onFeed = scr === 'feed' && step !== 2, act = !onFeed && !(scr === 'town' && tk) ? '' : !tk ? (s.off ? 'pick' : '') : !s.folTown[tk] ? (scr === 'feed' ? 'follow' : '') : s.off && scr === 'feed' ? 'week' : '';
+    const nb = !act || s.nbx === act || s.acct || s.pv ? null : { wk: act === 'week', open: s.wk === 'bar', text: act === 'pick' ? 'See your own town first' : act === 'follow' ? 'Get ' + tn + ' first, every visit' : 'One email a week from ' + tn, btn: act === 'pick' ? 'Find your town' : act === 'follow' ? 'Follow ' + tn : s.wk === 'bar' ? 'Close' : 'Get it by email', no: () => set({ nbx: act, wk: '' }), go: () => { if (act === 'pick') { set({ setup: 1 }); this.top(); setTimeout(() => { const e = document.getElementById('hero-town'); if (e) e.focus({ preventScroll: true }); }, 80); } else if (act === 'follow') this.followTown(tk); else set({ wk: s.wk === 'bar' ? '' : 'bar', toast: '' }); } };
     const strip = [pp.news && ['news', 'News'], hasMeet && ['meet', 'Meetings'], hasTopics && ['topics', 'Topics'], ['events', 'Events'], pp.permits && ['permits', 'Permits']].filter(Boolean).concat(desks.map((d) => [d.id.slice(4), d.name]), [['near', 'Near my home'], ['who', 'Who governs where I live'], ['taxes', 'Where your taxes go'], ['weekly', 'Our Town Weekly'], ['stories', 'Data stories']]).map((x) => ({ id: x[0], name: x[1], go: x[0] === 'events' ? () => this.events(tk) : x[0] === 'meet' ? () => this.meets({ st: tk.slice(-2), pl: tk }) : jump('sec-' + x[0]) }));
     const first = ['news', 'meet', 'events', 'taxes'], stripTop = first.map((k) => strip.find((x) => x.id === k)).filter(Boolean).map((x) => x.id === 'taxes' ? { ...x, name: 'Taxes' } : x), secRest = strip.filter((x) => !first.includes(x.id));
     const trows = some('town' + tk, tl.slice(1), 5, 'decisions');
@@ -2808,15 +2840,15 @@ class Component extends DCLogic {
       hasTown: Boolean(tk), noTown: !tk, townName: tk ? long(tk) : '', townShort: tk ? tk.split(',')[0] : '', townAsk: tk ? 'Change town' : 'See what your town decided',
       townQ: s.townQ, townTyped: (e) => set({ townQ: e.target.value, townMsg: '' }), townSubmit: townGo, townHits: s.townQ.trim().length > 1 ? hits.slice(0, 5).map((k) => ({ ...townBtn(k), go: () => this.choose(k) })) : [], townMsg: s.townMsg, locate: () => this.locate(), change: () => this.go('town', { asked: true }), townChips: HOME.map((k) => ({ name: k, go: () => this.town(k) })),
       // topics
-      showHero: step !== 2, findTown: () => { set({ kind: 'Towns', sp: 'types', dq: '' }); this.top(); setTimeout(() => { const e = document.getElementById('q'); if (e) e.focus(); }, 60); },
+      showHero: true, heroRef: this.heroRef, pickT: step === 1, stepHead: tk ? 'What matters to you in ' + tk.split(',')[0] + '?' : 'What do you want to follow?', near: s.near ? { name: long(s.near), yes: () => this.choose(s.near), no: () => set({ near: '', townMsg: 'Type your town or ZIP instead.' }) } : null, heroTowns: HOME.slice(0, 6).map((k) => ({ name: k.split(',')[0], go: () => this.choose(k) })), skipLabel: tk ? 'Keep ' + tk.split(',')[0] : 'Skip to topics', addTopics: () => { set({ setup: 2 }); this.top(); }, chgLabel: tk ? 'Change town' : 'Pick a town', ...follows, findTown: () => { set({ kind: 'Towns', sp: 'types', dq: '' }); this.top(); setTimeout(() => { const e = document.getElementById('q'); if (e) e.focus(); }, 60); },
       quotes: QUOTES.map((u) => { const d = DECS.find((x) => x.key === u.ref); return { text: u.text, who: u.who, where: long(d.place) + ' · ' + d.when, at: clock(u.t), url: yt(d.vid, u.t), go: () => this.meet(MEETOF[u.ref]) }; }),
       step1: step === 1, step2: step === 2, setDone: step === 0, askTown: step === 1 || (step === 0 && !tk), showOpen: step === 0 && Boolean(tk),
-      stepTopics: TOPICS.map((t) => ({ name: t, on: Boolean(s.fol[t]), cls: s.fol[t] ? 'pill on' : 'pill', pick: () => set({ fol: { ...s.fol, [t]: !s.fol[t] } }) })),
-      stepTown: tk ? long(tk) + ' comes first in your feed.' : 'No town picked. You can add one any time.', skipTown: () => set({ setup: 2, townQ: '', townMsg: '' }), backTown: () => set({ setup: 1 }),
+      stepTopics: TOPICS.map((t) => ({ name: t, on: Boolean(s.fol[t]), cls: s.fol[t] ? 'pill on' : 'pill', pick: () => this.followTopic(t) })),
+      stepTown: tk ? long(tk) + ' comes first in your feed.' : 'No town picked. You can add one any time.', skipTown: () => set({ setup: tk ? 'done' : 2, townQ: '', townMsg: '', near: '' }), backTown: () => set({ setup: 1, townMsg: '', near: '' }),
       finish: () => { set({ setup: 'done', pill: 'For you' }); this.flash(tk || TOPICS.some((t) => s.fol[t]) ? 'Your feed is set up' : 'You can pick a town or topics any time'); this.top(); },
       redo: () => { const old = { town: s.town, fol: s.fol, setup: s.setup }; this.last = () => this.setState(old); set({ setup: 1, town: '', fol: {}, asked: false, pill: 'For you' }); this.flash('Setup started over', true); this.top(); },
       noPic: (e) => { e.target.style.display = 'none'; },
-      wkLine: 'What ' + (tk ? tk.split(',')[0] : 'your town') + ' decided, in one weekly email.', wkTap: () => { set({ acct: 'weekly' }); this.top(); }, wkWant: s.acct === 'weekly',
+      wkLine: 'What ' + (tk ? tk.split(',')[0] : 'your town') + ' decided, in one weekly email.', wkTap: () => set({ wk: s.wk === 'card' ? '' : 'card' }), wkOpen: s.wk === 'card', wkBtn: s.wk === 'card' ? 'Close' : 'Get it by email', nb, wkWant: s.acct === 'weekly',
       acctOpen: Boolean(s.acct), acctTog: () => set({ acct: !s.acct }), acctClose: () => set({ acct: false }),
       acctKey: (e) => { if (e.key === 'Escape' && s.acct) { set({ acct: false }); const b = document.getElementById('acct-btn'); if (b) b.focus(); } },
       signIn: [['google', 'Google'], ['facebook', 'Facebook'], ['github', 'GitHub'], ['huggingface', 'HuggingFace']].map((p) => ({ name: p[1], url: 'https://www.communityone.com/api/auth/login/' + p[0] + '?redirect_uri=' + encodeURIComponent('https://www.communityone.com') })),
@@ -2824,9 +2856,9 @@ class Component extends DCLogic {
       topicsHead: TOPICS.some((t) => s.fol[t]) ? 'Your topics' : 'Topics to follow',
       topicsShort: (s.allTopics ? TOPICS : TOPICS.filter((t, i) => i < 3 || s.fol[t])).map(topicBtn), topicsLabel: s.allTopics ? 'Show fewer topics' : 'Show all ' + TOPICS.length + ' topics', moreTopics: () => set({ allTopics: !s.allTopics }),
       // feed
-      pills: ['For you', 'What’s New', 'Contested', 'Raised Eyebrows'].map((l) => ({ label: l === 'Raised Eyebrows' ? 'Minutes vs. video' : l, on: s.pill === l, cls: s.pill === l ? 'pill on' : 'pill', pick: () => set({ pill: l, shown: 6 }) })),
-      posts, feedEmpty: s.pill === 'Raised Eyebrows' ? 'Nothing is loaded here yet. This filter is for decisions where the official minutes and our summary of the video differ.' : '', feedMore: feed.length > s.shown ? 'Show more, ' + (feed.length - s.shown) + ' left' : '', showMore: () => set({ shown: s.shown + 8 }),
-      clipCount: CLIPS.length, teasers: CLIPS.slice(0, 2).map((c, i) => ({ len: c.parts.length > 1 ? c.parts.length + ' moments' : c.len + ' sec', place: DECS.find((x) => x.key === c.ref).place.split(',')[0], title: c.title, bg: 'pics/' + c.pic + '-reel.jpg', pos: c.pos || 'center', go: () => { this.ms = 0; this.go('reels', { reelTab: 'you', reelAt: i, mo: 0, cue: 0, paused: false }); } })),
+      pills: ['For you', 'What’s New', 'Contested', 'Raised Eyebrows'].concat(s.pill === 'Saved' || Object.values(s.saved).some(Boolean) ? ['Saved'] : []).map((l) => ({ label: l === 'Raised Eyebrows' ? 'Minutes vs. video' : l, on: s.pill === l, cls: s.pill === l ? 'pill on' : 'pill', pick: () => set({ pill: l, shown: 6 }) })),
+      posts, feedEmpty: s.pill === 'Saved' && !feed.length ? 'Nothing saved. Tap Save on a decision to keep it here.' : s.pill === 'Raised Eyebrows' ? 'Nothing is loaded here yet. This filter is for decisions where the official minutes and our summary of the video differ.' : '', feedMore: feed.length > s.shown ? 'Show more, ' + (feed.length - s.shown) + ' left' : '', showMore: () => set({ shown: s.shown + 8 }),
+      clipCount: CLIPS.length, teasers: CLIPS.slice(0, 2).map((c, i) => ({ len: c.parts.length > 1 ? c.parts.length + ' moments' : c.len + ' sec', place: DECS.find((x) => x.key === c.ref).place.split(',')[0], title: c.title, bg: 'pics/' + c.pic + '-reel.jpg', pos: c.pos || 'center', go: () => { this.ms = 0; this.go('reels', { reelTab: 'you', reelAt: i, mo: 0, cue: 0, paused: false }); } })), shelf: CLIPS.map((c, i) => ({ len: c.parts.length > 1 ? c.parts.length + ' moments' : c.len + ' sec', place: DECS.find((x) => x.key === c.ref).place.split(',')[0], title: c.title, bg: 'pics/' + c.pic + '-reel.jpg', pos: c.pos || 'center', go: () => { this.ms = 0; this.go('reels', { reelTab: 'you', reelAt: i, mo: 0, cue: 0, paused: false }); } })),
       // town page
       today: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][now.getDay()] + ', ' + MON[now.getMonth()] + ' ' + now.getDate(), townWhere: tk ? (pp.county ? pp.county + ', ' : '') + (long(tk).split(', ')[1] || '') : '', strip: stripTop, secRest, secOpen: Boolean(s.secs), secLabel: s.secs ? 'Less' : 'More', secTog: () => set({ secs: !s.secs }),
       mastCls: tp ? 'mast onpic' : 'mast', townPic: tp ? 'pics/' + tp[0] + '-town.jpg' : '', townPicAlt: tp ? tp[1] : '', townPicBy: tp ? tp[2] + ', ' + tp[3] : '', townPicUrl: tp ? tp[4] : '',
@@ -2845,7 +2877,7 @@ class Component extends DCLogic {
       townKick: 'From the public record', townNoneHead: tk ? plural(info.mtg || 0, 'meeting') + ' on record in ' + tk.split(',')[0] : '',
       townHas: Boolean(tl.length), townNone: tk && !tl.length ? 'The live site has ' + plural(info.mtg || 0, 'meeting') + ' with transcripts for ' + tk.split(',')[0] + '. Its decisions aren’t loaded in this prototype.' : '',
       townTotals: [info.dec ? nf(info.dec) + ' decisions on the site' : '', info.mtg ? plural(info.mtg, 'meeting') + ' with transcripts' : ''].filter(Boolean).join(' · ') || (tk ? long(tk) : ''),
-      townFol: Boolean(s.folTown[tk]), townFolCls: s.folTown[tk] ? 'btn ghost sm' : 'btn sm', townFolLabel: s.folTown[tk] ? 'Following' : 'Follow town', townFollow: () => { const was = s.folTown[tk]; set({ folTown: { ...s.folTown, [tk]: !was } }); this.flash(was ? 'Stopped following ' + tk.split(',')[0] : 'Following ' + tk.split(',')[0] + '. It now comes first in your feed.'); },
+      townFol: Boolean(s.folTown[tk]), townFolCls: s.folTown[tk] ? 'btn ghost sm' : 'btn sm', townFolLabel: s.folTown[tk] ? 'Following' : 'Follow town', townFollow: () => this.followTown(tk),
       lead, townRows: trows.list.map(row), townRest: trows.rest, townAll: trows.all, townEvents: () => this.events(tk), townMeets: () => this.meets({ st: tk.slice(-2), pl: tk }), recordings: MEETS.filter((m) => m.place === tk).map((m) => ({ ...m, go: (e) => { e.preventDefault(); this.meet(m.id); } })), hasRecordings: MEETS.some((m) => m.place === tk),
       townNote: tl.length ? plural(tl.length, 'decision') + ' loaded here. ' + dates : '',
       // reels
@@ -2892,12 +2924,12 @@ class Component extends DCLogic {
 {
 // Remembers the town, follows and last page on this device, and makes Back step through the pages someone opened.
 const KEY = 'c1-navigator', PAGES = ['feed', 'reels', 'town', 'maps', 'state', 'meetings', 'meeting', 'events', 'mission', 'said'];
-const keep = (s) => JSON.stringify({ mt: s.mt, screen: s.screen, town: s.town, st: s.st, cty: s.cty, fol: s.fol, folTown: s.folTown, setup: s.setup });
+const keep = (s) => JSON.stringify({ mt: s.mt, screen: s.screen, town: s.town, st: s.st, cty: s.cty, fol: s.fol, folTown: s.folTown, saved: s.saved, setup: s.setup });
 const yes = (o, ok) => Object.fromEntries(Object.keys(o || {}).filter((k) => o[k] && ok(k)).map((k) => [k, true]));
 const remembered = () => { try {
   const m = JSON.parse(localStorage.getItem(KEY)); if (!m) return null;
   const st = NAMES[m.st] ? m.st : '', screen = PAGES.includes(m.screen) && (m.screen !== 'state' || st) && (m.screen !== 'meeting' || MLIST.some((x) => x.id === m.mt)) ? m.screen : START.screen;
-  return { screen, mt: screen === 'meeting' ? m.mt : '', kind: screen === 'meetings' ? 'Meetings' : screen === 'events' ? 'Events' : 'Everything', town: PLACES[m.town] ? m.town : '', st, cty: st === 'AL' && CO[m.cty] ? m.cty : '', fol: yes(m.fol, (k) => TOPICS.includes(k)), folTown: yes(m.folTown, (k) => PLACES[k]), setup: [1, 2, 'done'].includes(m.setup) ? m.setup : m.town || Object.values(m.fol || {}).some(Boolean) ? 'done' : 1 };
+  return { screen, mt: screen === 'meeting' ? m.mt : '', kind: screen === 'meetings' ? 'Meetings' : screen === 'events' ? 'Events' : 'Everything', town: PLACES[m.town] ? m.town : '', st, cty: st === 'AL' && CO[m.cty] ? m.cty : '', fol: yes(m.fol, (k) => TOPICS.includes(k)), folTown: yes(m.folTown, (k) => PLACES[k]), saved: yes(m.saved, (k) => DECS.some((d) => d.key === k)), setup: [1, 2, 'done'].includes(m.setup) ? m.setup : m.town || Object.values(m.fol || {}).some(Boolean) ? 'done' : 1 };
 } catch (e) { return null; } };
 // Where someone is: one Back step each. Typing in search stays one step.
 const picking = (s) => s.screen === 'town' && Boolean(s.asked || !s.town);
