@@ -17,8 +17,13 @@ If you can't run a browser, read `index.html`: markup is in `<template id="ui">`
 2. **Search:** find Auburn, then a topic such as data centers.
 3. **Meetings:** filter the list, open one, then use the Summary, Decisions and Transcript tabs.
 4. **Votes:** open Phenix City, May 19, 2026, then the Votes tab.
+5. **My towns:** on Feed, add two more towns, switch between them, show one first, then remove one and undo.
+5. **Officials:** in Reels, tap Officials, then a person. Reels should open with only their moments. Go back and tap a vote number to see who voted yes or no.
+5. **Reels by place or topic:** in Reels, tap Map or Topics, pick one, then tap Clear.
+5. **Local government map:** Maps, Local government, Alabama, then a town pin.
+5. **Unfollow:** follow and unfollow a topic, a town and an official. The account menu has the full list.
 5. **Reels:** play, skip, follow a topic, and move between meetings.
-6. **Topic map:** from Reels, try This meeting, All meetings and All towns. Tap a pin, then its time.
+6. **This meeting:** from Reels, tap Topics, then This meeting. Tap a pin, then its time.
 7. **Back button:** it should close a panel before it leaves a page.
 8. **Keyboard:** reach the main controls with Tab.
 
@@ -45,6 +50,7 @@ Please don't suggest changing these:
 
 - This is a mockup. Sign-in, alerts and feedback notes are not connected to anything.
 - The donation links open real donation pages. Please don't submit a gift while testing.
+- Votes by name are loaded for five city councils. The page links to the minutes, record or news report for each.
 - Only some meetings, towns and transcripts are loaded.
 - Pins were checked by hand and some places are missing.
 - Meeting videos are real YouTube videos and play with sound. YouTube blocks some automated browsers and shows "Video unavailable" or asks for a sign-in. That is YouTube's block, not a fault in the page, so please don't report it.
