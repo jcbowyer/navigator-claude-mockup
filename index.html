@@ -3009,10 +3009,11 @@ class Component extends DCLogic {
     if (id !== this.rvWant) { this.rvWant = id; this.rvAt = now; }
     if (s.rv && s.rv !== id) { this.rvHeard = false; this.setState({ rv: '' }); return false; }
     if (!id || !p || (this.rvBad || {})[id]) return false;
-    if (!s.rv) { if (now - this.rvAt > 400 && !s.paused) { const v = decOf(c).vid, t = Math.max(0, Math.floor(p.t + this.ms / 1000)); if (!v) return false; this.rvHeard = false; this.rvMo = s.mo; this.rvGo = true; this.rvT0 = now;
+    if (!s.rv) { if (now - this.rvAt > 400 && !s.paused) { const v = decOf(c).vid, t = Math.max(0, Math.floor(p.t + this.ms / 1000)); if (!v) return false; this.rvHeard = false; this.rvMo = s.mo; this.rvGo = true; this.rvRan = false; this.rvT0 = now;
       this.rvSrc = 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=' + t + '&origin=' + encodeURIComponent(location.origin); this.setState({ rv: id }); } return false; }
     const el = this.rvEl; if (el && now - this.rvT0 > 300 && el.clientHeight && el.clientHeight < 200) return this.rvDrop(id);
     if (!this.rvHeard) { if (now - this.rvT0 > 9000) return this.rvDrop(id); if (now - (this.rvAsk || 0) > 400) { this.rvAsk = now; this.rvSay(''); } return true; }
+    if (!this.rvRan && !s.paused && now - this.rvT0 > 8000) return this.rvDrop(id); // it answered but never played
     if (this.rvMo !== s.mo) { this.rvMo = s.mo; this.rvSay('seekTo', [p.t, true]); }
     if (this.rvGo !== !s.paused) { this.rvGo = !s.paused; this.rvSay(s.paused ? 'pauseVideo' : 'playVideo'); }
     return true;
@@ -3024,7 +3025,7 @@ class Component extends DCLogic {
     if (!this.rvHeard) { this.rvHeard = true; if (this.state.rsnd) this.rvSay('unMute'); }
     const i = d.info, p = this.part(); if (!i || typeof i !== 'object' || !p) return;
     if (i.playerState === 1 || i.playerState === 2) { const was = this.rvState; this.rvState = i.playerState; if (was && was !== i.playerState && this.rvGo === (was === 1)) { this.rvGo = i.playerState === 1; this.setState({ paused: !this.rvGo }); } }
-    const t = i.currentTime; if (typeof t === 'number' && this.rvMo === this.state.mo && t >= p.t - 4 && t <= p.t + p.len + 4) { this.ms = Math.max(0, (t - p.t) * 1000); this.rvSeen = Date.now(); }
+    const t = i.currentTime; if (typeof t === 'number' && this.rvMo === this.state.mo && t >= p.t - 4 && t <= p.t + p.len + 4) { if (this.rvState === 1) this.rvRan = true; this.ms = Math.max(0, (t - p.t) * 1000); this.rvSeen = Date.now(); }
   }
   partGo(k) { this.ms = 0; this.setState({ mo: k, cue: 0, paused: false, more: false }); }
   part() { const c = this.pool()[this.at()]; return c && (c.parts[this.state.mo] || c.parts[0]); }
