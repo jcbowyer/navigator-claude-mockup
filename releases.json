@@ -346,6 +346,13 @@
   "n": 50,
   "at": "2026-12-28T15:00:29-06:00",
   "title": "Design pass: overlay lead on town pages, simpler Reels on computers, map first on phones, weekly email after each story; fixes the empty decision list",
+  "links": 42,
+  "sha": "ef69d6895bdbebd4bf8c2f278e290ab6e82d4ee1"
+ },
+ {
+  "n": 51,
+  "at": "2026-12-28T17:24:16-06:00",
+  "title": "Registered Home opens on your feed: My block, My town (or My towns), National; one town stays in context everywhere",
   "links": 42
  }
 ]
