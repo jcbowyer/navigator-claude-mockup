@@ -353,6 +353,13 @@
   "n": 51,
   "at": "2026-12-28T17:24:16-06:00",
   "title": "Registered Home opens on your feed: My block, My town (or My towns), National; one town stays in context everywhere",
+  "links": 42,
+  "sha": "12530fe0486a2261bbf08659ce50af3eb1638136"
+ },
+ {
+  "n": 52,
+  "at": "2026-12-28T17:32:50-06:00",
+  "title": "The feed works like other sites: filter stays on top, loads as you scroll, newest first, keeps your place, identical cards, same filter on Reels",
   "links": 42
  }
 ]
