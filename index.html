@@ -1884,7 +1884,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
   </div></sc-if>
   <sc-if value="{{isFols}}" hint-placeholder-val="{{ false }}">
   <div class="body one opage">
-    <h1 class="h1">What you follow</h1><p>The feed and Reels each have a Following list, with only what’s here, and a National list, with everything. In Following, your topics come first, then the rest of what’s decided in your places.</p>
+    <h1 class="h1">What you follow</h1><p>The feed and Reels each have a Following list, with only what’s here, and a National list, with everything. Following starts with your topics in your places, then the rest from your places, then your topics in other places.</p>
     <sc-for list="{{fl}}" as="g" hint-placeholder-count="3"><section class="card pad"><div class="row" style="justify-content:space-between"><h2 class="big">{{g.name}}</h2><button class="link" onClick="{{g.add}}">{{g.addL}}</button></div><sc-if value="{{g.note}}" hint-placeholder-val="{{ false }}"><p class="dim">{{g.note}}</p></sc-if><sc-for list="{{g.list}}" as="x" hint-placeholder-count="2"><div class="mtr"><button class="link" onClick="{{x.go}}">{{x.name}}</button><button class="btn ghost sm" onClick="{{x.off}}" aria-label="{{x.say}}">Unfollow</button></div><sc-if value="{{x.sub}}" hint-placeholder-val="{{ false }}"><div class="fscope"><sc-if value="{{x.hasSc}}" hint-placeholder-val="{{ false }}"><div class="segs" role="group" aria-label="{{x.scSay}}"><sc-for list="{{x.sc}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" data-testid="topic-scope" onClick="{{o.go}}" aria-pressed="{{o.on}}">{{o.l}}</button></sc-for></div></sc-if><p class="dim">{{x.sub}}</p></div></sc-if></sc-for><p class="dim">{{g.none}}</p></section></sc-for>
     <sc-if value="{{flAny}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{flClear}}">Unfollow everything</button></sc-if>
   </div></sc-if>
@@ -3113,9 +3113,14 @@ const followSay = (s, t) => { const n = topicCounts(s, t), all = topicCounts(s, 
 const offOf = (s, d) => /^City Council/.test(d.body) && Object.keys(s.folOff).find((id) => s.folOff[id] && OFFS[id].place === d.place);
 const tierOf = (s, d) => s.fol[d.topic] && topicFits(s, d.topic, d.place) ? 2 : inMine(s, d.place) || offOf(s, d) ? 1 : 0;
 const whyOf = (s, d) => { const t = tierOf(s, d), p = (myPlaces(s).find((k) => covers(k, d.place)) || '').slice(0, -4), w = wideOf(s, d.topic); return !t ? '' : t === 2 ? d.topic + (w === 'mine' ? ' in ' + p : w === 'state' ? ' in ' + stateSay(s) : '') : p || OFFS[offOf(s, d)].name; };
+// The Following list, nearest first: 12 a followed topic in a followed place, 11 a followed place or official,
+// 6 a followed topic elsewhere in the state, 5 a followed topic anywhere, 3 the rest of the state, used only when their own places have nothing.
+const sameState = (s, d) => myPlaces(s).some((k) => k.slice(-2) === d.place.slice(-2));
+const ringOf2 = (s, d) => { const t = tierOf(s, d), st = sameState(s, d); return t ? t + 10 : s.fol[d.topic] ? (st ? 6 : 5) : st ? 3 : 0; };
+const nearList = (s, l, toD) => { const R = l.map((x, i) => [x, ringOf2(s, toD(x)), i]), near = R.some((x) => x[1] > 10); return R.filter((x) => x[1] > (near ? 3 : 0)).sort((a, b) => b[1] - a[1] || a[2] - b[2]); };
 const byTier = (s, l) => l.map((c, i) => [c, tierOf(s, decOf(c)), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
-const feedPill = (s) => DECS.some((d) => tierOf(s, d)) ? 'Following' : 'National';
-const reelList = (s) => ALLC.some((c) => tierOf(s, decOf(c))) ? 'fol' : 'you';
+const feedPill = (s) => nearList(s, DECS, (d) => d).length ? 'Following' : 'National';
+const reelList = (s) => nearList(s, ALLC, decOf).length ? 'fol' : 'you';
 const joinGeo = (k, p) => { if (!PLACES[k] && !joinUS(k)) PLACES[k] = { us: true, zip: '' }; if (!XY[k]) XY[k] = p.c; };
 const CWORD = { LA: 'parishes', AK: 'boroughs and census areas' };
 const CITYFIG = ['AL', 'AZ', 'GA', 'SC', 'VA'];
@@ -3157,7 +3162,7 @@ class Component extends DCLogic {
   // Reels: one tall track, one clip per screen. The finger moves the track or the clip; letting go snaps.
   pool(s) { s = s || this.state; if (s.rf) return picked(s.rf); if (s.reelTab === 'you') return ALLC; return this.folList(); }
   // The Following list holds still while someone watches, so following or unfollowing doesn’t move the reel they’re on.
-  folList() { const s = this.state; if (s.screen !== 'reels' || !this.ordr) this.ordr = byTier(s, ALLC.filter((c) => tierOf(s, decOf(c)))); return this.ordr; }
+  folList() { const s = this.state; if (s.screen !== 'reels' || !this.ordr) this.ordr = nearList(s, ALLC, decOf).map((x) => x[0]); return this.ordr; }
   // Tap a town, a person or a topic anywhere and Reels opens with only those clips
   reelFind(q, i, k) { this.ms = 0; this.go('reels', { rf: 'q:' + q.trim(), reelTab: 'you', reelAt: i, mo: k, cue: 0, paused: false, more: false, only: -1, scope: this.state.scope }); }
   rfGo(f, k) { if (!picked(f).length) return this.flash('No reels loaded for this yet'); this.ms = 0; this.go('reels', { rf: f, reelTab: 'you', reelAt: 0, mo: k || 0, cue: 0, paused: false, more: false, only: -1, scope: this.state.scope }); }
@@ -3332,7 +3337,7 @@ class Component extends DCLogic {
     const liveQ = /^(search|meetings|events)$/.test(scr), qNow = liveQ ? s.q : s.dq;
     // feed
     const home = s.home, offAt = (d) => /^City Council/.test(d.body) && Object.keys(s.folOff).find((id) => s.folOff[id] && OFFS[id].place === d.place);
-    const mine = (d) => s.pill === 'Following' ? tierOf(s, d) : 0;
+    const nearK = {}; if (s.pill === 'Following') nearList(s, DECS, (d) => d).forEach((x) => { nearK[x[0].key] = x[1]; }); const mine = (d) => nearK[d.key] || 0;
     let feed = DECS.slice();
     if (s.pill === 'Following') feed = feed.filter(mine);
     if (s.pill === 'Following' || s.pill === 'National') feed.sort((a, b) => mine(b) - mine(a) || b.date.localeCompare(a.date) || a.n - b.n);
@@ -3344,11 +3349,11 @@ class Component extends DCLogic {
       chip: 'story-card__chip' + (/^(Approved|Adopted|Passed)/.test(d.out) ? ' story-card__chip--approved' : /^(Delayed|Deferred)/.test(d.out) ? ' story-card__chip--held' : /^Denied/.test(d.out) ? ' story-card__chip--denied' : ''),
       votes: d.yes != null ? d.yes + '–' + d.no + ' vote' : d.news && d.x.unan ? 'Unanimous' : !d.news && /Approved|Denied/.test(d.out) ? 'No count on the record' : '',
       day: new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...(d.date.slice(0, 4) === String(new Date().getFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' }),
-      drawn: !d.hasPic, credit: /recap/.test(d.picAlt) ? 'From the mayor’s video recap' : 'From the meeting’s recording', cover: d.hasPic ? d.pic : 'pics/topic/' + (COVER[d.topic] || 'laws') + '.webp', coverAlt: d.hasPic ? d.picAlt : '', ini: initials(d.place), place: long(d.place), because: mine(d) ? 'Because you follow ' + whyOf(s, d) : '',
+      drawn: !d.hasPic, credit: /recap/.test(d.picAlt) ? 'From the mayor’s video recap' : 'From the meeting’s recording', cover: d.hasPic ? d.pic : 'pics/topic/' + (COVER[d.topic] || 'laws') + '.webp', coverAlt: d.hasPic ? d.picAlt : '', ini: initials(d.place), place: long(d.place), because: mine(d) === 3 ? '' : mine(d) ? 'Because you follow ' + (whyOf(s, d) || d.topic) : '',
       watchBtn: d.at ? 'Watch the vote' : 'Watch', folBtn: s.fol[d.topic] ? 'Unfollow' : 'Follow', folCls: s.fol[d.topic] ? 'act yes' : 'act', sav: Boolean(s.saved[d.key]), savBtn: s.saved[d.key] ? 'Saved' : 'Save', savCls: s.saved[d.key] ? 'act yes' : 'act', savSay: (s.saved[d.key] ? 'Remove from saved: ' : 'Save: ') + d.head, save: () => this.save(d.key), sumOn: Boolean(s.sumOpen[d.key]), sumLab: s.sumOpen[d.key] ? 'Hide summary' : 'Show summary', sumSay: (s.sumOpen[d.key] ? 'Hide' : 'Show') + ' the AI summary of ' + d.head, sumTog: () => set({ sumOpen: { ...s.sumOpen, [d.key]: !s.sumOpen[d.key] } }),
       toMeet: (e) => { e.preventDefault(); this.meet(MEETOF[d.key]); }, open: () => this.town(d.place), fol: Boolean(s.fol[d.topic]), folLabel: s.fol[d.topic] ? 'Unfollow ' + d.topic : 'Follow ' + d.topic, follow: () => this.followTopic(d.topic), share: () => this.copy(d.srcUrl) }));
 
-    if (s.pill === 'Following') posts.forEach((c, i) => { const m = mine(feed[i]); if (!i || m !== mine(feed[i - 1])) c.group = ['', myPlaces(s).length ? 'From places you follow' : 'What you follow', 'Your topics'][m]; });
+    if (s.pill === 'Following') posts.forEach((c, i) => { const m = mine(feed[i]); if (!i || m !== mine(feed[i - 1])) c.group = { 12: 'Your topics', 11: myPlaces(s).length ? 'From places you follow' : 'What you follow', 6: 'Your topics in ' + stateSay(s), 5: 'Your topics in other places', 3: 'More from ' + stateSay(s) }[m]; });
     if (posts[4]) posts[4].rate = true; if (posts[0]) posts[0].first = true; if (posts[1]) posts[1].clips = true;
     posts.forEach((c, i) => { c.turn = Math.min(i, 5); c.load = i < 3 ? 'eager' : 'lazy'; });
 
@@ -3390,7 +3395,7 @@ class Component extends DCLogic {
     const reels = pool.map((c0, i) => { const on = i === at, mo = on ? Math.min(s.mo, c0.parts.length - 1) : 0, part = c0.parts[mo], c = { ...c0, ...part, from: clock(part.t) }, d = DECS.find((x) => x.key === c.ref), q = on ? Math.min(s.cue, c.cues.length - 1) : 0, fol = Boolean(c0.fw ? s.folOff[c0.fw] : s.fol[d.topic]), n = c.parts.length;
       const live = on && s.rv === c0.id;
       return { ...c, live, notLive: !live, picCls: 'rpic' + (live ? ' live' : ''), vsrc: this.rvSrc, vname: 'Video of the ' + d.place.split(',')[0] + ' meeting', ppd: s.paused ? 'M7 4.5v15l12.5-7.5z' : 'M6 5h4v14H6zM14 5h4v14h-4z', snd: () => { this.rvSay(s.rsnd ? 'mute' : 'unMute'); if (!s.rsnd) this.rvSay('setVolume', [100]); set({ rsnd: !s.rsnd }); }, sndOn: s.rsnd ? 'true' : 'false', sndL: s.rsnd ? 'Mute' : 'Sound', sndD: s.rsnd ? 'M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11' : 'M17 9.5l5 5M22 9.5l-5 5', watchL: live ? 'Full meeting' : 'Watch the meeting', topic: c.tname || d.topic, place: long(d.place), town: d.place.split(',')[0], body: d.body, when: d.when, url: yt(d.vid, c.t), record: c.src || d.srcUrl, meeting: SITE + 'meetings/' + d.mid, open: () => this.meet(MEETOF[c.ref]), ...({ r1: { tie: 'What people say', tieLong: 'What people say about data centers, across meetings', tieGo: () => { this.mapOpen('all'); set({ stp: 'dc' }); } }, r4: { tie: 'What people say', tieLong: 'What people say about license plate cameras, across meetings', tieGo: () => { this.mapOpen('all'); set({ stp: 'flock' }); } }, r6: { tie: 'See the votes', tieLong: 'See who voted how at this meeting', tieGo: () => this.meet(MEETOF[c.ref], 'vote') } }[c.id] || { tie: '', tieLong: '', tieGo: null }),
-      img: c.img || 'pics/' + c.pic + '-reel.jpg', cls: 'rcard ' + c.fit + (on ? ' on' : '') + (on && s.paused ? ' still' : ''), top: i * 100 + '%', off: on ? undefined : '', hid: on ? 'false' : 'true', why: whyOf(s, d) ? 'You follow ' + whyOf(s, d) : '', num: (s.rf ? 'Reel ' : 'Meeting ') + (i + 1) + ' of ' + pool.length, now: c.cues[q][1],
+      img: c.img || 'pics/' + c.pic + '-reel.jpg', cls: 'rcard ' + c.fit + (on ? ' on' : '') + (on && s.paused ? ' still' : ''), top: i * 100 + '%', off: on ? undefined : '', hid: on ? 'false' : 'true', why: whyOf(s, d) ? 'You follow ' + whyOf(s, d) : s.rf || s.reelTab === 'you' ? '' : s.fol[d.topic] ? 'You follow ' + d.topic : sameState(s, d) ? 'Also in ' + NAMES[d.place.slice(-2)] : '', num: (s.rf ? 'Reel ' : 'Meeting ') + (i + 1) + ' of ' + pool.length, now: c.cues[q][1],
       ...(on && s.only >= 0 && c.subj[s.only] ? { tie: 'Only ' + c.subj[s.only].name.toLowerCase() + ' ×', tieLong: 'Stop playing only ' + c.subj[s.only].name, tieGo: () => set({ only: -1 }) } : {}), whole: hrs(c.end), cut: hrs(c.sum), spotAt: c0.noEnd ? c.from + ' into the meeting' : c.from + ' into a ' + hrs(c.end) + ' meeting', count: n > 1 ? mo + 1 + ' of ' + n : '1 clip', curve: hill(c.hum),
       parts: c.parts.map((p, k) => { const cur = k === mo; return { ...p, n: k + 1, at: clock(p.t), secs: p.len + ' sec', lane: LANES[p.lane], left: Math.min(98.5, p.t / c.end * 100).toFixed(2) + '%', cur: cur ? 'true' : undefined, go: () => this.partGo(k), seg: 'seg1' + (cur ? ' on' : ''), fill: k < mo ? 'rfull' : cur ? 'rfill' : 'rnone', pin: 'pin' + (cur ? ' on' : ''), row: 'prow' + (cur ? ' on' : ''), say: 'Moment ' + (k + 1) + ', ' + p.label + ', ' + clock(p.t), line: p.cues.map((x) => x[1]).join(' ') }; }),
       tapLabel: s.paused ? 'Play' : 'Pause', paused: on && s.paused, tap: () => set({ paused: !s.paused }), fol, folLabel: (fol ? 'Unfollow ' : 'Follow ') + (c0.fw ? OFFS[c0.fw].name : d.topic), folShort: (fol ? 'Unfollow' : 'Follow') + (c0.fw ? ' ' + OFFS[c0.fw].last : fol ? '' : ' topic'), folCls: fol ? 'rb go did' : 'rb go', folGo: () => { if (!fol) return this.followReel(); if (c0.fw) return this.followOff(c0.fw); this.followTopic(d.topic); }, momCls: c0.noEnd ? 'rmom noend' : 'rmom', share: () => this.copy(yt(d.vid, c.t)) }; });
