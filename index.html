@@ -1478,17 +1478,17 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
     <sc-if value="{{yp.open}}" hint-placeholder-val="{{ false }}"><section class="ypan" aria-label="My back yard">
       <sc-if value="{{yp.ask}}" hint-placeholder-val="{{ true }}">
         <h1>What’s happening in your back yard?</h1>
-        <p>Type your address and we’ll find your census tract, an area of about 4,000 people. You’ll see reels about places inside it first, then the closest ones.</p>
-        <form onSubmit="{{yp.send}}"><label for="yard-addr">Home address</label><input id="yard-addr" type="text" autocomplete="street-address" placeholder="Street, city, state"><button class="rb go" type="submit" data-testid="yard-find">Find my back yard</button></form>
-        <button class="rb" onClick="{{yp.here}}" data-testid="yard-here">Use my phone’s location</button>
+        <p>We’ll find your census tract, an area of about 4,000 people. You’ll see reels about places inside it first, then the closest ones.</p>
+        <button class="rb go" onClick="{{yp.here}}" data-testid="yard-here">Use my location</button>
         <p class="ymsg" role="status">{{yp.msg}}</p>
-        <p class="ynote">We don’t save your address. It goes straight to the U.S. Census Bureau, which sends back the tract.</p>
+        <form onSubmit="{{yp.send}}"><label for="yard-addr">Not home right now? Type your address</label><input id="yard-addr" type="text" autocomplete="street-address" placeholder="Street, city, state"><button class="rb" type="submit" data-testid="yard-find">Look up this address</button></form>
+        <p class="ynote">We don’t save your location or address. It goes straight to the U.S. Census Bureau, which sends back the tract.</p>
       </sc-if>
       <sc-if value="{{yp.has}}" hint-placeholder-val="{{ false }}">
-        <h1>{{yp.name}}</h1><p data-testid="yard-found">{{yp.found}}</p>
+        <h1>{{yp.name}}</h1><p data-testid="yard-found">{{yp.found}}</p><p class="ymsg" role="status">{{yp.msg}}</p>
         <sc-if value="{{yp.go}}" hint-placeholder-val="{{ false }}"><button class="rb go" onClick="{{yp.watch}}" data-testid="yard-watch">Watch</button></sc-if>
         <sc-if value="{{yp.none}}" hint-placeholder-val="{{ false }}"><button class="rb go" onClick="{{yp.all}}">See all towns</button></sc-if>
-        <label class="ykeep"><input type="checkbox" checked="{{yp.keep}}" onChange="{{yp.flip}}" data-testid="yard-keep"><span><strong>Remember my tract on this device</strong><small>Just the tract number. Your address is already gone.</small></span></label>
+        <label class="ykeep"><input type="checkbox" checked="{{yp.keep}}" onChange="{{yp.flip}}" data-testid="yard-keep"><span><strong>Remember my tract on this device</strong><small>Just the tract number. We didn’t keep your location or address.</small></span></label>
         <button class="rb" onClick="{{yp.again}}" data-testid="yard-forget">Forget it and start over</button>
       </sc-if>
     </section></sc-if>
@@ -3237,12 +3237,12 @@ class Component extends DCLogic {
   rfGo(f, k) { if (!picked(f).length) return this.flash('No reels loaded for this yet'); this.ms = 0; this.go('reels', { rf: f, reelTab: 'you', reelAt: 0, mo: k || 0, cue: 0, paused: false, more: false, only: -1, scope: this.state.scope }); }
   yOpen() { const s = this.state; return s.screen === 'reels' && s.reelTab === 'yard' && !s.rf && (s.yedit || !s.yard || !this.yards().length); }
   // The Census Bureau's own lookup. It has no other way to answer a web page, so it comes back as a script.
-  yardAsk(path) {
+  yardAsk(path, note) {
     const cb = 'c1yard' + Date.now(), e = document.createElement('script'); let t = 0;
     const end = (msg) => { clearTimeout(t); window[cb] = () => {}; setTimeout(() => { delete window[cb]; }, 30000); e.remove(); if (msg) this.setState({ ymsg: msg }); };
     window[cb] = (r) => { const x = r && r.result, m = x && (x.addressMatches ? x.addressMatches[0] : x), g = m && m.geographies && m.geographies['Census Tracts'] && m.geographies['Census Tracts'][0];
-      const y = g && yardOk({ g: g.GEOID, n: g.BASENAME, a: g.INTPTLAT || g.CENTLAT, b: g.INTPTLON || g.CENTLON }); if (!y) return end('The Census Bureau didn’t find that address. Check the street, city and state, and try again.');
-      end(''); const i = document.getElementById('yard-addr'); if (i) i.value = ''; this.ms = 0; this.setState({ yard: { ...y, keep: false }, yedit: true, ymsg: '', reelAt: 0, mo: 0, cue: 0 }); };
+      const y = g && yardOk({ g: g.GEOID, n: g.BASENAME, a: g.INTPTLAT || g.CENTLAT, b: g.INTPTLON || g.CENTLON }); if (!y) return end(/^coord/.test(path) ? 'The Census Bureau has no tract for that spot. Type your address instead.' : 'The Census Bureau didn’t find that address. Check the street, city and state, and try again.');
+      end(''); const i = document.getElementById('yard-addr'); if (i) i.value = ''; this.ms = 0; this.setState({ yard: { ...y, keep: false }, yedit: true, ymsg: note || '', reelAt: 0, mo: 0, cue: 0 }); };
     e.onerror = () => end(/github\.io$|communityone\.com$|^localhost$/.test(location.hostname) ? 'The Census Bureau’s lookup isn’t answering right now. Please try again.' : 'The address lookup can’t run in this copy. It works at jcbowyer.github.io/navigator-claude-mockup.');
     t = setTimeout(() => end('The Census Bureau’s lookup is taking too long. Please try again.'), 15000);
     e.referrerPolicy = 'no-referrer'; e.src = 'https://geocoding.geo.census.gov/geocoder/geographies/' + path + '&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census%20Tracts&format=jsonp&callback=' + cb;
@@ -3250,9 +3250,12 @@ class Component extends DCLogic {
   }
   yardAddr(e) { e.preventDefault(); const i = document.getElementById('yard-addr'), v = i ? i.value.trim() : ''; if (!/\d/.test(v) || v.length < 8) return this.setState({ ymsg: 'Type a street address with the city and state.' }); this.yardAsk('onelineaddress?address=' + encodeURIComponent(v)); }
   yardHere() {
-    const no = () => this.setState({ ymsg: 'Your phone didn’t share a location. Type an address instead.' }); if (!navigator.geolocation) return no();
-    this.setState({ ymsg: 'Asking your phone for its location…' });
-    try { navigator.geolocation.getCurrentPosition((p) => this.yardAsk('coordinates?x=' + p.coords.longitude + '&y=' + p.coords.latitude), no, { timeout: 10000 }); } catch (x) { no(); }
+    const say = (m) => this.setState({ ymsg: m }), home = /github\.io$|communityone\.com$|^localhost$/.test(location.hostname);
+    const no = (e) => say(!home ? 'Location can’t run in this copy. It works at jcbowyer.github.io/navigator-claude-mockup.' : e && e.code === 1 ? 'Location is blocked for this site. Allow it in your browser’s site settings, or type your address.' : e && e.code === 3 ? 'Finding your location took too long. Try again, or type your address.' : 'Your location isn’t available. Check that location is turned on, or type your address.');
+    if (!navigator.geolocation) return no();
+    say('Finding your location. Tap Allow if you’re asked.');
+    // A rough fix can land in the tract next door, so ask for the exact one and say so when it isn’t.
+    try { navigator.geolocation.getCurrentPosition((p) => { const c = p.coords; this.yardAsk('coordinates?x=' + c.longitude + '&y=' + c.latitude, c.accuracy > 500 ? 'Your location was only a rough one, so this could be the tract next door. Type your address to be sure.' : ''); }, no, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }); } catch (x) { no(); }
   }
   openFind(q) { this.setState({ rso: true, rsq: q || '' }); setTimeout(() => { const e = document.getElementById('reel-q'); if (e) e.focus(); }, 30); }
   pinGo(i) { const mo = this.geoMeet(this.state), p = mo && pinsOf(mo)[i]; if (!p) return; const r = pinReel(mo, p); if (r) return this.rfGo('pin:' + mo.id + '~' + i, r.k); if (mo.vid && p.t) return this.playAt(mo.vid, p.t); this.setState({ gpin: this.state.gpin === i ? -1 : i }); }
