@@ -360,6 +360,13 @@
   "n": 52,
   "at": "2026-12-28T17:32:50-06:00",
   "title": "The feed works like other sites: filter stays on top, loads as you scroll, newest first, keeps your place, identical cards, same filter on Reels",
+  "links": 42,
+  "sha": "3aff4ea354a7d636eaba71790f14d700e82d2850"
+ },
+ {
+  "n": 53,
+  "at": "2026-12-28T17:40:13-06:00",
+  "title": "Small Reels strip in the feed: a few clips, a different mix each visit",
   "links": 42
  }
 ]
