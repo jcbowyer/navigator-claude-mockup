@@ -3,276 +3,322 @@
   "n": 1,
   "at": "2026-12-27T11:18:26-06:00",
   "title": "Add the CommunityOne Navigator mockup with a guide for reviewers",
-  "links": 42
+  "links": 42,
+  "sha": "4899863fdd9e75ff2dd5fa290387ece998fa14bb"
  },
  {
   "n": 2,
   "at": "2026-12-27T11:22:22-06:00",
   "title": "Keep the transcript in step with the video, and note YouTube blocks for testers",
-  "links": 42
+  "links": 42,
+  "sha": "401fe9824e8e98bd2d3de3542dd9fa0cabcfbb33"
  },
  {
   "n": 3,
   "at": "2026-12-27T11:34:52-06:00",
   "title": "Add two-step setup, shorter cards, Save and a next-step bar",
-  "links": 42
+  "links": 42,
+  "sha": "6d2702807e52d7cddfd71e0ccc52dda8e36724ca"
  },
  {
   "n": 4,
   "at": "2026-12-27T11:58:59-06:00",
   "title": "Ask for donations only after a signup or a good rating",
-  "links": 42
+  "links": 42,
+  "sha": "83cd64f8a24e3ec20fe7782c5f1214adf5f60869"
  },
  {
   "n": 5,
   "at": "2026-12-27T12:55:34-06:00",
   "title": "Officials and votes, filtered reels, local government map, My towns, unfollow",
-  "links": 42
+  "links": 42,
+  "sha": "0428dec15de4a5f1c0da878c9232b36f0099ccb9"
  },
  {
   "n": 6,
   "at": "2026-12-27T13:17:32-06:00",
   "title": "Reels Map: city outline with the meeting's places pinned, replaces national map",
-  "links": 42
+  "links": 42,
+  "sha": "59b4c709953beb21421752196798d3ed149c8e37"
  },
  {
   "n": 7,
   "at": "2026-12-27T13:55:51-06:00",
   "title": "One town search replaces lists of town buttons on every page",
-  "links": 42
+  "links": 42,
+  "sha": "93ac142cfc6cc953d2d8fb4e0a8a7c012d138c21"
  },
  {
   "n": 8,
   "at": "2026-12-27T14:06:51-06:00",
   "title": "One feed banner, no setup steps or town pills, town carries to Maps, test controls",
-  "links": 42
+  "links": 42,
+  "sha": "8e302661393c4cf1bb40432cb80a6b4e6d49a0ed"
  },
  {
   "n": 9,
   "at": "2026-12-27T14:07:49-06:00",
   "title": "Test controls no longer cover the phone preview",
-  "links": 42
+  "links": 42,
+  "sha": "816040c87edabcbedc39f9f4ae2b801657904ab2"
  },
  {
   "n": 10,
   "at": "2026-12-27T14:15:43-06:00",
   "title": "Town picker: every U.S. town, county and ZIP, a Your town card, real location button",
-  "links": 42
+  "links": 42,
+  "sha": "6df55beaff14b9dc8b4462db49e9e52b52e1bcc7"
  },
  {
   "n": 11,
   "at": "2026-12-27T14:19:48-06:00",
   "title": "Feed is stories only; town, location, topics and signup live on Your town",
-  "links": 42
+  "links": 42,
+  "sha": "6599d3ae65f079d5b7cd743f143f036765f50780"
  },
  {
   "n": 12,
   "at": "2026-12-27T14:21:46-06:00",
   "title": "Top search handles towns everywhere; duplicate town boxes and the Feed tax box removed",
-  "links": 42
+  "links": 42,
+  "sha": "d1225647119debce02dbe6567025befc5852b6b3"
  },
  {
   "n": 13,
   "at": "2026-12-27T14:34:01-06:00",
   "title": "What people say: same view for all six topics",
-  "links": 42
+  "links": 42,
+  "sha": "cc98c910c868f0bed59246f632c3c0e8be2ecfb1"
  },
  {
   "n": 14,
   "at": "2026-12-27T14:35:11-06:00",
   "title": "What people say: list counts match the subject buttons",
-  "links": 42
+  "links": 42,
+  "sha": "d51c8e6e4d39dee82d2fcdead0c332b5f45de1b2"
  },
  {
   "n": 15,
   "at": "2026-12-27T14:37:12-06:00",
   "title": "Feed card names the other topics",
-  "links": 42
+  "links": 42,
+  "sha": "3a2506613bdf6c56c01669697f5b22f238d1622d"
  },
  {
   "n": 16,
   "at": "2026-12-27T15:12:33-06:00",
   "title": "Search covers legislation, videos, documents, questions, grants and causes",
-  "links": 42
+  "links": 42,
+  "sha": "3c6c5298a3321386805ad91100c0f600d2fb5216"
  },
  {
   "n": 17,
   "at": "2026-12-27T15:20:00-06:00",
   "title": "What people say: who is speaking, and companies and people they name",
-  "links": 42
+  "links": 42,
+  "sha": "d87dd9a16aed1ba5759e8f933d0ab76c7f8a72da"
  },
  {
   "n": 18,
   "at": "2026-12-27T15:22:04-06:00",
   "title": "Chat, contact and sign-in work inside the mockup",
-  "links": 42
+  "links": 42,
+  "sha": "300bae2cf43efe7b173e58f6df8a69b1132ba37e"
  },
  {
   "n": 19,
   "at": "2026-12-27T15:30:27-06:00",
   "title": "Who they talk about: use the site's own comment counts",
-  "links": 42
+  "links": 42,
+  "sha": "998d723300f6c4fc7dd275658c61abefb9d3809d"
  },
  {
   "n": 20,
   "at": "2026-12-27T15:43:12-06:00",
   "title": "Reels play the real video in place, whole, over its blurred still",
-  "links": 42
+  "links": 42,
+  "sha": "d10ad482f87597d15f1425240a6e6cf9690d82e0"
  },
  {
   "n": 21,
   "at": "2026-12-27T15:46:04-06:00",
   "title": "Reels: show the still when a video can't play",
-  "links": 42
+  "links": 42,
+  "sha": "83e4dbd03eeffe8b7ec7f66a0699903dab385c49"
  },
  {
   "n": 22,
   "at": "2026-12-27T16:14:34-06:00",
   "title": "Saved and alerts, meeting reminders, shorter town page, simpler search",
-  "links": 42
+  "links": 42,
+  "sha": "0240450cd4215f6b04b785d61e9521017665570a"
  },
  {
   "n": 23,
   "at": "2026-12-27T16:25:29-06:00",
   "title": "Phone: search stays in reach, town sections fold, shorter lists",
-  "links": 42
+  "links": 42,
+  "sha": "ce5893500ff151c83c553a5c10fc26b092c6952b"
  },
  {
   "n": 24,
   "at": "2026-12-27T16:30:59-06:00",
   "title": "Town card and topic switches; Auburn as the sample town",
-  "links": 42
+  "links": 42,
+  "sha": "a67481f1617a5e79623499e36340ed4d732d43e0"
  },
  {
   "n": 25,
   "at": "2026-12-27T16:32:48-06:00",
   "title": "Town card shows only the sample or the followed town",
-  "links": 42
+  "links": 42,
+  "sha": "08677db2feabfc06990051d0e566e14624fb6f7d"
  },
  {
   "n": 26,
   "at": "2026-12-27T16:43:53-06:00",
   "title": "All of the site's topics, with a topic finder",
-  "links": 42
+  "links": 42,
+  "sha": "e8fe9684fce55e6053a13ee1d88d8d68ab9beddb"
  },
  {
   "n": 27,
   "at": "2026-12-27T16:48:54-06:00",
   "title": "Add Stockbridge, McDonough, Locust Grove and Hampton, Georgia",
-  "links": 42
+  "links": 42,
+  "sha": "776d034e18c67e98682f936bb01c80c1b43c2ef8"
  },
  {
   "n": 28,
   "at": "2026-12-27T17:05:12-06:00",
   "title": "Maps: pick a county to see its cities and towns, in every state",
-  "links": 42
+  "links": 42,
+  "sha": "5d8c1eaf5d74bf5f99d0b9cf1506842a5328dedb"
  },
  {
   "n": 29,
   "at": "2026-12-27T17:18:04-06:00",
   "title": "Followed topics come from followed places by default",
-  "links": 42
+  "links": 42,
+  "sha": "a2c7741da61dccd1b7f2ac2d949a4bb88a5c8820"
  },
  {
   "n": 30,
   "at": "2026-12-27T17:22:38-06:00",
   "title": "Label council decisions as public meetings, whoever reported them",
-  "links": 42
+  "links": 42,
+  "sha": "38d22e310744dc6bc47b161ab981b401de79d149"
  },
  {
   "n": 31,
   "at": "2026-12-27T17:33:23-06:00",
   "title": "Reels: followed towns and topics first; search inside Reels",
-  "links": 42
+  "links": 42,
+  "sha": "a735b056e118bd4102720d39acefc2b1349a68fe"
  },
  {
   "n": 32,
   "at": "2026-12-27T17:56:02-06:00",
   "title": "Following and National replace For you in the feed and Reels",
-  "links": 42
+  "links": 42,
+  "sha": "bd09391cb741c5722c08a8d5b8b1da51aead7e28"
  },
  {
   "n": 33,
   "at": "2026-12-27T18:16:17-06:00",
   "title": "Following: nearest stories and reels first, never an empty list of settings",
-  "links": 42
+  "links": 42,
+  "sha": "77c71e0861e5d2a17635b47270fa08823e79d39f"
  },
  {
   "n": 34,
   "at": "2026-12-27T18:23:49-06:00",
   "title": "Phone Reels: full screen with side buttons; My towns and All towns",
-  "links": 42
+  "links": 42,
+  "sha": "3d03eaffd5b8402d17a66d623f36a4aba32cc3b4"
  },
  {
   "n": 35,
   "at": "2026-12-27T23:09:46-06:00",
   "title": "Topics: two choices, My towns or All towns",
-  "links": 42
+  "links": 42,
+  "sha": "c1383580cb724cfd0921dbc18be11d154eedc7fc"
  },
  {
   "n": 36,
   "at": "2026-12-27T23:18:18-06:00",
   "title": "Reels: My back yard, by census tract; no address is kept",
-  "links": 42
+  "links": 42,
+  "sha": "2e44bd4a23a514f7cb6b7259b49522de1922bb96"
  },
  {
   "n": 37,
   "at": "2026-12-27T23:21:41-06:00",
   "title": "My back yard: private spots matched by tract only",
-  "links": 42
+  "links": 42,
+  "sha": "71d0fd5c8af5140111b98245789bd720aba73e94"
  },
  {
   "n": 38,
   "at": "2026-12-28T00:46:08-06:00",
   "title": "My back yard: find the census tract from your location first, with clear reasons when it can't",
-  "links": 42
+  "links": 42,
+  "sha": "ebfc6c7914451b07af30e20657f33cf9425dba0c"
  },
  {
   "n": 39,
   "at": "2026-12-28T11:50:21-06:00",
   "title": "Review fixes: stories open on their decision, Find your town, decision before Reels on phones, no private house numbers",
-  "links": 42
+  "links": 42,
+  "sha": "5dc80f2d797fc6bfe369eccd299bea62b7d81a3b"
  },
  {
   "n": 40,
   "at": "2026-12-28T11:59:34-06:00",
   "title": "Weekly email: register or log in first, goes to that account's email, off when logged out",
-  "links": 42
+  "links": 42,
+  "sha": "ada1edec5e5eaa14bf0cbc26f8a262a14ebdca66"
  },
  {
   "n": 41,
   "at": "2026-12-28T12:44:14-06:00",
   "title": "Browsing is free, following needs an account: simpler Home, one optional setup page, Your Town card, photo cards and event badges",
-  "links": 42
+  "links": 42,
+  "sha": "288bf603276f01f378f87668652b89a0383dbf57"
  },
  {
   "n": 42,
   "at": "2026-12-28T13:01:54-06:00",
   "title": "Rename My back yard to My block; add guest and member links for reviews",
-  "links": 42
+  "links": 42,
+  "sha": "631399d73acb110ddbb7cdd9f62f49ef29d4fa1c"
  },
  {
   "n": 43,
   "at": "2026-12-28T13:14:07-06:00",
   "title": "Simplify signed-out Home: one search, one weekly email offer, sample issue; review links always open the same",
-  "links": 42
+  "links": 42,
+  "sha": "1ace2de3e06e7b884431249492eb56ec5b1f8487"
  },
  {
   "n": 44,
   "at": "2026-12-28T13:46:40-06:00",
   "title": "Signed-out Your Town shows a sample weekly issue; explain My block; Sign in label on phones",
-  "links": 42
+  "links": 42,
+  "sha": "1e99a9269b96c80440d21ac2767686fb143a84f1"
  },
  {
   "n": 45,
   "at": "2026-12-28T13:58:06-06:00",
   "title": "Rebuild Your Town: photo first, fresh Stillwater sample issue, one row of buttons",
-  "links": 42
+  "links": 42,
+  "sha": "207f3e5337159fb30af0c0df39b663131b3cb279"
  },
  {
   "n": 46,
   "at": "2026-12-28T14:03:44-06:00",
   "title": "Every version numbered, with a page to open past ones",
-  "links": 42
+  "links": 42,
+  "sha": "a0ea0aa33d92613eaa2642cec5b1377eadbb8550"
  }
 ]
