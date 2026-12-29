@@ -402,6 +402,13 @@
   "n": 58,
   "at": "2026-12-29T06:56:31-06:00",
   "title": "Sign in and Create account are clearly separate, email first on both; signing in without an account offers to create one",
+  "links": 42,
+  "sha": "9d0a6ea2d53874747a2b08bdce45948b668773f5"
+ },
+ {
+  "n": 59,
+  "at": "2026-12-29T10:14:38-06:00",
+  "title": "Regression fix: fresh local decision first, next meeting, then a plain email box; quiet Sign in; Donate in the header; mission link opens its page",
   "links": 42
  }
 ]
