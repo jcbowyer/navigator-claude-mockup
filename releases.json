@@ -435,6 +435,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "ffc5f5f9235ec5348b73bf99f879ad113d206e6e"
+ },
+ {
+  "n": 62,
+  "at": "2026-12-29T11:25:38-06:00",
+  "title": "A link straight to a page, such as Our Mission, now opens for people who are already registered",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
