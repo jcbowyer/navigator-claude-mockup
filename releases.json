@@ -409,6 +409,19 @@
   "n": 59,
   "at": "2026-12-29T10:14:38-06:00",
   "title": "Regression fix: fresh local decision first, next meeting, then a plain email box; quiet Sign in; Donate in the header; mission link opens its page",
-  "links": 42
+  "links": 42,
+  "sha": "28b3f5a50b45e262f50e4f5b4a1703fa2e8c8d98"
+ },
+ {
+  "n": 60,
+  "at": "2026-12-29T10:55:00-06:00",
+  "title": "Signed-out Home fixed: no example town; What people are talking about is back at the top; weekly email box on the first screen; sample email, saved stories and phone footer are back; every release now has to pass a check against the last one",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
+  }
  }
 ]
