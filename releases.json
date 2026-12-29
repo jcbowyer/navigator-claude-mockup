@@ -506,6 +506,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "026cacd55df23b381f999e43aab1593e41d3a19e"
+ },
+ {
+  "n": 68,
+  "at": "2026-12-29T16:49:34-06:00",
+  "title": "Anyone can save a story without an account; after saving, they are offered a free account to keep it",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
