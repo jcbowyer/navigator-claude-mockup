@@ -488,5 +488,24 @@
    "Registered, phone": 100,
    "Registered, computer": 100
   }
+ },
+ {
+  "n": 66,
+  "at": "2026-12-29T14:26:11-06:00",
+  "title": "My Town opens on a town finder, local decisions come first for registered people, 12-reel strip, practical questions in My block",
+  "links": 42,
+  "sha": "16c3b85ba607d9d1071183e25ea5a2f4f3848bfc"
+ },
+ {
+  "n": 67,
+  "at": "2026-12-29T16:13:44-06:00",
+  "title": "Five more checked December decisions for Tuscaloosa, so registered Home opens on fresh news; See a sample is back on signed-out Home",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
+  }
  }
 ]
