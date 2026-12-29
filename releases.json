@@ -422,6 +422,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "5ce8cb33cdf242422987526f8b030540962aae0e"
+ },
+ {
+  "n": 61,
+  "at": "2026-12-29T11:17:57-06:00",
+  "title": "Signed-out Home rebuilt from what Gemini and ChatGPT do better: smaller banner, one feed with topic filters, a side column; no newsletter email box anywhere, just a button that uses the email you register with",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
