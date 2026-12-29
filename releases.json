@@ -461,6 +461,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "7d7101cf753bd2fc9a3b3ea8bbda3165a68ae3f8"
+ },
+ {
+  "n": 64,
+  "at": "2026-12-29T12:53:21-06:00",
+  "title": "Register page leads with My block; the weekly email says what is in it, with a clear on or off under Profile",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
