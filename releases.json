@@ -374,6 +374,13 @@
   "n": 54,
   "at": "2026-12-28T18:00:28-06:00",
   "title": "Phones set to larger text: nothing overlaps, the logo row is back, no blank gap at the top",
+  "links": 42,
+  "sha": "39f13e961a8fc8427829f115fe8c0e5991680012"
+ },
+ {
+  "n": 55,
+  "at": "2026-12-28T18:16:17-06:00",
+  "title": "Events and Officials open on your town; photo headers on Events, Officials and Saved; quotes on picture cards; What people say split into four short parts on phones",
   "links": 42
  }
 ]
