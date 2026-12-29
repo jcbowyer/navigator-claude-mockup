@@ -388,6 +388,13 @@
   "n": 56,
   "at": "2026-12-28T22:19:55-06:00",
   "title": "My block shows real Tuscaloosa decisions and an example; new sign-up page; photo header and folded filters on Meetings; badges on My Town; Maps opens on your town",
+  "links": 42,
+  "sha": "3567218daea7b3883213e364806902c6227cf9c3"
+ },
+ {
+  "n": 57,
+  "at": "2026-12-29T00:00:46-06:00",
+  "title": "Register with email: a code, no password; every new account is asked for towns, topics and the weekly email on one page",
   "links": 42
  }
 ]
