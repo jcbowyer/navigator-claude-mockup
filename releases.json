@@ -448,6 +448,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "9a271905b59d56ba865a1790cc0a60fc4b6c15c4"
+ },
+ {
+  "n": 63,
+  "at": "2026-12-29T11:33:29-06:00",
+  "title": "Signed-out Home has no stories until you look up a town: just search, weekly email and What people are talking about",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
