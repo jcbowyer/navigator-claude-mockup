@@ -474,6 +474,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "099d64f3f2a795c26db586d9ae70198076caa0f1"
+ },
+ {
+  "n": 65,
+  "at": "2026-12-29T14:19:45-06:00",
+  "title": "Signed-out My Town starts with Find your town: search by town or ZIP, or use my location, no account needed",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
