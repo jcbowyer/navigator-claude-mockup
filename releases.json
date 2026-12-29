@@ -367,6 +367,13 @@
   "n": 53,
   "at": "2026-12-28T17:40:13-06:00",
   "title": "Small Reels strip in the feed: a few clips, a different mix each visit",
+  "links": 42,
+  "sha": "b096008874b4255c2466e60fb13ee7f4a1af1684"
+ },
+ {
+  "n": 54,
+  "at": "2026-12-28T18:00:28-06:00",
+  "title": "Phones set to larger text: nothing overlaps, the logo row is back, no blank gap at the top",
   "links": 42
  }
 ]
