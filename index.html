@@ -725,6 +725,19 @@ a[data-rec]{cursor:pointer}.dlinks a[data-rec],.llinks a[data-rec],.srow1 a[data
 .ohead{display:flex;align-items:center;gap:18px}.ohead .obt{margin-top:10px}@container nv (max-width:760px){.ohead{align-items:flex-start}.oini.xl{width:64px;height:64px}.oini.xl i{width:52px;height:52px;font-size:19px}}
 .ostats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ostats div{border:1px solid #d6d3d1;border-radius:12px;background:#ffffff;padding:12px;font-size:15px;color:#44403c}.ostats strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:30px;color:#1c1917;line-height:1.1}
 .vyes{color:#0f766e}.vno{color:#b91c1c}
+.mpanel{scroll-margin-top:84px}
+.docbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0}
+.dtile{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:1px solid #a8a29e;border-radius:12px;background:#ffffff;color:#1c1917 !important;text-align:left;text-decoration:none;box-sizing:border-box}
+.dtile>span{flex:1;min-width:0}.dtile strong{display:block;font-size:17px;line-height:1.25}.dtile small{display:block;font-size:15px;color:#57534e;font-weight:400}.dtile>b{color:#0f766e;font-size:18px}.dtile:not(.off):hover{border-color:#0f766e}.dtile.off{border-style:dashed;background:#fafaf9}.dtile+.dtile{margin:0}
+.dpg{flex:none;width:28px;height:28px;color:#0f766e}.dtile.off .dpg{color:#78716c}.acol .dtile{margin-top:8px}
+.cdoc{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:15px;font-weight:700;color:#ffffff}.cdoc .dpg{width:18px;height:18px;color:#ffffff}
+.dfiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.dsay{border-left:4px solid #0f766e;background:#fafaf9;margin:0 0 12px;padding:10px 14px;font-size:16px}
+.dctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 4px}.dctl .pills{flex-wrap:wrap}.dctl .field{flex:1 1 220px;max-width:340px}
+.dgrp{margin-top:20px}.dgrp h3{margin:0;padding-bottom:6px;border-bottom:2px solid #1c1917;font-size:20px}.dgrp h3 small{color:#57534e;font-weight:400;font-size:15px}.dgrp>p{margin:8px 0 2px}.dgrp>.btn{margin-top:10px}
+.ditem{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(150px,auto);gap:4px 16px;padding:12px 0;border-bottom:1px solid #e7e5e4;align-items:start}
+.dnum{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#57534e;padding-top:3px}.dmain strong{display:block;font-size:17px;line-height:1.3}.dmain small{display:block;color:#57534e;font-size:15px;margin-top:2px}.damt{display:block;color:#1c1917;font-size:16px;font-weight:700}
+.dres{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 14px;max-width:270px}.dres .link{width:auto;min-height:44px;padding:0;margin:0}.dres .chip{white-space:nowrap}.dok{background:#e7e5e4}.dheld{background:#fef3c7;color:#78350f}
+@container nv (max-width:760px){.docbar{grid-template-columns:1fr 1fr;gap:8px}.docbar .dtile:only-child{grid-column:1/-1}.docbar .dtile{padding:10px;gap:9px;align-items:flex-start}.docbar .dtile>b{display:none}.docbar .dtile small{font-size:14px}.docbar .dpg{width:22px;height:22px}.dfiles .btn{flex:1 1 100%;justify-content:center;text-align:center}.dctl .field{max-width:none;flex:1 1 100%}.ditem{grid-template-columns:minmax(0,1fr)}.dres{justify-content:flex-start;max-width:none}}
 .opts{display:none}.opts.show{display:block}
 .mapctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:10px;max-width:640px}
 .findtown{display:flex;flex-direction:column;gap:6px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:12px 14px 2px}
@@ -1326,7 +1339,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
   <a href="https://www.linkedin.com/company/getcommunityone" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
   <a href="https://www.youtube.com/@getcommunityone" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg></a>
   <a href="https://discord.gg/uH6Dytek" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515.07.07 0 0 0-.074.035c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.07.07 0 0 0-.074-.035A19.7 19.7 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.07.07 0 0 0 .084-.027 14 14 0 0 0 1.226-1.994.07.07 0 0 0-.041-.098 13.1 13.1 0 0 1-1.872-.892.07.07 0 0 1-.007-.117c.126-.094.252-.192.372-.291a.07.07 0 0 1 .076-.01 14.1 14.1 0 0 0 12.076 0 .07.07 0 0 1 .077.01c.12.099.246.198.373.292a.07.07 0 0 1-.006.117 12.3 12.3 0 0 1-1.873.891.07.07 0 0 0-.041.099 14.2 14.2 0 0 0 1.226 1.993.07.07 0 0 0 .084.028 19.8 19.8 0 0 0 6.002-3.03.07.07 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-</nav><p class="neutral">For information and research only. CommunityOne is a nonprofit and takes no position on legislation, ballot measures, candidates, parties or religion.</p><p class="org">CommunityOne Navigator · a 501(c)(3) nonprofit · <a href="https://projects.propublica.org/nonprofits/organizations/422467803" target="_blank" rel="noopener">EIN 42-2467803</a> · Tuscaloosa, Alabama<br>Mockup version <span class="relno">70</span> · <a href="https://jcbowyer.github.io/navigator-claude-mockup/versions.html" target="_blank" rel="noopener">See all versions</a></p></div>
+</nav><p class="neutral">For information and research only. CommunityOne is a nonprofit and takes no position on legislation, ballot measures, candidates, parties or religion.</p><p class="org">CommunityOne Navigator · a 501(c)(3) nonprofit · <a href="https://projects.propublica.org/nonprofits/organizations/422467803" target="_blank" rel="noopener">EIN 42-2467803</a> · Tuscaloosa, Alabama<br>Mockup version <span class="relno">71</span> · <a href="https://jcbowyer.github.io/navigator-claude-mockup/versions.html" target="_blank" rel="noopener">See all versions</a></p></div>
         </div>
         </sc-if>
       </div>
@@ -1495,6 +1508,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
             <a class="more" href="{{upUrl}}" target="_blank" rel="noopener">Agendas and dates</a>
           </section>
           </sc-if>
+          <sc-if value="{{hasTD}}" hint-placeholder-val="{{ false }}"><section data-testid="town-docs"><h2 class="sh">Agendas and minutes</h2><sc-for list="{{townDocs}}" as="d" hint-placeholder-count="3"><button class="dtile" onClick="{{d.go}}"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg><span><strong>{{d.name}}</strong><small>{{d.sub}}</small></span><b aria-hidden="true">→</b></button></sc-for></section></sc-if>
         </aside>
       </div>
 
@@ -1997,7 +2011,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
     <a class="card saidlink" href="#said" onClick="{{goSaidL}}"><span class="sdots" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>What people are talking about</strong><small>What speakers brought up about data centers, license plate cameras, short-term rentals and more</small></span><b aria-hidden="true">→</b></a>
     <section class="card pad mfilters" aria-label="Filter meetings">
       <sc-if value="{{hasDrill}}" hint-placeholder-val="{{ true }}"><div><div class="flab">{{drillLabel}}</div><div class="pills steps2"><sc-for list="{{drill}}" as="p" hint-placeholder-count="6"><button class="pill" onClick="{{p.go}}">{{p.label}}</button></sc-for></div></div></sc-if>
-      <details class="mfold"><summary>{{mFoldL}}</summary><div class="msel"><div><label class="flab" for="mf-topic">Topic</label><select id="mf-topic" class="field" onChange="{{fTopic.set}}" value="{{fTopic.val}}"><sc-for list="{{fTopic.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div><label class="flab" for="mf-body">Who met</label><select id="mf-body" class="field" onChange="{{fBody.set}}" value="{{fBody.val}}"><sc-for list="{{fBody.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div></div>
+      <div class="pills steps2 mdocf"><button class="{{mDocT.cls}}" onClick="{{mDocT.go}}" aria-pressed="{{mDocT.on}}" data-testid="docs-filter">{{mDocT.label}}</button></div><details class="mfold"><summary>{{mFoldL}}</summary><div class="msel"><div><label class="flab" for="mf-topic">Topic</label><select id="mf-topic" class="field" onChange="{{fTopic.set}}" value="{{fTopic.val}}"><sc-for list="{{fTopic.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div><label class="flab" for="mf-body">Who met</label><select id="mf-body" class="field" onChange="{{fBody.set}}" value="{{fBody.val}}"><sc-for list="{{fBody.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div></div>
       <div class="mopen"><div class="msel"><div><label class="flab" for="mf-out">Outcome</label><select id="mf-out" class="field" onChange="{{fOut.set}}" value="{{fOut.val}}"><sc-for list="{{fOut.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div><label class="flab" for="mf-when">When</label><select id="mf-when" class="field" onChange="{{fWhen.set}}" value="{{fWhen.val}}"><sc-for list="{{fWhen.list}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div></div>
       <div class="pills steps2" role="group" aria-label="Only show meetings with"><sc-for list="{{mToggles}}" as="p" hint-placeholder-count="3"><button class="{{p.cls}}" onClick="{{p.go}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for></div></div></details>
       <sc-if value="{{mFiltered}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{mClear}}">Clear all filters</button></sc-if>
@@ -2012,7 +2026,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
             <h2 class="story-card__title"><a href="#meeting" onClick="{{m.go}}">{{m.head}}</a></h2>
             <p class="story-card__subtitle">{{m.sub}}</p>
             <div class="story-card__meta"><p class="story-card__outcome"><span class="{{m.chip}}">{{m.out}}</span><span>{{m.votes}}</span></p>
-            <sc-if value="{{m.many}}" hint-placeholder-val="{{ false }}"><p class="story-card__counts"><span class="story-card__pips" aria-hidden="true"><sc-for list="{{m.pips}}" as="z" hint-placeholder-count="3"><span class="{{z.cls}}"></span></sc-for></span><span>{{m.counts}}</span></p></sc-if></div>
+            <sc-if value="{{m.many}}" hint-placeholder-val="{{ false }}"><p class="story-card__counts"><span class="story-card__pips" aria-hidden="true"><sc-for list="{{m.pips}}" as="z" hint-placeholder-count="3"><span class="{{z.cls}}"></span></sc-for></span><span>{{m.counts}}</span></p></sc-if><sc-if value="{{m.docs}}" hint-placeholder-val="{{ false }}"><p class="cdoc"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg>{{m.docs}}</p></sc-if></div>
           </div>
           <p class="story-card__credit"><sc-if value="{{m.real}}" hint-placeholder-val="{{ true }}">{{m.credit}}</sc-if><sc-if value="{{m.drawn}}" hint-placeholder-val="{{ false }}">AI illustration, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, via Google Gemini</sc-if></p>
         </article>
@@ -2047,6 +2061,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
           <p class="story-card__credit"><sc-if value="{{mt.real}}" hint-placeholder-val="{{ true }}">{{mt.credit}}</sc-if><sc-if value="{{mt.drawn}}" hint-placeholder-val="{{ false }}">AI illustration, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, via Google Gemini</sc-if></p>
         </article>
     <div class="mact"><sc-if value="{{mt.watchUrl}}" hint-placeholder-val="{{ true }}"><a class="btn blink" href="{{mt.watchUrl}}" target="_blank" rel="noopener">Watch the recording</a></sc-if><button class="btn ghost" onClick="{{mt.town}}">Open {{mt.short}}</button><button class="btn ghost" onClick="{{mt.share}}">Share</button></div></sc-if>
+    <section class="docbar" aria-label="Agenda and minutes" data-testid="doc-tiles"><sc-for list="{{dm.tiles}}" as="t" hint-placeholder-count="2"><sc-if value="{{t.go}}" hint-placeholder-val="{{ true }}"><button class="dtile" onClick="{{t.go}}"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg><span><strong>{{t.name}}</strong><small>{{t.sub}}</small></span><b aria-hidden="true">→</b></button></sc-if><sc-if value="{{t.url}}" hint-placeholder-val="{{ false }}"><a class="dtile" href="{{t.url}}" target="_blank" rel="noopener"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg><span><strong>{{t.name}}</strong><small>{{t.sub}}</small></span><b aria-hidden="true">↗</b></a></sc-if><sc-if value="{{t.off}}" hint-placeholder-val="{{ false }}"><div class="dtile off"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg><span><strong>{{t.name}}</strong><small>{{t.sub}}</small></span></div></sc-if></sc-for></section>
     <sc-if value="{{hasMg}}" hint-placeholder-val="{{ true }}"><section class="mgeo" aria-label="This meeting on a map"><div><div class="net city"><canvas ref="{{geoRef}}" aria-hidden="true"></canvas><div class="nzoom"><button onClick="{{geoIn}}" aria-label="Zoom in">+</button><button onClick="{{geoOut}}" aria-label="Zoom out">−</button><button onClick="{{mg.all}}" aria-label="Show the whole city">⤢</button></div></div></div><div class="mgside"><h2 class="big">Where in {{mg.town}}</h2><div class="mpins"><sc-for list="{{mg.pins}}" as="p" hint-placeholder-count="3"><div class="{{p.cls}}"><button onClick="{{p.go}}" aria-pressed="{{p.on}}"><b>{{p.n}}</b><span><strong>{{p.name}}</strong><small>{{p.what}}</small></span></button><sc-if value="{{p.url}}" hint-placeholder-val="{{ true }}"><a href="{{p.url}}" target="_blank" rel="noopener" aria-label="{{p.say}}">▶ {{p.at}}</a></sc-if></div></sc-for></div><p class="rnote">{{mg.note}}</p></div></section></sc-if>
     <div class="mtabs" role="tablist" aria-label="Meeting details"><sc-for list="{{mTabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" role="tab" id="{{t.id}}" aria-selected="{{t.on}}" aria-controls="mpanel" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
     <section class="card pad mpanel" id="mpanel" role="tabpanel">
@@ -2077,6 +2092,22 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
         </div>
         <p class="msg">From the city’s <a href="{{vt.minutes}}" target="_blank" rel="noopener">approved minutes</a>. Times come from the recording’s captions. Residents aren’t shown here.</p>
       </sc-if>
+      <sc-if value="{{tabDoc}}" hint-placeholder-val="{{ false }}">
+        <h2 class="big">{{dm.title}}</h2>
+        <sc-if value="{{dm.none}}" hint-placeholder-val="{{ false }}"><p class="mlead">We don’t have the agenda or minutes for this meeting yet.</p><sc-if value="{{dm.city}}" hint-placeholder-val="{{ false }}"><a class="more" href="{{dm.city}}" target="_blank" rel="noopener">Look on the city’s page</a></sc-if></sc-if>
+        <sc-if value="{{dm.has}}" hint-placeholder-val="{{ true }}"><p class="mlead">{{dm.lead}}</p>
+        <div class="dfiles"><sc-for list="{{dm.files}}" as="x" hint-placeholder-count="2"><a class="btn ghost blink" href="{{x.url}}" target="_blank" rel="noopener">{{x.name}}</a></sc-for></div></sc-if>
+        <sc-if value="{{dm.say}}" hint-placeholder-val="{{ false }}"><p class="dsay">{{dm.say}}</p></sc-if>
+        <sc-if value="{{dm.read}}" hint-placeholder-val="{{ true }}">
+          <div class="dctl"><div class="pills" role="group" aria-label="Show"><sc-for list="{{dm.pills}}" as="p" hint-placeholder-count="3"><button class="{{p.cls}}" onClick="{{p.go}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for></div><label class="sr" for="doc-q">Search the items</label><input id="doc-q" class="field" type="search" value="{{dm.q}}" onInput="{{dm.typed}}" placeholder="Search the items" autocomplete="off"></div>
+          <p class="sr" role="status">{{dm.count}}</p>
+          <sc-for list="{{dm.groups}}" as="g" hint-placeholder-count="3"><section class="dgrp"><h3>{{g.name}} <small>{{g.n}}</small></h3><sc-if value="{{g.note}}" hint-placeholder-val="{{ false }}"><p class="dim">{{g.note}}</p></sc-if>
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4"><div class="ditem"><span class="dnum">{{r.n}}</span><div class="dmain"><strong>{{r.t}}</strong><sc-if value="{{r.amt}}" hint-placeholder-val="{{ false }}"><b class="damt">{{r.amt}}</b></sc-if><small>{{r.sub}}</small></div><div class="dres"><sc-if value="{{r.out}}" hint-placeholder-val="{{ true }}"><span class="{{r.chip}}">{{r.out}}</span></sc-if><sc-if value="{{r.play}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{r.play}}" aria-label="{{r.playSay}}">▶ {{r.at}}</button></sc-if><sc-if value="{{r.more}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{r.more}}" aria-label="{{r.moreSay}}">About this decision</button></sc-if></div></div></sc-for>
+            <sc-if value="{{g.rest}}" hint-placeholder-val="{{ false }}"><button class="btn ghost sm" onClick="{{g.all}}">{{g.rest}}</button></sc-if></section></sc-for>
+          <sc-if value="{{dm.empty}}" hint-placeholder-val="{{ false }}"><p class="msg">No item matches. Try another word, or tap All.</p></sc-if>
+          <p class="dim">{{dm.foot}}</p>
+        </sc-if>
+      </sc-if>
       <sc-if value="{{tabTx}}" hint-placeholder-val="{{ false }}">
         <h2 class="big">Transcript</h2>
         <sc-if value="{{mt.hasTx}}" hint-placeholder-val="{{ true }}">
@@ -2095,7 +2126,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
       <sc-if value="{{tabSrc}}" hint-placeholder-val="{{ false }}">
         <h2 class="big">Sources</h2>
         <sc-for list="{{mt.sources}}" as="x" hint-placeholder-count="3"><a class="mrow" href="{{x.url}}" target="_blank" rel="noopener"><span class="dttl">{{x.name}}</span><span class="dim">{{x.sub}}</span></a></sc-for>
-        <sc-if value="{{mt.noMin}}" hint-placeholder-val="{{ true }}"><p class="dim">We don’t have an agenda or minutes for this meeting in the mockup.</p></sc-if>
+        <sc-if value="{{mt.noMin}}" hint-placeholder-val="{{ true }}"><p class="dim">We don’t have the agenda or minutes for this meeting yet.</p></sc-if>
       </sc-if>
     </section>
     <sc-if value="{{rt.meet}}" hint-placeholder-val="{{ false }}"><section class="card pad ratec"><sc-if value="{{rt.meet}}" hint-placeholder-val="{{ false }}"><div class="rate" role="group" aria-label="Your feedback"><sc-if value="{{rt.ask}}" hint-placeholder-val="{{ true }}"><div class="rateq"><strong>{{rt.q}}</strong><span><button class="btn ghost sm" onClick="{{rt.meetYes}}">Yes</button><button class="btn ghost sm" onClick="{{rt.meetNo}}">Not yet</button></span></div></sc-if><sc-if value="{{rt.more}}" hint-placeholder-val="{{ false }}"><label for="rate-meet"><strong>{{rt.moreQ}}</strong> <span class="dim">Optional</span></label><textarea id="rate-meet" class="field ratet" rows="2" maxlength="500" value="{{rt.txt}}" onInput="{{rt.typed}}"></textarea><div class="giftb"><button class="btn sm" onClick="{{rt.send}}">Send</button><span class="dim">This is a mockup, so notes aren’t sent yet.</span></div></sc-if><sc-if value="{{rt.done}}" hint-placeholder-val="{{ false }}"><p class="ratek" role="status"><strong>{{rt.thanks}}</strong></p></sc-if></div></sc-if><sc-if value="{{gift.meet}}" hint-placeholder-val="{{ false }}"><div class="gift"><p><strong>Can you help keep this free?</strong> We’re a small nonprofit. Donations keep local meetings free to search for everyone. {{gift.how}}</p><div class="giftb"><sc-if value="{{gift.all}}" hint-placeholder-val="{{ true }}"><a class="btn blink" href="{{gift.zeffy}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with Zeffy</a><a class="btn ghost blink" href="{{gift.every}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with Every.org</a><a class="btn ghost blink" href="{{gift.paypal}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with PayPal</a></sc-if><sc-if value="{{gift.pp}}" hint-placeholder-val="{{ false }}"><a class="btn blink" href="{{gift.paypal}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with PayPal</a></sc-if><button class="link" onClick="{{gift.no}}">Not now</button></div></div></sc-if></section></sc-if>
@@ -2108,7 +2139,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
             <h2 class="story-card__title"><a href="#meeting" onClick="{{m.go}}">{{m.head}}</a></h2>
             <p class="story-card__subtitle">{{m.sub}}</p>
             <div class="story-card__meta"><p class="story-card__outcome"><span class="{{m.chip}}">{{m.out}}</span><span>{{m.votes}}</span></p>
-            <sc-if value="{{m.many}}" hint-placeholder-val="{{ false }}"><p class="story-card__counts"><span class="story-card__pips" aria-hidden="true"><sc-for list="{{m.pips}}" as="z" hint-placeholder-count="3"><span class="{{z.cls}}"></span></sc-for></span><span>{{m.counts}}</span></p></sc-if></div>
+            <sc-if value="{{m.many}}" hint-placeholder-val="{{ false }}"><p class="story-card__counts"><span class="story-card__pips" aria-hidden="true"><sc-for list="{{m.pips}}" as="z" hint-placeholder-count="3"><span class="{{z.cls}}"></span></sc-for></span><span>{{m.counts}}</span></p></sc-if><sc-if value="{{m.docs}}" hint-placeholder-val="{{ false }}"><p class="cdoc"><svg class="dpg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4.5"/></svg>{{m.docs}}</p></sc-if></div>
           </div>
           <p class="story-card__credit"><sc-if value="{{m.real}}" hint-placeholder-val="{{ true }}">{{m.credit}}</sc-if><sc-if value="{{m.drawn}}" hint-placeholder-val="{{ false }}">AI illustration, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, via Google Gemini</sc-if></p>
         </article>
@@ -2171,7 +2202,7 @@ html.asphone #testbar{flex-direction:column;align-items:stretch;border-radius:22
   <a href="https://discord.gg/uH6Dytek" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515.07.07 0 0 0-.074.035c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.07.07 0 0 0-.074-.035A19.7 19.7 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.07.07 0 0 0 .084-.027 14 14 0 0 0 1.226-1.994.07.07 0 0 0-.041-.098 13.1 13.1 0 0 1-1.872-.892.07.07 0 0 1-.007-.117c.126-.094.252-.192.372-.291a.07.07 0 0 1 .076-.01 14.1 14.1 0 0 0 12.076 0 .07.07 0 0 1 .077.01c.12.099.246.198.373.292a.07.07 0 0 1-.006.117 12.3 12.3 0 0 1-1.873.891.07.07 0 0 0-.041.099 14.2 14.2 0 0 0 1.226 1.993.07.07 0 0 0 .084.028 19.8 19.8 0 0 0 6.002-3.03.07.07 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
 </nav></div>
     <p class="neutral">For information and research only. CommunityOne is a nonprofit and takes no position on legislation, ballot measures, candidates, parties or religion.</p>
-    <p class="org">CommunityOne Navigator · a 501(c)(3) nonprofit · <a href="https://projects.propublica.org/nonprofits/organizations/422467803" target="_blank" rel="noopener">EIN 42-2467803</a> · Tuscaloosa, Alabama<br>Mockup version <span class="relno">70</span> · <a href="https://jcbowyer.github.io/navigator-claude-mockup/versions.html" target="_blank" rel="noopener">See all versions</a></p>
+    <p class="org">CommunityOne Navigator · a 501(c)(3) nonprofit · <a href="https://projects.propublica.org/nonprofits/organizations/422467803" target="_blank" rel="noopener">EIN 42-2467803</a> · Tuscaloosa, Alabama<br>Mockup version <span class="relno">71</span> · <a href="https://jcbowyer.github.io/navigator-claude-mockup/versions.html" target="_blank" rel="noopener">See all versions</a></p>
   </div></footer>
   <sc-if value="{{nb}}" hint-placeholder-val="{{ false }}"><div class="nbwrap"><div class="nbar" role="region" aria-label="Next step"><sc-if value="{{nb.wk}}" hint-placeholder-val="{{ false }}"><sc-if value="{{nb.open}}" hint-placeholder-val="{{ false }}"><div class="wkin"><div class="wf"><button type="button" class="btn" onClick="{{gw.join}}">{{gw.btn}}</button><p class="dim">Free. Register or sign in once and it goes to that email.</p></div><sc-if value="{{wkDone}}" hint-placeholder-val="{{ false }}"><p role="status"><strong>You’re all set.</strong> Our Town Weekly goes to your account’s email.</p></sc-if></div></sc-if></sc-if><sc-if value="{{gift.bar}}" hint-placeholder-val="{{ false }}"><div class="gift"><p role="status"><strong>Thank you. You’re signed up for Our Town Weekly.</strong></p><p><strong>Can you help keep this free?</strong> We’re a small nonprofit. Donations keep local meetings free to search for everyone. {{gift.how}}</p><div class="giftb"><sc-if value="{{gift.all}}" hint-placeholder-val="{{ true }}"><a class="btn blink" href="{{gift.zeffy}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with Zeffy</a><a class="btn ghost blink" href="{{gift.every}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with Every.org</a><a class="btn ghost blink" href="{{gift.paypal}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with PayPal</a></sc-if><sc-if value="{{gift.pp}}" hint-placeholder-val="{{ false }}"><a class="btn blink" href="{{gift.paypal}}" target="_blank" rel="noopener" onClick="{{gift.gave}}">Donate with PayPal</a></sc-if><button class="link" onClick="{{gift.no}}">Not now</button></div></div></sc-if><sc-if value="{{nb.row}}" hint-placeholder-val="{{ true }}"><div class="nbr"><span>{{nb.text}}</span><button class="btn sm" onClick="{{nb.go}}">{{nb.btn}}</button><button class="nbx" onClick="{{nb.no}}" aria-label="Hide this">×</button></div></sc-if><sc-if value="{{nb.x}}" hint-placeholder-val="{{ false }}"><button class="nbx nbxt" onClick="{{nb.no}}" aria-label="Hide this">×</button></sc-if></div></div></sc-if>
   <div class="toastwrap" role="status"><sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast"><span>{{toast}}</span><sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}">Undo</button></sc-if><sc-if value="{{toastJoin}}" hint-placeholder-val="{{ false }}"><button onClick="{{keepGo}}" data-testid="save-register">Register to keep it</button></sc-if></div></sc-if></div>
@@ -3119,6 +3150,246 @@ const ROLLS = { '4231': { minutes: 'https://phenixcityal.gov/wp-content/uploads/
   ['About a third of an acre joins the city', 'D', 'F', 2447, 'Ordinance 2026-04'], ['Water charges for other utility systems', 'D', 'B', 2493, 'Ordinance 2026-05'], ['Prorated water and sewer bills', 'F', 'B', 2534, 'Ordinance 2026-06'], ['A reappointment to the Industrial Development Board', 'D', 'F', 2572],
   ['An appointment to the zoning appeals board', 'D', 'G', 2606], ['Beer, wine and whiskey licenses for a restaurant', 'F', 'B', 2667], ['Beer and wine licenses for a Circle K', 'G', 'D', 2718], ['Claim against the city denied, traffic accident', 'D', 'B', 2844],
   ['Claim against the city denied, accident with a city worker', 'G', 'B', 2915], ['Claim against the city denied, school bus accident', 'F', 'D', 2989], ['Claim against the city denied, damage from a road', 'D', 'B', 3085]] } };
+// Agendas and minutes, read from each city's own files on December 30, 2026. Titles are ours, in everyday words. No private person is named.
+// '#' starts a group. Rows: number on the paper ~ title ~ amount ~ page ~ resolution or ordinance ~ moved by ~ seconded by ~ result ~ our decision key.
+const PXU = 'https://phenixcityal.gov/wp-content/uploads/minutes-agendas-newsletters/', TSU = 'https://tuscaloosaal.portal.civicclerk.com/event/', BWU = 'https://birminghamwatch.org/wp-content/uploads/2026/';
+const DOCS = (() => {
+  const R = ROLLS['4231'], nm = (k) => R.who[k][0].replace(', Jr.', '').split(' ').pop();
+  const PXN = 'V.A VI.B.1.a VI.B.2.a VI.B.2.b VI.B.3.a VI.B.4.a VI.B.4.b VI.B.4.c VI.B.4.d VI.B.4.e VI.B.5.a VI.B.5.b VI.B.6.a VI.B.6.b VI.B.7.a VI.B.7.b VI.C.1.a VI.C.2.a VI.C.2.b VI.D.1 VI.D.2 VI.E.1.a VI.E.1.b VII.A VII.B VII.C VII.D'.split(' '), PXP = [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4], PXG = { 0: 'Opening business', 1: 'Resolutions', 16: 'City laws', 19: 'Board appointments', 21: 'Alcohol licenses', 23: 'Claims against the city' };
+  const PXK = { 2: 'f823aca0fec430f524049ac020a10a93', 4: '5d182b51426302f7e5ced7f532121002', 5: 'bcc5edc494230a3a7c520e5d5561d494', 9: '047bc5f53f68a9c4c9a2fc5cdbfac9a9' };
+  const parse = (t) => { let g = '', note = ''; return t.trim().split('\n').map((l) => { if (l[0] === '#') { [g, note] = l.slice(1).split('~'); return null; } const p = l.split('~'); return { g, note: note || '', n: p[0], t: p[1], amt: p[2] || '', pg: Number(p[3]) || 0, no: p[4] || '', mv: p[5] || '', sc: p[6] || '', out: p[7] || '', key: p[8] || '' }; }).filter(Boolean); };
+  const one = 'One vote covers all of these, with no separate discussion, unless a member pulls one out.';
+  const L = [
+    { at: 'Phenix City, AL|2026-05-19|City Council', by: 'City of Phenix City', a: [PXU + 'Agenda_2026-05-19.pdf', 4], m: [R.minutes, 0, 'Approved June 2'], pgOf: 'a', items: () => { let g = ''; return R.at.map((x, i) => { g = PXG[i] || g; const c = x[0].match(/,? up to (\$[\d,.]+)( a pound)?$/); return { g, note: '', n: PXN[i], t: c ? x[0].slice(0, c.index) : x[0], amt: c ? 'Up to ' + c[1] + (c[2] || '') : '', pg: PXP[i], no: x[4] || '', mv: nm(x[1]), sc: nm(x[2]), out: 'Passed 5–0', sec: x[3], key: PXK[i] || '' }; }); } },
+    { at: 'Auburn, AL|2026-05-20|City Council', by: 'City of Auburn', a: ['https://api2.auburnalabama.org/ePacket/2752/file/7641', 0], m: ['https://api2.auburnalabama.org/ePacket/2752/file/7658', 7, ''], pgOf: 'm', say: 'The city’s papers date this meeting May 19. CommunityOne’s record says May 20.', items: `
+#Routine items~${one}
+8a~Minutes of the May 5 meeting~~2~~Adams~Moreman~Passed, all yes
+8b.1~Special events alcohol license for a restaurant~~2~~Adams~Moreman~Passed, all yes
+8b.2~Beer and wine licenses for a restaurant~~2~~Adams~Moreman~Passed, all yes
+8c.1~Seal coating and striping at city buildings~$53,475~2~Resolution 26-111~Adams~Moreman~Passed, all yes
+8c.4~Cybersecurity help on call, renewed~$58,381~2~Resolution 26-114~Adams~Moreman~Passed, all yes
+8d.1~Land for the Grove Hill Road extension~~2~Resolution 26-115~Adams~Moreman~Passed, all yes
+8d.2~Room to move a water main, East University Drive~~2~Resolution 26-116~Adams~Moreman~Passed, all yes
+8d.3~Street land and utility room, Will Buechner Parkway~~2~Resolution 26-117~Adams~Moreman~Passed, all yes
+8d.4~Streets and utility room, Woodward Oaks Phase 6~~2~Resolution 26-118~Adams~Moreman~Passed, all yes
+8d.5~Streets and utility room, WoodsonHills~~2~Resolution 26-119~Adams~Moreman~Passed, all yes
+8d.6~Temporary use of land to widen North Donahue Drive~$36,400~2~Resolution 26-120~Adams~Moreman~Passed, all yes
+8d.7~Land bought to widen North Donahue Drive~$190,000~3~Resolution 26-121~Adams~Moreman~Passed, all yes
+#Pulled out for a separate vote~These were on the routine list, then voted on by themselves.
+8c.2~Drone on a cable for public safety~$48,676~3~Resolution 26-112~Witten~Adams~Passed, all yes
+8c.3~Developer agreement for streets and pipes, Hillcroft homes~~3~Resolution 26-113~Dawson~Parsons~Passed, all yes
+#City laws
+9a~About 2 acres join the city~~3~Ordinance 3586~Witten~Parsons~Passed 7–0
+9b.1~Zoning for those 2 acres~~4~Ordinance 3587~Witten~Coblentz~Passed 7–0
+9b.2~About 59 acres rezoned, Shug Jordan Commercial~~4~Ordinance 3588~Witten~Adams~Passed 7–0
+9c~Zoning rules for hemp stores~~5~Ordinance 3589~Parsons~Adams~Passed 6–1. No: Moreman~1d192d4024d0e190dc2b6948ad146d9d
+#Permits and agreements
+10a.1~Homes planned on Temple Street~~6~~Parsons~Moreman~Postponed to June 2
+10a.2~Special permit on Country Club Drive~~6~Resolution 26-122~Parsons~Adams~Passed, all yes
+10a.3~Townhomes on Harris Avenue~~6~Resolution 26-123~Parsons~Coblentz~Passed, all yes
+10a.4~Shops and homes, Shug Jordan Commercial~~6~Resolution 26-124~Coblentz~Parsons~Passed, all yes
+10b~Incentives for KettenWulf, a manufacturer~~7~Resolution 26-125~Witten~Adams~Passed, all yes` },
+    { at: 'Birmingham, AL|2026-05-05|City Council', by: 'City of Birmingham, copy kept by BirminghamWatch', tot: 49, a: [BWU + '05/BIRMINGHAM-CITY-COUNCIL-MEETING-AGENDA-May-5-2026.pdf', 37], pgOf: 'a', items: `
+#Public hearings~Anyone could speak on these before the vote.
+1~Zoning for a drive-through store, Sayreton Drive North~~2
+2~Zoning for a mixed-use building, 22nd Street South~~2~~~~~ac12495b14e1d1b61b6abcc0dff3e745
+3–7~Five alcohol licenses for bars, stores and a pub~~2
+#Other business
+14~Safety plan rules for entertainment venues~~5~~~~~c5cf60510fc11197ac6d741570882a6b
+47~Hearing set on the Nana Funks business license~~15~~~~~6858dd65582391f4639d5d0b539131c3
+48~New hearing date for the Sayreton Drive North zoning~~15
+49~378 overgrown properties declared public nuisances~~15
+#Money and repairs on the routine list~${one}
+18~Summer training with the Youth Sports League~$500,000~6
+25~Home repair program, Christian Service Mission~$600,000~9
+26~Home repair program, Disability Rights and Resources~$840,000~9
+27~Home repair program, Neighborhood Housing Services~$480,000~9
+28~Home repair program, Woodlawn United~$480,000~10
+33~Sidewalk repairs across the city~$720,842~11
+37~Fire truck payment, price corrected~$497,600~12
+34~City Hall restrooms made accessible~$318,914~12
+20~Grant for the Northside Spark project~$240,394~7
+31~Emergency repair of the Grants Mill Road bridge~$193,710~11
+32~Municipal Court employee parking lot repairs~$32,695~11
+21~Community outreach, Greater Shiloh CDC~$30,000~7
+39~Umpire fees for city sports~$19,700~13
+40~Garbage truck parts~$18,215~13
+38~Wreck repairs on three city vehicles~$15,088~13
+#Other routine items~${one}
+8–9~A towing license and a limousine permit~~3
+10–13~Four broken-down vehicles to be removed~~4
+15–17~Health, food and senior programs in two districts~$10,500~5
+19~Trees for hot neighborhoods~$4,000~7
+22–24~Music, parent support and YWCA programs~$11,500~8
+29~Disaster recovery money moved between programs~~10
+30~A fence allowed on city land, Birmingham-Southern~~10
+35~A year of traffic signs and supplies~~12
+36~One property taken off the weed-cutting bill~~12
+41~Police chairs, a cart and tables~$6,747~13
+42–43~Two heavy equipment rentals~~14
+44–46~Expense accounts~~14` },
+    { at: 'Birmingham, AL|2026-04-28|City Council', by: 'City of Birmingham, copy kept by BirminghamWatch', tot: 39, a: [BWU + '04/20260428-Birmingham-City-Council-agenda.pdf', 24], pgOf: 'a', say: 'The agenda doesn’t mention data centers. It lists item 1 only as a change to the zoning law’s general provisions. We matched it to the vote from the recording.', items: `
+#Public hearing~Anyone could speak on this before the vote.
+1~Change to the zoning law, general provisions~~2~~~~~1db53e654ac07ae37a9298e274fb4b3c
+#Other business
+10~City allowed to use electronic signatures~~16~~~~~f1bb9beed2b4a5659bf586ef6654e041
+24~Two members picked for the Public Library Board~~20
+#Routine items with money~${one}
+16~Ask for a federal grant for safer traffic signals~$10,000,000~17
+14~Tools to make the city website accessible~Up to $1,170,686~17
+25~Drainage work on 5th Avenue South~$326,742~20
+19~Settlement over software licenses~$84,615~18
+21~Settlement of a lawsuit~$72,500~19
+20~Settlement with Cal-Ark International~$62,328~19
+15~Police software for one year~$61,395~17
+28~Library books~$24,797~21
+31~Pool chemicals~$22,500~22
+18~Birmingham Folk Festival agreement, amount corrected~$12,000~18
+23~Injured worker’s claim settled~$11,419~20
+29~Public Works office furniture~$8,057~21
+30~Police chairs~$6,599~21
+12~Ask for a small humanities grant~$2,500~16
+27, 32–33~Library and office supplies~$906~21
+#Other routine items~${one}
+2~Overgrown lots to be cut~~2
+3–9~Seven broken-down vehicles to be removed
+11~Sidewalk plan agreement with the state~~16
+13~Fix to a parking software contract~~17
+17~Street land accepted at Arkadelphia Road~~18
+22~Tax settlement with Grandview Hospital~~19
+26~One property taken off the weed-cutting bill~~20
+34–38~Expense accounts~~22
+#From the city clerk
+39~Notice of interest owed on a court judgment~$512~23` },
+    { at: 'Phenix City, AL|2026-12-15|City Council', by: 'City of Phenix City', tot: 30, a: [PXU + 'Agenda_2026-12-15.pdf', 4], pgOf: '', say: 'The city hadn’t posted minutes for this meeting when we looked on December 30.', items: `
+#Opening business
+V.A~Minutes of the last four meetings
+#Resolutions
+VI.B.1.a~Deal with the Fall Line Exchange shopping center~~~~~~~nx:shopping
+VI.B.1.b~Five-year pause on new or bigger data centers~~~~~~~nx:pause
+VI.B.1.c~Land swap on Summerville Road
+VI.B.1.d~Change to a tax break for Logan Machine Works
+VI.B.1.e~Change to a tax break for Daechang Alabama
+VI.B.1.f–q~Temporary use of land for construction, 12 agreements
+VI.B.1.r~Opioid settlement money for Integrea mental health care~$50,000
+VI.B.1.s~Opioid settlement money for a teen program~$20,000
+VI.B.2.a~A 2027 Ford service truck~$103,590.50
+VI.B.2.b~Public land accepted, Cooper Station Phase I
+VI.B.3.a~A Ford Transit vehicle for the library~$172,656
+VI.B.4.a~An old parks truck marked as surplus
+VI.B.5.a~One more year of a utility payment kiosk~$15,990
+VI.B.5.b~Generator upkeep~Up to $68,718
+VI.B.5.c~2027 city insurance~Up to $384,247.15
+#Board appointments
+VI.C.1~Two openings on the zoning appeals board
+#Expenses and claims
+VI.D.1~City manager’s expense claim~$69.47
+VII.A~A claim against the city` },
+    { at: 'Phenix City, AL|2026-04-21|City Council', by: 'City of Phenix City', a: [PXU + 'Agenda_2026-04-21.pdf', 3], m: [PXU + 'Minutes_2026-04-21.pdf', 0, ''], pgOf: 'a', say: 'The results below come from our decision records. We haven’t read these minutes into the list yet, so open them for the rest.', items: `
+#Opening business
+IV~Two proclamations: assault awareness and building safety~~1
+V.A~Minutes of the last two meetings~~1
+#Resolutions
+VI.B.1.a~Another opioid settlement agreement~~1
+VI.B.1.b~Apply for a federal police grant~~1
+VI.B.2.a~18 properties declared public nuisances~~2~~~~~642f519fae9df5ca6e7bcd9cdf7afe4a
+VI.B.2.b~Hearing dates and demolition costs for three properties~~2~~~~~0eb8314acf71c3e092f20c30ad873452
+VI.B.3.a~Water plant motor repairs~Up to $18,536.97~3
+VI.B.3.b~Engineers for a wastewater filter plant~Up to $206,000~3
+VI.B.3.c~Controls for a wastewater basin~Up to $90,766~3
+VI.B.3.d~Flow meter parts and installation~Up to $25,836.91~3
+#Appointments, licenses and claims
+VI.C~A seat on the Housing Authority board~~3
+VI.D~Beer and wine license for a gas station~~3
+VII.A~A claim against the city~~3` },
+    { at: 'Tuscaloosa, AL|2026-12-15|City Council', by: 'City of Tuscaloosa', a: [TSU + '532/files/agenda/339', 0], m: [TSU + '532/files/agenda/345', 6, 'The city’s synopsis'], pgOf: 'm', say: 'The city calls its results a synopsis. It says every vote was unanimous unless it lists a “no.” Numbers are the agenda’s section numbers.', items: `
+#Unfinished business
+5~Tear-down order for a structure on Eastwood~~1~~Eatmon~Henry~Put off to February 16
+#Routine items~${one}
+6a~City property marked as surplus~~1~~Eatmon~Howard~Passed, all yes
+6b~Changes to the street light system~~1~~Eatmon~Howard~Passed, all yes
+#Public hearings~Anyone could speak on these before the vote. City staff presented each one.
+7~Building on 25th Street ordered torn down~~1~~Eatmon~Howard~Passed, all yes
+7~Building on 38th Street ordered torn down~~1~~Eatmon~Howard~Passed, all yes
+7~Tear-down costs billed to four properties~~2~~~~Passed, all yes
+7~About 0.2 acres on 12th Avenue rezoned for business~~2~Ordinance 9849~Eatmon~Howard~Passed, all yes~nx:laundromat
+7~About 24 acres near Jug Factory Road rezoned for industry~~2~Ordinance 9850~Eatmon~Howard~Passed, all yes~nx:laundromat
+7~Druid City Brewing allowed as a bar and restaurant~~2~~Eatmon~Howard~Passed, all yes
+7~Liquor license for Druid City Brewing~~2~~Eatmon~Howard~Passed, all yes
+7~Entertainment license for Druid City Brewing~~2~~Eatmon~Lanier~Passed, all yes
+7~Money to help Rural King open on McFarland Boulevard~~3~~Eatmon~Lanier~Passed, all yes~nx:rural king
+#Spending over $100,000
+8~A warehouse on Resource Drive to buy~Up to $1,500,000~5~~Howard~Eatmon~Passed, all yes
+8~City insurance renewed~$191,740.38~4~~Eatmon~Howard~Passed, all yes
+8~Pipe inspection software, ITPipes~Up to $173,971~4~~Eatmon~Lanier~Passed, all yes
+8~Health services from VitalExam~Up to $165,978~3~~Eatmon~Howard~Passed, all yes
+8~Landscaping in Alberta~$160,353.18~3~~Eatmon~Howard~Passed, all yes
+8~Engineers for Skyland Boulevard, phase 1~$108,806~4~~Eatmon~Howard~Passed, all yes
+#Smaller contracts and purchases
+8~Work by Premier Service Company~$76,269.50~4~~Eatmon~Howard~Passed, all yes
+8~Painting by Red Oak Paint~$28,765~4~~Howard~Eatmon~Passed, all yes
+8~Streamline software and support~$26,472~3~~Eatmon~Howard~Passed, all yes
+8~Environmental consultants, second contract~$25,450~4~~Howard~Eatmon~Passed, all yes
+8~Work by Amason and Associates~$21,726~4~~Lanier~Howard~Passed, all yes
+8~Environmental consultants, first contract~$19,500~4~~Howard~Eatmon~Passed, all yes
+8~Work by N.C. Morgan Construction~$18,426~4~~Eatmon~Howard~Passed, all yes
+8~Behavioral health communication equipment for police~$10,485~5~~Howard~Eatmon~Passed, all yes
+8~Liability insurance for the city attorney’s office~$8,371~4~~Eatmon~Howard~Passed, all yes
+8~Docusign~Up to $5,112.07~4~~Eatmon~Howard~Passed, all yes
+8~Work by Civilworx Construction~$4,500~4~~Howard~Lanier~Passed, all yes
+8~Work by Renovations Plus~$4,200~3~~Eatmon~Howard~Passed, all yes
+8~Awnings by Alabama Canvas~$2,950~4~~Eatmon~Howard~Passed, all yes
+8~Insulation by Isbell~$1,531~4~~Eatmon~Howard~Passed, all yes
+#Council members’ district money
+8~District 5: Christmas decorations~$13,500~3~~Howard~Eatmon~Passed, all yes
+8~District 3: Rock Quarry Elementary School~$2,500~3~~Lanier~Howard~Passed, all yes
+8~District 6: Caring Days adult day care~$2,000~3~~Howard~Eatmon~Passed, all yes
+8~District 1: Park and Recreation Authority~$500~3~~Eatmon~Howard~Passed, all yes
+#Other city business
+8~Right of way permit for MRE Properties~~3~~Howard~Eatmon~Passed, all yes
+8~A company picked to run the River Market bar~~3~~Howard~Eatmon~Passed, all yes
+8~Jail agreement with the county and the sheriff~~3~~Howard~Eatmon~Passed, all yes
+8~Fiber network bids thrown out, to be bid again~~3~~Eatmon~Howard~Passed, all yes
+8~Other insurance renewed~~4~~Busby~Eatmon~Passed, all yes
+8~Council committees and who serves on them~~5~~Eatmon~Howard~Passed, all yes
+8~Hearing set on closing part of a street, county industrial park~~5~~Eatmon~Howard~Hearing set for January 19
+#City laws and bills
+9~Council President Howard joins the animal shelter committee~~5~Ordinance 9851~Lanier~Eatmon~Passed, all yes
+9~Change to this year’s city budget~~5~Ordinance 9852~Eatmon~Howard~Passed, all yes
+10~Bills paid~$49,714.39~5~~Howard~Faile~Passed, all yes` },
+    { at: 'Tuscaloosa, AL|2026-06-02|City Council', by: 'City of Tuscaloosa', a: [TSU + '874/files/agenda/139', 0], m: [TSU + '874/files/agenda/140', 3, 'The city’s synopsis'], pgOf: 'm', say: 'The city calls its results a synopsis. It says every vote was unanimous unless it lists a “no.” Numbers are the agenda’s section numbers.', items: `
+#Routine items~${one}
+6a–f~Six routine items~~1~~Eatmon~Howard~Passed, all yes
+#Public hearings~Anyone could speak on these before the vote. City staff presented each one.
+7~Tear-down order, first structure on 16th Avenue East~~1~~Tyner~Henry~Put off to September 1
+7~Tear-down order, second structure on 16th Avenue East~~1~~Tyner~Eatmon~Put off to September 1
+7~Tear-down order for a structure on Eastwood~~1~~Howard~Henry~Put off to September 1
+7~About 1.25 acres on Veterans Memorial Parkway rezoned for business~~2~Ordinance 9775~Eatmon~Howard~Passed, all yes~9b58084622ddc26fe18b02426e0461e8
+7~About 0.6 acres on 25th Avenue East rezoned for more homes~~2~Ordinance 9776~Eatmon~Howard~Passed, all yes~e8b1767022c56b00556eb3be7072d7c7
+#Spending
+8~Engineers for the Lift Station 22 sewer main~$418,476~2~~Eatmon~Howard~Passed, all yes
+8~Sound, video and lights at the River Market~$377,050.02~2~~Eatmon~Howard~Passed, all yes
+8~New roof and canopy for the animal shelter~$256,200~2~~Eatmon~Howard~Passed, all yes
+8~Fiber line moved for the Woolsey Finnell Bridge~$159,450~2~~Eatmon~Howard~Passed, all yes
+8~Design for University Boulevard landscaping~$44,400~2~~Howard~Eatmon~Passed, all yes
+8~A vehicle lift for Public Works~$44,366.15~2~~Eatmon~Howard~Passed, all yes
+8~Records software renewed for a year~$13,792~2~~Howard~Eatmon~Passed, all yes
+8~Records software server upgrade~$1,250~2~~Eatmon~Howard~Passed, all yes
+8~Change to the reserve fund budget~~2~~Howard~Eatmon~Passed, all yes
+#City laws and bills
+9~About 0.2 acres on 18th Street, zoning change introduced~~3~~Howard~Henry~Hearing set for July 14. No: Eatmon
+9~About 2.2 acres of city land, zoning change introduced~~3~~Eatmon~Howard~Hearing set for July 14
+10~Bills paid~$27,265.21~3~~Eatmon~Howard~Passed, all yes` },
+    { at: 'Tuscaloosa, AL|2026-12-15|Finance Committee', by: 'City of Tuscaloosa', a: [TSU + '648/files/agenda/335', 0], m: [TSU + '648/files/agenda/341', 0, 'The city’s synopsis'] },
+    { at: 'Tuscaloosa, AL|2026-12-14|Planning and Zoning Commission', by: 'City of Tuscaloosa', a: [TSU + '219/files/agenda/318', 0] },
+    { at: 'Tuscaloosa, AL|2026-06-02|Administration Committee', by: 'City of Tuscaloosa', a: [TSU + '872/files/agenda/137', 0] },
+    { at: 'Tuscaloosa, AL|2026-06-02|Finance Committee', by: 'City of Tuscaloosa', a: [TSU + '871/files/agenda/136', 0] },
+    { at: 'Tuscaloosa, AL|2026-06-02|Public Projects Committee', by: 'City of Tuscaloosa', a: [TSU + '870/files/agenda/135', 0] }];
+  const out = {}; L.forEach((x) => { const [pl, dt, bd] = x.at.split('|'), m = MLIST.find((y) => y.place === pl && y.date === dt && y.body === bd); if (!m) return;
+    const items = !x.items ? [] : typeof x.items === 'function' ? x.items() : parse(x.items);
+    items.forEach((i) => { const w = i.key.slice(0, 3) === 'nx:' ? m.ds.find((d) => d.head.toLowerCase().includes(i.key.slice(3))) : i.key && m.ds.find((d) => d.key === i.key); i.d = w || null; });
+    out[m.id] = { ...x, items, kind: x.a && x.m ? 'Agenda and minutes' : x.m ? 'Minutes' : 'Agenda' }; });
+  return out; })();
 const MEETOF = {}; MLIST.forEach((m) => m.ds.forEach((d) => { MEETOF[d.key] = m.id; }));
 const MEETS = MLIST.filter((m) => m.vid);
 const toneOf = (o) => /^(Approved|Adopted|Passed)/.test(o) ? 'approved' : /^(Delayed|Deferred|Continued)/.test(o) ? 'held' : /^(Denied)/.test(o) ? 'denied' : '';
@@ -3149,7 +3420,7 @@ const evRow = (x, iso) => { const [a, b] = x.e[0].split('/'), at = a < iso ? iso
   const spot = t ? t[2] : x.e[2], time = [t ? t[1] : '', b ? 'Through ' + new Date(b + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''].filter(Boolean).join(' · ');
   return { iso: at, mon: MON[d.getUTCMonth()].slice(0, 3), day: String(d.getUTCDate()).padStart(2, '0'), wd: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }), time, name: x.e[1], where: spot + (spot.includes(town) ? '' : ' · ' + long(x.place)), url: x.e[3] || '', plain: !x.e[3],
     cal: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.e[1]) + '&dates=' + ymd(new Date(a + 'T12:00:00Z')) + '/' + ymd(end) + '&location=' + encodeURIComponent(spot + ', ' + x.place) + '&details=' + encodeURIComponent([time, x.e[3]].filter(Boolean).join('\n')) }; };
-const NOFILT = { st: '', pl: '', topic: '', body: '', out: '', when: '', vid: false, tx: false, split: false };
+const NOFILT = { st: '', pl: '', topic: '', body: '', out: '', when: '', vid: false, tx: false, split: false, doc: false };
 // Search types from the live site that had no records here: legislation, documents, questions, grants and causes. Read from communityone.com on Dec 27, 2026; titles are shortened. Kind~title~details~link~extra words to match.
 const FURL = { o: (x) => 'https://openstates.org/' + x + '/', b: (x) => SITE + 'bills/' + x, q: (x) => SITE + 'policy-question/' + x, g: (x) => 'https://www.grants.gov/search-results-detail/' + x, p: (x) => 'https://projects.propublica.org/nonprofits/search?q=' + x };
 const FKIND = { L: 'Legislation', D: 'Documents', Q: 'Questions', G: 'Grants', C: 'Causes' };
@@ -3192,11 +3463,6 @@ L~No more newspaper notices for zoning hearings~Dothan, Alabama · Ordinance 202
 L~New zoning ordinances and zoning map~Lincoln, Alabama · Ordinance 2015-11 · Adopted~b:c04bad2eb488aa98e2e91b12a789f2ea~
 L~Fair and open housing~Wisconsin statute adopted by a city · Ordinance 1222 · Adopted~b:d29c6f9f04e0a3510865b1092e236db1~
 L~Multi-family housing project financing~Georgia · Resolution R-1901-06 · Approved~b:e32be12141c6c237268312e17483ecc5~apartments
-D~Administration Committee agenda~Tuscaloosa, Alabama · Feb 3, 2026~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5733~zoning code updates parking
-D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Jan 26, 2026~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5817~
-D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Dec 17, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5727~
-D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Nov 24, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5726~
-D~Zoning Board of Adjustment agenda~Tuscaloosa, Alabama · Oct 27, 2025~https://tuscaloosaal.suiteonemedia.com/event/GetAgendaFile/Agenda?aid=5725~
 D~Board of Commissioners agenda~DeKalb County, Georgia · Nov 10, 2026~https://dekalbcountyga.legistar1.com/dekalbcountyga/meetings/2026/11/4497_A_Board_of_Commissioners_26-11-10_Agenda.pdf~data center study moratorium
 D~Board of Commissioners agenda~DeKalb County, Georgia · Jun 23, 2026~https://dekalbcountyga.legistar1.com/dekalbcountyga/meetings/2026/6/4479_A_Board_of_Commissioners_26-06-23_Agenda.pdf~data center zoning
 D~Board of Commissioners minutes~Dakota County, Minnesota · Apr 7, 2026~https://dakota.legistar1.com/dakota/meetings/2026/4/1438_M_Board_of_Commissioners_26-04-07_Minutes.pdf~data center public comments
@@ -3249,7 +3515,8 @@ C~Social science~Nonprofits on ProPublica~p:social+science~
 C~Public affairs~Nonprofits on ProPublica~p:public+affairs~
 C~Religion~Nonprofits on ProPublica~p:religion~
 C~Mutual benefit~Nonprofits on ProPublica~p:mutual+benefit~`.split('\n').map((x) => { const p = x.split('~'), k = p[3].charAt(1) === ':' ? p[3].charAt(0) : ''; return { kind: FKIND[p[0]], name: p[1], sub: p[2], url: k ? FURL[k](p[3].slice(2)) : p[3], hay: p[1] + ' ' + p[2] + ' ' + p[4] + ' ' + FKIND[p[0]] }; });
-const FNOTE = { Legislation: 'State bills come from OpenStates. Local ordinances and resolutions were picked out of meetings by AI, so check the record.', Documents: 'These open the official agenda or minutes.', Questions: 'The same question, tracked across towns.', Grants: 'Open and upcoming federal grants, from Grants.gov. Check the dates there before you apply.', Causes: 'Opens a list of nonprofits by cause on ProPublica.' };
+FINDS.unshift(...Object.keys(DOCS).map((id) => { const m = MLIST.find((x) => x.id === id), D = DOCS[id]; return { kind: 'Documents', name: m.body + ', ' + D.kind.toLowerCase(), sub: long(m.place) + ' · ' + m.when, url: (D.a || D.m)[0], mt: id, hay: [m.body, D.kind, long(m.place), m.place, m.when].concat(D.items.map((i) => i.t)).join(' ') }; }));
+const FNOTE = { Legislation: 'State bills come from OpenStates. Local ordinances and resolutions were picked out of meetings by AI, so check the record.', Documents: 'The ones listed first open here, item by item. The rest open the official file.', Questions: 'The same question, tracked across towns.', Grants: 'Open and upcoming federal grants, from Grants.gov. Check the dates there before you apply.', Causes: 'Opens a list of nonprofits by cause on ProPublica.' };
 // Who speakers name when they talk about data centers. Numbers are public comments, from communityone.com/api/data-centers/comment-metrics?year=2026 on Dec 27, 2026. The quotes are passages found by search, so they are examples, not the counted comments.
 const NAMED = `co~Meta or Facebook~99~El Paso, TX~2026-05-12~JDLSh7jlyuM~very similar to the one that Meta wants to create^Fayetteville, NC~2026-04-06~VSqxDlVl2_c~Facebook, Meta, they have a footprint
 co~Amazon~72~Jasper County, IN~2026-06-15~nc3LI0mLanc~Amazon prides itself on opening data centers within 12 to 18 months^Seattle, WA~2026-06-03~Yh2HXUvGLiU~a data center to heat Amazon’s downtown campus
@@ -3434,7 +3701,7 @@ const hit = (q, hay) => { const h = ' ' + words(hay).join(' '); return words(q).
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { gf: '', ge: '', gm: '', gw: null, jm: 'new', emW: '', em: '', emS: '', emC: '', emM: '', acctEm: '', evAll: false, opAll: false, sv: 'subj', snap: null, want: null, from: null, regd: false, mine: null, dk: '', tpq: '', fopen: {}, rem: {}, spa: false, tsec: '', rv: '', rsnd: false, cm: [], cd: '', vg: 'all', vq: '', nk: 'co', np: '', gpin: -1, gmk: '', fq: '', fo: false, home: '', ft: '', te: '', tq: '', folOff: {}, folWide: {}, rf: '', rso: false, rsq: '', yard: null, yedit: false, ymsg: '', blockExample65: false, wc: '', wv: -1, of: '', oq: '', op: '', osp: false, gtn: '', saved: {}, sumOpen: {}, near: '', off: false, wk: '', nbx: '', wkS: '', wkOk: false, rate: null, rtxt: '', rated: false, giftAt: '', gq: 0, screen: START.screen, town: START.town, townQ: '', townMsg: '', asked: false, kind: 'Everything', q: '', pill: 'National', fol: {}, folTown: {}, allTopics: false, shown: 6, open: '', rest: {}, met: 0, yr: 2024, nu: 'Raw', vw: 'Filled map', sc: 'Linear', theme: 'Economy', opts: false, st: '', cty: '', hov: '', reelTab: 'you', reelAt: 0, mo: 0, cue: 0, paused: false, more: false, rsaid: false, pv: null, pmax: false, ps: 0, pgo: false, scope: 'one', th: -1, mn: -1, mk: -1, only: -1, z0: null, z1: null, dq: '', sp: '', mt: '', mf: NOFILT, mNextOpen: false, evPl: '', evWhen: '', mShown: 8, mMore: false, mTab: 'sum', vm: '', sk: -1, ss: '', stp: 'dc', txQ: '', auth: false, big: 1, toast: '', toastUndo: false };
+    this.state = { dcq: '', df: '', gf: '', ge: '', gm: '', gw: null, jm: 'new', emW: '', em: '', emS: '', emC: '', emM: '', acctEm: '', evAll: false, opAll: false, sv: 'subj', snap: null, want: null, from: null, regd: false, mine: null, dk: '', tpq: '', fopen: {}, rem: {}, spa: false, tsec: '', rv: '', rsnd: false, cm: [], cd: '', vg: 'all', vq: '', nk: 'co', np: '', gpin: -1, gmk: '', fq: '', fo: false, home: '', ft: '', te: '', tq: '', folOff: {}, folWide: {}, rf: '', rso: false, rsq: '', yard: null, yedit: false, ymsg: '', blockExample65: false, wc: '', wv: -1, of: '', oq: '', op: '', osp: false, gtn: '', saved: {}, sumOpen: {}, near: '', off: false, wk: '', nbx: '', wkS: '', wkOk: false, rate: null, rtxt: '', rated: false, giftAt: '', gq: 0, screen: START.screen, town: START.town, townQ: '', townMsg: '', asked: false, kind: 'Everything', q: '', pill: 'National', fol: {}, folTown: {}, allTopics: false, shown: 6, open: '', rest: {}, met: 0, yr: 2024, nu: 'Raw', vw: 'Filled map', sc: 'Linear', theme: 'Economy', opts: false, st: '', cty: '', hov: '', reelTab: 'you', reelAt: 0, mo: 0, cue: 0, paused: false, more: false, rsaid: false, pv: null, pmax: false, ps: 0, pgo: false, scope: 'one', th: -1, mn: -1, mk: -1, only: -1, z0: null, z1: null, dq: '', sp: '', mt: '', mf: NOFILT, mNextOpen: false, evPl: '', evWhen: '', mShown: 8, mMore: false, mTab: 'sum', vm: '', sk: -1, ss: '', stp: 'dc', txQ: '', auth: false, big: 1, toast: '', toastUndo: false };
     this.rootRef = (el) => { this.el = el; }; this.netRef = (el) => { this.netEl = el; }; this.geoRef = (el) => { this.geoEl = el; };
     this.moreRef = (el) => { if (this.moreIo) { this.moreIo.disconnect(); this.moreIo = null; } if (el && typeof IntersectionObserver !== 'undefined') { this.moreIo = new IntersectionObserver((v) => { if (v[v.length - 1].isIntersecting) { this.setState((t) => ({ shown: t.shown + 6 })); this.moreIo.disconnect(); this.moreIo.observe(el); } }, { rootMargin: '900px 0px' }); this.moreIo.observe(el); } };
     this.heroRef = (el) => { if (this.heroIo) { this.heroIo.disconnect(); this.heroIo = null; } if (el && typeof IntersectionObserver !== 'undefined') { this.heroIo = new IntersectionObserver((v) => { const off = !v[v.length - 1].isIntersecting; if (off !== this.state.off) this.setState({ off }); }); this.heroIo.observe(el); } };
@@ -3626,7 +3893,7 @@ class Component extends DCLogic {
   meets(f, q) { this.go('meetings', { kind: 'Meetings', q: q || '', mf: { ...NOFILT, ...(f || {}) }, mShown: 8 }); }
   look(w) { this.go(this.state.screen, { kind: 'Everything', q: w }); }
   events(pl, q) { this.go('events', { kind: 'Events', q: q || '', evPl: pl || '', evAll: false, evWhen: '' }); }
-  meet(id, tab, dk) { this.go('meeting', { mt: id, dk: dk || '', mTab: tab || 'sum', vm: '', txQ: '' }); }
+  meet(id, tab, dk) { this.go('meeting', { mt: id, dk: dk || '', mTab: tab || 'sum', vm: '', txQ: '', dcq: '', df: '' }); }
   // A story opens on its own decision, with the rest of that meeting below it
   dec(k) { this.meet(MEETOF[k], 'dec', k); }
   town(k) { this.go('town', { tsec: '',  town: k, asked: false }); }
@@ -3887,7 +4154,7 @@ class Component extends DCLogic {
       const nh = ORGS.filter((r) => hit(q, r[0] + ' ' + long(r[1]) + ' nonprofit')).map((r) => ({ name: r[0], sub: long(r[1]) + ' · ' + r[2], url: 'https://projects.propublica.org/nonprofits/organizations/' + r[3] })); add('Nonprofits', 'Nonprofits', nh.length, { links: nh, note: 'From IRS filings on ProPublica. Six nonprofits are loaded here.' });
       const rh = reelHits(q), rl = o('r', rh.map((x, i) => ({ name: x.c.title, sub: long(x.d.place) + (x.said ? ' · “' + x.said + '”' : ' · ' + x.d.topic), go: () => this.reelFind(q, i, x.k) })), 'reels'); add('Reels', 'Reels', rh.length, { btns: rl.list, rest: rl.rest, all: rl.all });
       const vh = vsaid().filter((v) => hit(q, v.hay)), vl = o('v', vh.map((v) => ({ name: v.name, sub: v.sub, go: () => this.playAt(v.vid, v.t) })), 'moments'); add('Videos', 'Said on video', vh.length, { btns: vl.list, rest: vl.rest, all: vl.all, note: 'From automatic captions, which can mishear.' });
-      [['Legislation', 'Legislation'], ['Documents', 'Meeting documents'], ['Questions', 'Questions towns keep facing'], ['Grants', 'Grants open now or coming up'], ['Causes', 'Causes']].forEach(([k, title]) => { const l = FINDS.filter((x) => x.kind === k && hit(q, x.hay)), w = o('f' + k, l, k === 'Legislation' ? 'bills and local laws' : k.toLowerCase()); add(k, title, l.length, { links: w.list, rest: w.rest, all: w.all, note: FNOTE[k] }); });
+      [['Legislation', 'Legislation'], ['Documents', 'Meeting documents'], ['Questions', 'Questions towns keep facing'], ['Grants', 'Grants open now or coming up'], ['Causes', 'Causes']].forEach(([k, title]) => { const l = FINDS.filter((x) => x.kind === k && hit(q, x.hay)), w = o('f' + k, l, k === 'Legislation' ? 'bills and local laws' : k.toLowerCase()); add(k, title, l.length, { btns: w.list.filter((x) => x.mt).map((x) => ({ name: x.name, sub: x.sub, go: () => this.meet(x.mt, 'doc') })), links: w.list.filter((x) => !x.mt), rest: w.rest, all: w.all, note: FNOTE[k] }); });
       const ord = ['Decisions', 'Legislation', 'Meetings', 'Reels', 'Videos', 'Documents', 'Questions', 'Towns', 'Officials', 'Topics', 'Nonprofits', 'Grants', 'Causes'], at = (g) => ord.indexOf(g.k); groups.sort((x, y) => at(x) - at(y));
     }
     // officials, My towns, what you follow
@@ -3942,11 +4209,11 @@ class Component extends DCLogic {
     // meetings: the list, its filters and one meeting's page
     const f = s.mf, setF = (o) => set({ mf: { ...f, ...o }, mShown: 8 }), today = Date.now();
     const cardOf = (m, i) => { const top = m.ds.find((d) => d.no > 0) || m.ds[0], pic = m.ds.find((d) => d.hasPic), n = { denied: 0, approved: 0, held: 0, '': 0 }; m.ds.forEach((d) => { n[toneOf(d.out)] += 1; });
-      return { id: m.id, turn: Math.min(i || 0, 5), head: top.head, topic: top.topic, sub: long(m.place) + ' · ' + m.body + ' · ' + dayOf(m.date), chip: chipOf(top.out), out: top.out, votes: voteOf(top), many: m.ds.length > 1,
+      return { id: m.id, docs: DOCS[m.id] ? DOCS[m.id].kind : '', turn: Math.min(i || 0, 5), head: top.head, topic: top.topic, sub: long(m.place) + ' · ' + m.body + ' · ' + dayOf(m.date), chip: chipOf(top.out), out: top.out, votes: voteOf(top), many: m.ds.length > 1,
         pips: ['denied', 'approved', 'held', ''].flatMap((k) => Array.from({ length: n[k] }, () => ({ cls: 'story-card__pip' + (k ? ' story-card__pip--' + k : '') }))), counts: plural(m.ds.length, 'decision') + ': ' + [[n.approved, 'approved'], [n.denied, 'denied'], [n.held, 'on hold'], [n[''], 'other']].filter((x) => x[0]).map((x) => x.join(' ')).join(', '),
         cover: pic ? pic.pic : 'pics/topic/' + (COVER[top.topic] || 'laws') + '.webp', real: Boolean(pic), drawn: !pic, credit: pic && /recap/.test(pic.picAlt) ? 'From the mayor’s video recap' : 'From the meeting’s recording', go: (e) => { if (e) e.preventDefault(); this.meet(m.id); } }; };
     const daysAgo = (m) => (today - new Date(m.date + 'T12:00:00Z')) / 864e5, hasTx = (m) => m.ds.some((d) => TX[d.key]);
-    const TESTS = { st: (m) => m.place.endsWith(', ' + f.st), pl: (m) => m.place === f.pl, topic: (m) => m.ds.some((d) => d.topic === f.topic), body: (m) => kindOf(m.body) === f.body, out: (m) => m.ds.some((d) => (toneOf(d.out) || 'other') === f.out), when: (m) => f.when === 'old' ? daysAgo(m) > 183 : daysAgo(m) <= Number(f.when), vid: (m) => Boolean(m.vid), tx: hasTx, split: (m) => m.ds.some((d) => d.no > 0) };
+    const TESTS = { st: (m) => m.place.endsWith(', ' + f.st), pl: (m) => m.place === f.pl, topic: (m) => m.ds.some((d) => d.topic === f.topic), body: (m) => kindOf(m.body) === f.body, out: (m) => m.ds.some((d) => (toneOf(d.out) || 'other') === f.out), when: (m) => f.when === 'old' ? daysAgo(m) > 183 : daysAgo(m) <= Number(f.when), vid: (m) => Boolean(m.vid), doc: (m) => Boolean(DOCS[m.id]), tx: hasTx, split: (m) => m.ds.some((d) => d.no > 0) };
     const mhit = (m) => scr !== 'meetings' || !searching || hit(s.q, [long(m.place), m.place, m.body, m.when].concat(m.ds.map((d) => d.head + ' ' + d.sum + ' ' + d.topic)).join(' '));
     const pass = (m, but) => mhit(m) && Object.keys(TESTS).every((k) => k === but || (but === 'st' && k === 'pl') || !f[k] || TESTS[k](m));
     const mres = MLIST.filter((m) => pass(m)), tally = (l, key) => { const c = {}; l.forEach((m) => { [].concat(key(m)).forEach((k) => { c[k] = (c[k] || 0) + 1; }); }); return c; };
@@ -3962,7 +4229,7 @@ class Component extends DCLogic {
     const M1 = MLIST.find((m) => m.id === s.mt) || MLIST[0], extra = MORE[M1.mid] || { d: [], m: [] }, live = M1.mid ? SITE + 'meetings/' + M1.mid : M1.vid ? SITE + 'meetings/video/' + M1.vid : '', lines = LINES[M1.vid] || 0, tw = s.txQ.trim().toLowerCase();
     const dk = scr === 'meeting' && M1.ds.find((d) => d.key === s.dk), dc = dk ? { ...postOf(dk), folTown: s.folTown[dk.place], wkBtn: 'Get ' + dk.place.slice(0, -4) + '’s weekly email', wkGo: () => this.join({ kind: 'weekly', k: dk.place }), tBtn: (s.folTown[dk.place] ? 'Following ' : '+ Follow ') + dk.place.split(',')[0], tCls: s.folTown[dk.place] ? 'btn ghost' : 'btn', tOn: s.folTown[dk.place] ? 'true' : 'false', tGo: () => this.followTown(dk.place), sBtn: s.saved[dk.key] ? 'Saved ✓' : 'Save', sOn: s.saved[dk.key] ? 'true' : 'false', kBtn: (s.fol[dk.topic] ? 'Following ' : '+ Follow ') + dk.topic, kOn: s.fol[dk.topic] ? 'true' : 'false', hasTx: Boolean(TX[dk.key]), toTx: () => { set({ mTab: 'tx' }); setTimeout(() => { const e = document.getElementById('mpanel'); if (e) e.scrollIntoView({ block: 'start', behavior: this.calm ? 'auto' : 'smooth' }); }, 40); }, whole: M1.body + ', ' + dayOf(M1.date), wholeGo: () => this.meet(M1.id), more: M1.ds.length > 1 ? plural(M1.ds.length, 'decision') + ' from this meeting' : 'The meeting it came from' } : null;
     const groupsTx = M1.ds.filter((d) => TX[d.key]).map((d) => ({ head: d.head, lines: TX[d.key].split('|').map((x) => { const k = x.indexOf('~'), t = Number(x.slice(0, k)), w = x.slice(k + 1), at = tw ? w.toLowerCase().indexOf(tw) : -1; return { at: clock(t), url: yt(M1.vid, t), a: at < 0 ? w : w.slice(0, at), m: at < 0 ? '' : w.slice(at, at + tw.length), b: at < 0 ? '' : w.slice(at + tw.length), hit: !tw || at >= 0 }; }).filter((l) => l.hit) })).filter((g) => g.lines.length);
-    const tabsL = [['sum', 'Summary'], ['dec', 'Decisions (' + (M1.ds.length + extra.d.length) + ')'], ROLLS[M1.mid] && ['vote', 'Votes (' + ROLLS[M1.mid].at.length + ')'], ['tx', 'Transcript'], extra.m.length && ['mon', 'Money'], ['src', 'Sources']].filter(Boolean), tabNow = tabsL.some((t) => t[0] === s.mTab) ? s.mTab : 'sum';
+    const DM = DOCS[M1.id], tabsL = [['sum', 'Summary'], ['doc', DM ? DM.kind.replace(' and ', ' & ') : 'Agenda'], ['dec', 'Decisions (' + (M1.ds.length + extra.d.length) + ')'], ROLLS[M1.mid] && ['vote', 'Votes (' + ROLLS[M1.mid].at.length + ')'], ['tx', 'Transcript'], extra.m.length && ['mon', 'Money'], ['src', 'Sources']].filter(Boolean), tabNow = tabsL.some((t) => t[0] === s.mTab) ? s.mTab : 'sum';
     const said = scr !== 'said' && !(scr === 'reels' && s.rsaid) ? null : (() => { const S = SAYS[s.stp], k = s.sk, st = S.st.find((x) => x[0] === s.ss), base = st ? st.slice(1) : S.all, v = base[3].split(',').map(Number), top = Math.max(...v), pct = (a, b) => Math.round(a / b * 100) + '%', P = (i) => { const [, c, w] = S.r[i]; return [60 + c * 120, 50 + w * 124 + (c === 1 ? 22 : 0)]; }, rad = (n) => Math.max(9, 41 * Math.sqrt(n / top)), pick = (i) => () => this.setState({ sk: s.sk === i ? -1 : i, mk: -1 }, () => { const el = document.getElementById('said-list'); if (el && s.sk !== i && (s.rsaid || window.innerWidth < 900)) el.scrollIntoView({ block: 'start', behavior: this.calm ? 'auto' : 'smooth' }); });
       const here = S.m.filter((m) => !st || m.place.endsWith(', ' + st[0])), lines = st ? [] : S.short ? [] : S.two.filter((x) => k < 0 ? x[2] >= 100 : (x[0] === k || x[1] === k) && x[2] >= 10), lead = (m) => S.short ? m.on[0] : m.v.indexOf(Math.max(...m.v)), others = k < 0 || st ? [] : S.two.filter((x) => x[2] && (x[0] === k || x[1] === k)).sort((a, b) => b[2] - a[2]).slice(0, 3).map((x) => ({ name: S.r[x[0] === k ? x[1] : x[0]][0], n: S.short ? plural(x[2], 'meeting') : nf(x[2]) + ' speakers', go: pick(x[0] === k ? x[1] : x[0]) }));
       const lean = ({ a: 'The public was mostly against', f: 'The public was mostly for', m: 'People were split' }), row = (m, i) => S.short ? { place: long(m.place), when: m.when, share: lean[m.side], quote: '“' + m.say + '”', hear: '', bar: false, url: yt(m.vid, 0) } : ({ bar: true, quote: '', place: long(m.place), when: m.when, share: m.v[i] + ' of ' + m.r + ' speakers', w: pct(m.v[i], m.r), hear: m.t[i] ? yt(m.vid, m.t[i]) : '', at: m.t[i] ? 'Hear one at ' + clock(m.t[i]) : '', url: yt(m.vid, m.t[i]), say: 'Hear one speaker in ' + long(m.place) });
@@ -4037,7 +4304,23 @@ class Component extends DCLogic {
       more: extra.d.map((x) => ({ head: x[1], out: x[2], url: SITE + 'decisions/' + x[0] })), hasMore: extra.d.length > 0, hasTx: hasTx(M1),
       txNote: lines ? 'The full transcript has ' + nf(lines) + ' lines.' : M1.vid ? 'We don’t have a transcript of this meeting here yet.' : 'There’s no recording of this meeting here.', txLink: lines ? 'Read the full transcript on the live site' : 'Open this meeting on the live site',
       money: extra.m.map((x) => ({ amt: '$' + nf(Math.round(x[0])), what: x[1] })),
-      noMin: !RO, sources: [RO && { url: RO.minutes, name: 'Approved minutes', sub: 'City of Phenix City, PDF' }, M1.vid && { url: yt(M1.vid), name: 'Meeting recording', sub: 'Watch it here' }, live && { url: live, name: 'Meeting page', sub: 'communityone.com' }].concat(M1.ds.map((d) => ({ url: d.srcUrl, name: d.news ? d.src : d.head, sub: d.news ? (d.x.kind === 'recap' ? 'Meeting recap' : 'News report') + ': ' + d.head : 'Decision record' }))).filter(Boolean) };
+      noMin: !DM, sources: [DM && DM.a && { url: DM.a[0], name: 'Agenda', sub: DM.by }, DM && DM.m && { url: DM.m[0], name: 'Minutes', sub: DM.by }, M1.vid && { url: yt(M1.vid), name: 'Meeting recording', sub: 'Watch it here' }, live && { url: live, name: 'Meeting page', sub: 'communityone.com' }].concat(M1.ds.map((d) => ({ url: d.srcUrl, name: d.news ? d.src : d.head, sub: d.news ? (d.x.kind === 'recap' ? 'Meeting recap' : 'News report') + ': ' + d.head : 'Decision record' }))).filter(Boolean) };
+    // Agenda and minutes, item by item. The number and page match the city's own paper, so people can find the same line.
+    const dm = (() => { const D = DM, vt1 = (PAPER[M1.place] || {}).upUrl || '', open = () => { set({ mTab: 'doc', open: '' }); setTimeout(() => { const e = document.getElementById('mpanel'); if (e) e.scrollIntoView({ behavior: this.calm ? 'auto' : 'smooth', block: 'start' }); }, 60); };
+      if (!D) return { none: true, has: false, read: false, title: 'Agenda and minutes', city: vt1, tiles: [{ name: 'Agenda and minutes', sub: vt1 ? 'Not loaded here yet. Look on the city’s page' : 'Not loaded here yet', url: vt1, off: !vt1 }] };
+      const N = D.items.length, un = D.items.map((i) => { const d = i.d, out = i.out || (d ? d.out + (voteOf(d) ? ' ' + voteOf(d) : '') : ''); return { ...i, res: out, held: /Postpon|Delay|Put off|set/i.test(out), split: /\b[1-9]\d*–[1-9]|No:/.test(out), at: i.sec || (d && d.t) || 0 }; }), w = s.dcq.trim();
+      const F = { '': () => true, money: (i) => Boolean(i.amt), split: (i) => i.split || i.held, res: (i) => Boolean(i.res) }, nOf = (k) => un.filter(F[k]).length, cur = F[s.df] && nOf(s.df) ? s.df : '', hits = un.filter((i) => F[cur](i) && (!w || hit(w, [i.t, i.n, i.no, i.amt, i.mv, i.sc, i.res].join(' ')))), known = nOf('res'), names = [...new Set(hits.map((i) => i.g))];
+      const pages = (x) => x[1] ? plural(x[1], 'page') : '', pdf = (x) => /\.pdf$/i.test(x[0]) ? ' (PDF)' : '';
+      const rowD = (i) => ({ n: i.n, t: i.t, amt: i.amt, out: i.res, chip: 'chip ' + (i.held || i.split ? 'dheld' : 'dok'), at: clock(i.at), play: i.at && M1.vid ? () => this.playAt(M1.vid, i.at) : null, playSay: 'Watch ' + i.t + ' at ' + clock(i.at), more: i.d ? () => this.dec(i.d.key) : null, moreSay: 'About this decision: ' + i.t,
+        sub: [i.mv ? 'Moved by ' + i.mv + ', seconded by ' + i.sc : '', i.no, i.pg ? (D.pgOf === 'm' ? 'Minutes' : 'Agenda') + ' page ' + i.pg : ''].filter(Boolean).join(' · ') });
+      const tile = (k, x) => ({ name: k, sub: [k === 'Agenda' ? 'What was planned' : 'What was decided', k === 'Minutes' && x[2] ? x[2] : '', N && k === 'Agenda' ? plural(D.tot || N, 'item') : pages(x)].filter(Boolean).join(' · '), go: N ? open : null, url: N ? '' : x[0] });
+      return { none: false, has: true, read: N > 0, title: D.kind, say: D.say || '', tiles: [D.a && tile('Agenda', D.a), D.m ? tile('Minutes', D.m) : { name: 'Minutes', sub: D.at.includes('2026-12-15') ? 'Not posted yet on December 30' : 'We don’t have these yet', off: true }].filter(Boolean),
+        lead: !N ? 'The official file is on the city’s site. We haven’t broken it into items here yet.' : D.m && known === N ? 'Each item from the agenda, with what happened to it in the minutes.' : 'Each item from the agenda. ' + (known ? 'Where our records show a result, it’s next to the item.' : 'No results are loaded yet.'),
+        files: [D.a && { url: D.a[0], name: 'Open the official agenda' + pdf(D.a) }, D.m && { url: D.m[0], name: 'Open the official minutes' + pdf(D.m) }].filter(Boolean),
+        pills: [['', 'All'], ['money', 'With a dollar amount'], ['split', 'Split or put off'], ['res', 'With a result']].filter(([k]) => !k || (nOf(k) && nOf(k) < N)).map(([k, l]) => ({ label: k ? l + ' (' + nOf(k) + ')' : l, on: cur === k ? 'true' : 'false', cls: cur === k ? 'pill on' : 'pill', go: () => set({ df: k }) })),
+        q: s.dcq, typed: (e) => set({ dcq: e.target.value }), count: plural(hits.length, 'item') + ' shown', empty: !hits.length,
+        groups: names.map((g) => { const l = hits.filter((i) => i.g === g), x = w || cur ? { list: l, rest: '' } : some('doc' + M1.id + g, l, 6, 'items'); return { name: g, n: l.length, note: l[0].note, rows: x.list.map(rowD), rest: x.rest, all: x.all }; }),
+        foot: (D.tot ? 'Similar items share a line. ' : '') + 'Item names are ours, in everyday words. Numbers' + (D.pgOf ? ' and pages' : '') + ' match the city’s paper. Read by AI, so check the official file before you rely on it. Source: ' + D.by + '.' }; })();
     // suggestions under the search box
     const dw = s.sp === 'hits' ? s.dq.trim() : '', spG = [];
     if (dw) {
@@ -4052,7 +4335,7 @@ class Component extends DCLogic {
       put('Nonprofits', 'Nonprofits', ORGS.filter((o) => hit(dw, o[0] + ' ' + long(o[1]) + ' nonprofit')).slice(0, cap).map((o) => ({ name: o[0], sub: long(o[1]), go: () => { set({ kind: 'Nonprofits', q: o[0], dq: '', sp: '' }); this.top(); } })));
     }
     if (dw) { const cap = kind === 'Everything' ? 2 : 8, put = (k, name, items) => { if (items.length && want(k)) spG.push({ name, items }); };
-      ['Legislation', 'Questions', 'Documents', 'Grants', 'Causes'].forEach((k) => put(k, k === 'Documents' ? 'Meeting documents' : k, FINDS.filter((x) => x.kind === k && hit(dw, x.hay)).slice(0, cap).map((x) => ({ name: x.name, sub: x.sub, go: () => { set({ sp: '' }); window.open(x.url, '_blank', 'noopener'); } }))));
+      ['Legislation', 'Questions', 'Documents', 'Grants', 'Causes'].forEach((k) => put(k, k === 'Documents' ? 'Meeting documents' : k, FINDS.filter((x) => x.kind === k && hit(dw, x.hay)).slice(0, cap).map((x) => ({ name: x.name, sub: x.sub, go: () => { set({ sp: '' }); if (x.mt) this.meet(x.mt, 'doc'); else window.open(x.url, '_blank', 'noopener'); } }))));
       put('Videos', 'Said on video', vsaid().filter((v) => hit(dw, v.hay)).slice(0, cap).map((v) => ({ name: v.name, sub: v.sub, go: () => { set({ sp: '' }); this.playAt(v.vid, v.t); } }))); }
     const nice = { sample: 'the sample', join: 'registering', feed: 'Home', reels: 'Reels', town: 'My town', maps: 'Maps', meetings: 'Meetings', events: 'Events', mission: 'Our mission', said: 'What people say', chat: 'Chat & Contact', saved: 'Saved and alerts', following: 'Manage towns and topics', officials: 'Officials', official: 'Officials', meeting: 'the meeting', state: NAMES[s.st] || 'Maps' };
     const on = (k) => k === 'town' ? (scr === 'town' ? s.auth && (tk === s.home || Boolean(s.folTown[tk])) : scr === 'join' && Boolean(s.from && ['home', 'sample'].includes(s.from.screen)) || (scr === 'sample' && !s.auth)) : scr === k || (k === 'maps' && scr === 'state');
@@ -4083,10 +4366,10 @@ class Component extends DCLogic {
       fTopic: pickF('topic', 'All topics', { key: (m) => [...new Set(m.ds.map((d) => d.topic))] }), fBody: pickF('body', 'All councils and boards', { key: (m) => kindOf(m.body) }), fOut: pickF('out', 'Any outcome', { key: (m) => [...new Set(m.ds.map((d) => toneOf(d.out) || 'other'))], order: ['approved', 'denied', 'held', 'other'], text: { approved: 'Approved', denied: 'Denied', held: 'On hold', other: 'Other' } }),
       fWhen: { val: f.when, set: (e) => setF({ when: e.target.value }), list: [['', 'Any time'], ['30', 'Last 30 days'], ['183', 'Last 6 months'], ['old', 'Older than 6 months']].map((x) => ({ v: x[0], t: x[1] })) },
       mToggles: [['vid', 'Has video'], ['tx', 'Has transcript lines'], ['split', 'Split vote']].map((x) => ({ label: x[1], on: f[x[0]], cls: f[x[0]] ? 'pill on' : 'pill', go: () => setF({ [x[0]]: !f[x[0]] }) })),
-      mMore: s.mMore, mMoreTog: () => set({ mMore: !s.mMore }), mMoreLabel: s.mMore ? 'Fewer filters' : 'More filters', mMoreCls: s.mMore ? 'mextra show' : 'mextra', mFiltered: searching || Object.keys(f).some((k) => f[k] && !(ctxOf(s) && f.pl === ctxOf(s) && /^(st|pl)$/.test(k))), mClear: () => set({ mf: NOFILT, q: '', mShown: 8 }),
+      mDocT: { label: 'Has agenda or minutes', on: f.doc ? 'true' : 'false', cls: f.doc ? 'pill on' : 'pill', go: () => setF({ doc: !f.doc }) }, mMore: s.mMore, mMoreTog: () => set({ mMore: !s.mMore }), mMoreLabel: s.mMore ? 'Fewer filters' : 'More filters', mMoreCls: s.mMore ? 'mextra show' : 'mextra', mFiltered: searching || Object.keys(f).some((k) => f[k] && !(ctxOf(s) && f.pl === ctxOf(s) && /^(st|pl)$/.test(k))), mClear: () => set({ mf: NOFILT, q: '', mShown: 8 }),
       mCards: mres.slice(0, s.mShown).map(cardOf), mNone: !mres.length, mRest: mres.length > s.mShown ? 'Show more, ' + (mres.length - s.mShown) + ' left' : '', mShow: () => set({ mShown: s.mShown + 12 }), mAll: MLIST.length,
       mt, dCrumbs: crumb([['All meetings', () => this.meets({})], [NAMES[M1.place.slice(-2)], () => this.meets({ st: M1.place.slice(-2) })], [mt.short, () => this.meets({ st: M1.place.slice(-2), pl: M1.place })], [M1.body, () => (dk ? this.meet(M1.id) : null)]].concat(dk ? [['This decision', () => {}]] : [])), dc, onDec: Boolean(dk), noDec: !dk, dpCls: 'body meetp' + (dk ? ' ondec' : ''),
-      mTabs: tabsL.map((t) => ({ id: 'mtab-' + t[0], label: t[1], on: tabNow === t[0] ? 'true' : 'false', cls: tabNow === t[0] ? 'mtab on' : 'mtab', go: () => set({ mTab: t[0], open: '' }) })), vt, tabVote: tabNow === 'vote' && Boolean(vt), tabSum: tabNow === 'sum', tabDec: tabNow === 'dec', tabTx: tabNow === 'tx', tabMon: tabNow === 'mon', tabSrc: tabNow === 'src',
+      mTabs: tabsL.map((t) => ({ id: 'mtab-' + t[0], label: t[1], on: tabNow === t[0] ? 'true' : 'false', cls: tabNow === t[0] ? 'mtab on' : 'mtab', go: () => set({ mTab: t[0], open: '' }) })), vt, tabVote: tabNow === 'vote' && Boolean(vt), tabSum: tabNow === 'sum', tabDec: tabNow === 'dec', tabTx: tabNow === 'tx', tabMon: tabNow === 'mon', tabSrc: tabNow === 'src', tabDoc: tabNow === 'doc', dm,
       txQ: s.txQ, txTyped: (e) => set({ txQ: e.target.value }), txGroups: groupsTx, txNone: hasTx(M1) && !groupsTx.length, same: sameL.slice(0, 3).map(cardOf), hasSame: sameL.length > 0, sameAll: () => this.meets({ st: M1.place.slice(-2), pl: M1.place }),
       goFeed: goNav.feed, goReels: goNav.reels, goTown: goNav.town, goMaps: goNav.maps,
       ...N39, tpins, gi, isFeed: scr === 'feed', isReels: scr === 'reels', isTown: scr === 'town', isMaps: scr === 'maps', isState: scr === 'state', isSearch: scr === 'search',
@@ -4164,7 +4447,7 @@ menuBy: ['Google', 'Facebook', 'GitHub', 'HuggingFace'].map((n) => ({ name: n, s
       stories: STORIES.map((x) => ({ name: x[0], url: 'https://www.communityone.com/stories/' + x[1] })),
       meetPic: mpic ? 'pics/' + mpic[0] + '-wide.jpg' : '', meetAlt: mpic ? 'People at the ' + mpic[2] + ' meeting' : '', meetCap: mpic ? mpic[2] + ', ' + fmt(mpic[1]) + '.' : '',
       leadPic: pic ? 'pics/' + pic[0] + '.jpg' : '', leadAlt: pic ? 'Still from the ' + pic[2] + ' recording' : '', leadCap: pic ? 'Still from the ' + pic[2] + ' recording, ' + fmt(pic[1]) + '.' : '',
-      frontCls: tl.length || ups.length ? 'front' : 'front solo', hasUp: ups.length > 0, ups, upNote: pp.upNote || '', upUrl: pp.upUrl || '', hasNews: Boolean(pp.news), newsMore: nws.rest, newsAll: nws.all, news: nws.list.map((n) => ({ when: fmt(n[0]).replace(/, \d+$/, ''), name: n[1], src: n[2], url: n[3] })),
+      frontCls: tl.length || ups.length ? 'front' : 'front solo', hasTD: MLIST.some((m) => m.place === tk && DOCS[m.id]), townDocs: MLIST.filter((m) => m.place === tk && DOCS[m.id]).sort((a, b) => (DOCS[b.id].items.length > 0) - (DOCS[a.id].items.length > 0)).slice(0, 3).map((m) => ({ name: m.body + ', ' + dayOf(m.date), sub: DOCS[m.id].kind + (DOCS[m.id].items.length ? ' · ' + plural(DOCS[m.id].tot || DOCS[m.id].items.length, 'item') : ''), go: () => this.meet(m.id, 'doc') })), hasUp: ups.length > 0, ups, upNote: pp.upNote || '', upUrl: pp.upUrl || '', hasNews: Boolean(pp.news), newsMore: nws.rest, newsAll: nws.all, news: nws.list.map((n) => ({ when: fmt(n[0]).replace(/, \d+$/, ''), name: n[1], src: n[2], url: n[3] })),
       hasMeet, hasRows: tl.length > 1, meetCls: tl.length > 1 && MEETS.some((m) => m.place === tk) ? 'two' : 'one', hasPair: evs.length > 0 || Boolean(pp.permits), pairCls: evs.length && pp.permits ? 'band two' : 'band one',
       hasEvents: evs.length > 0, events: ev.list, evMore: ev.rest, evAll: ev.all, evName: pp.evUrl ? pp.evUrl[0] : '', evUrl: pp.evUrl ? pp.evUrl[1] : '',
       hasPermits: Boolean(pp.permits), permits: (pp.permits || []).map((p) => ({ name: p[0], sub: p[1], url: p[2] })), desks,
