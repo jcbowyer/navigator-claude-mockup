@@ -519,6 +519,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "19a52683fc1cb67251c69a335ec5b2b90e0eb29e"
+ },
+ {
+  "n": 69,
+  "at": "2026-12-29T22:08:26-06:00",
+  "title": "Donate and the bookmark are out of the top bar; Donate is at the bottom of the mission page",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
