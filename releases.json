@@ -532,6 +532,19 @@
    "Signed out, computer": 100,
    "Registered, phone": 100,
    "Registered, computer": 100
+  },
+  "sha": "810ba331ef66441de5012aaa6782dc0b0f9550b9"
+ },
+ {
+  "n": 70,
+  "at": "2026-12-29T22:33:35-06:00",
+  "title": "The Sign in menu now has working sign-in buttons: email, Google, Facebook, GitHub and HuggingFace",
+  "links": 42,
+  "check": {
+   "Signed out, phone": 100,
+   "Signed out, computer": 100,
+   "Registered, phone": 100,
+   "Registered, computer": 100
   }
  }
 ]
