@@ -24,6 +24,7 @@ If you can't run a browser, read `index.html`: markup is in `<template id="ui">`
 5. **Reels by place or topic:** in Reels, tap Map or Topics, pick one, then tap Clear.
 5. **Local government map:** Maps, Local government, Alabama, then a town pin.
 5. **Unfollow:** follow and unfollow a topic, a town and an official. The account menu has the full list.
+5. **Word highlighting:** play a reel, then Watch the meeting. The word being said should light up in yellow. Word times are estimated from each caption line.
 5. **Reels:** play, skip, follow a topic, and move between meetings.
 6. **This meeting:** from Reels, tap Topics, then This meeting. Tap a pin, then its time.
 7. **Back button:** it should close a panel before it leaves a page.

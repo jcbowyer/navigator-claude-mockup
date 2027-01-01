@@ -559,6 +559,13 @@
   "n": 72,
   "at": "2027-01-01T14:56:30-06:00",
   "title": "New Explore page: topics, people, organizations, places and dates lead to each other, as a list, map, timeline or connections, and your filters go along to Reels and Meetings",
+  "links": 42,
+  "sha": "da27e1a32e529265df406e5ef498645b79b6df31"
+ },
+ {
+  "n": 73,
+  "at": "2027-01-01T15:26:10-06:00",
+  "title": "Captions light up word by word, in Reels and in the meeting player with its transcript",
   "links": 42
  }
 ]
