@@ -17,6 +17,7 @@ If you can't run a browser, read `index.html`: markup is in `<template id="ui">`
 2. **Search:** find Auburn, then a topic such as data centers.
 3. **Meetings:** filter the list, open one, then use the Summary, Decisions and Transcript tabs.
 3. **Agendas and minutes:** in Meetings, tap Has agenda or minutes, then open Tuscaloosa, December 15, 2026. Tap Agenda or Minutes near the top, search the items, and try the filters. Item lists are loaded for eight meetings; five more link to the official file.
+3. **Explore:** on Home, tap Explore by person, place or date. Pick a topic, then a state, and switch between List, Map, Timeline and Connections: the filters should stay. Watch the reels, then tap Explore to come back. In Connections, tap a circle, then Show more connections.
 4. **Votes:** open Phenix City, May 19, 2026, then the Votes tab.
 5. **My towns:** on Feed, add two more towns, switch between them, show one first, then remove one and undo.
 5. **Officials:** in Reels, tap Officials, then a person. Reels should open with only their moments. Go back and tap a vote number to see who voted yes or no.
